@@ -1,0 +1,245 @@
+import { initializeApp } from 'firebase/app';
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signOut,
+  onAuthStateChanged
+} from 'firebase/auth';
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocFromServer,
+  getDocs,
+  addDoc,
+  updateDoc,
+  deleteDoc,
+  query,
+  orderBy,
+  serverTimestamp,
+  writeBatch
+} from 'firebase/firestore';
+import firebaseConfig from '../firebase-applet-config.json';
+
+const app = initializeApp(firebaseConfig);
+export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const auth = getAuth(app);
+
+export const OperationType = {
+  CREATE: 'create',
+  UPDATE: 'update',
+  DELETE: 'delete',
+  LIST: 'list',
+  GET: 'get',
+  WRITE: 'write'
+};
+
+export function handleFirestoreError(error, operationType, path) {
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid || null,
+      email: auth.currentUser?.email || null,
+      emailVerified: auth.currentUser?.emailVerified ?? null,
+      isAnonymous: auth.currentUser?.isAnonymous ?? null,
+      tenantId: auth.currentUser?.tenantId || null,
+      providerInfo: auth.currentUser?.providerData?.map(provider => ({
+        providerId: provider.providerId,
+        email: provider.email
+      })) || []
+    },
+    operationType,
+    path
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
+async function testConnection() {
+  try {
+    await getDocFromServer(doc(db, 'test', 'connection'));
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.error('Please check your Firebase configuration.');
+    }
+  }
+}
+testConnection();
+
+const clipStr = (v, max = 120) => String(v ?? '').trim().slice(0, max);
+
+function requireUid() {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Bạn chưa đăng nhập.');
+  return user.uid;
+}
+
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: 'select_account' });
+
+export async function signInGoogle() {
+  const res = await signInWithPopup(auth, provider);
+  return res.user;
+}
+
+export async function signOutUser() {
+  await signOut(auth);
+}
+
+export function onAuthChange(cb) {
+  return onAuthStateChanged(auth, cb);
+}
+
+export async function listCustomers() {
+  const uid = requireUid();
+  const colPath = `users/${uid}/customers`;
+  try {
+    const q = query(collection(db, colPath), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, colPath);
+  }
+}
+
+export async function createCustomer(name) {
+  const uid = requireUid();
+  const cleanName = clipStr(name, 120);
+  if (!cleanName) throw new Error('Tên khách hàng không được để trống.');
+  const colPath = `users/${uid}/customers`;
+  try {
+    const ref = await addDoc(collection(db, colPath), {
+      name: cleanName,
+      createdAt: serverTimestamp()
+    });
+    const snap = await getDoc(ref);
+    return { id: ref.id, ...(snap.data() || { name: cleanName }) };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, colPath);
+  }
+}
+
+export async function renameCustomer(customerId, name) {
+  const uid = requireUid();
+  const cleanName = clipStr(name, 120);
+  if (!cleanName) throw new Error('Tên khách hàng không được để trống.');
+  const docPath = `users/${uid}/customers/${customerId}`;
+  try {
+    await updateDoc(doc(db, docPath), { name: cleanName });
+    return cleanName;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, docPath);
+  }
+}
+
+export async function deleteCustomer(customerId) {
+  const uid = requireUid();
+  const ordersPath = `users/${uid}/customers/${customerId}/orders`;
+  const customerPath = `users/${uid}/customers/${customerId}`;
+  try {
+    const snap = await getDocs(collection(db, ordersPath));
+    const docs = snap.docs;
+    for (let i = 0; i < docs.length; i += 400) {
+      const batch = writeBatch(db);
+      docs.slice(i, i + 400).forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
+    await deleteDoc(doc(db, customerPath));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, customerPath);
+  }
+}
+
+export async function listOrders(customerId) {
+  const uid = requireUid();
+  const colPath = `users/${uid}/customers/${customerId}/orders`;
+  try {
+    const q = query(collection(db, colPath), orderBy('updatedAt', 'desc'));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, colPath);
+  }
+}
+
+export async function getOrder(customerId, orderId) {
+  const uid = requireUid();
+  const docPath = `users/${uid}/customers/${customerId}/orders/${orderId}`;
+  try {
+    const snap = await getDoc(doc(db, docPath));
+    if (!snap.exists()) return null;
+    return { id: snap.id, ...snap.data() };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, docPath);
+  }
+}
+
+function buildOrderPayload(meta, stateStr) {
+  const state = String(stateStr || '');
+  if (state.length < 2 || state.length > 900000) {
+    throw new Error('Dữ liệu mã hàng vượt quá giới hạn dung lượng (900KB).');
+  }
+  return {
+    code: clipStr(meta?.code, 120),
+    buyer: clipStr(meta?.buyer, 120),
+    by: clipStr(meta?.by, 120),
+    state,
+    updatedAt: serverTimestamp()
+  };
+}
+
+export async function createOrder(customerId, meta, stateStr) {
+  const uid = requireUid();
+  const colPath = `users/${uid}/customers/${customerId}/orders`;
+  try {
+    const payload = buildOrderPayload(meta, stateStr);
+    const ref = await addDoc(collection(db, colPath), payload);
+    const snap = await getDoc(ref);
+    return { id: ref.id, ...(snap.data() || payload) };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, colPath);
+  }
+}
+
+export async function saveOrder(customerId, orderId, meta, stateStr) {
+  const uid = requireUid();
+  const docPath = `users/${uid}/customers/${customerId}/orders/${orderId}`;
+  try {
+    const payload = buildOrderPayload(meta, stateStr);
+    await updateDoc(doc(db, docPath), payload);
+    return payload;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, docPath);
+  }
+}
+
+export async function deleteOrder(customerId, orderId) {
+  const uid = requireUid();
+  const docPath = `users/${uid}/customers/${customerId}/orders/${orderId}`;
+  try {
+    await deleteDoc(doc(db, docPath));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, docPath);
+  }
+}
+
+window.HTBC_FB = {
+  auth,
+  db,
+  onAuthChange,
+  signInGoogle,
+  signOutUser,
+  listCustomers,
+  createCustomer,
+  renameCustomer,
+  deleteCustomer,
+  listOrders,
+  getOrder,
+  createOrder,
+  saveOrder,
+  deleteOrder
+};
+
+window.dispatchEvent(new CustomEvent('htbc-fb-ready'));

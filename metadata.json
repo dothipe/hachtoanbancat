@@ -1,0 +1,5 @@
+{
+  "name": "Hạch toán bàn cắt",
+  "description": "Phần mềm hạch toán bàn cắt ngành may: tự động giác sơ đồ, tính tỉ lệ sơ đồ, số lớp, số bàn cắt, định mức vải, dự phòng, KHSX và xuất Excel.",
+  "requestFramePermissions": []
+}

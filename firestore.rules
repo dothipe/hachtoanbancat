@@ -1,0 +1,100 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+    }
+
+    function isValidCustomer(data) {
+      return data.keys().hasAll(['name', 'createdAt'])
+        && data.keys().hasOnly(['name', 'createdAt'])
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 120
+        && data.createdAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll(['code', 'buyer', 'by', 'state', 'updatedAt'])
+        && data.keys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt'])
+        && data.code is string
+        && data.code.size() <= 120
+        && data.buyer is string
+        && data.buyer.size() <= 120
+        && data.by is string
+        && data.by.size() <= 120
+        && data.state is string
+        && data.state.size() >= 2
+        && data.state.size() <= 900000
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{uid}/customers/{customerId} {
+      allow get: if isOwner(uid) && isValidId(customerId);
+      allow list: if isOwner(uid);
+      allow create: if isOwner(uid)
+        && isVerifiedUser()
+        && isValidId(customerId)
+        && isValidCustomer(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isOwner(uid)
+        && isVerifiedUser()
+        && isValidId(customerId)
+        && isValidCustomer(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['name']);
+      allow delete: if isOwner(uid)
+        && isVerifiedUser()
+        && isValidId(customerId);
+
+      match /orders/{orderId} {
+        allow get: if isOwner(uid) && isValidId(customerId) && isValidId(orderId);
+        allow list: if isOwner(uid) && isValidId(customerId);
+        allow create: if isOwner(uid)
+          && isVerifiedUser()
+          && isValidId(customerId)
+          && isValidId(orderId)
+          && isValidOrder(incoming())
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(uid)/customers/$(customerId));
+        allow update: if isOwner(uid)
+          && isVerifiedUser()
+          && isValidId(customerId)
+          && isValidId(orderId)
+          && isValidOrder(incoming())
+          && incoming().updatedAt == request.time
+          && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt']);
+        allow delete: if isOwner(uid)
+          && isVerifiedUser()
+          && isValidId(customerId)
+          && isValidId(orderId);
+      }
+    }
+  }
+}

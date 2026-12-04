@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "Customer": {
+      "title": "Customer",
+      "description": "Khách hàng thuộc không gian riêng của người dùng.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Tên khách hàng"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian tạo (Firestore server timestamp)"
+        }
+      },
+      "required": ["name", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Mã hàng và toàn bộ trạng thái hạch toán bàn cắt (S) lưu dạng chuỗi JSON.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Mã hàng"
+        },
+        "buyer": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Khách hàng / Buyer"
+        },
+        "by": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Người lập"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 900000,
+          "description": "Toàn bộ đối tượng S của ứng dụng ở dạng chuỗi JSON"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật gần nhất (Firestore server timestamp)"
+        }
+      },
+      "required": ["code", "buyer", "by", "state", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Danh sách khách hàng riêng của từng người dùng đã đăng nhập."
+    },
+    "/users/{uid}/customers/{customerId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Danh sách mã hàng thuộc từng khách hàng của người dùng."
+    }
+  }
+}
