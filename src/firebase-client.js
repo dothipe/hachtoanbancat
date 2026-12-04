@@ -40,6 +40,7 @@ const EMBEDDED_FIREBASE_CONFIG = {
 
 export const ADMIN_EMAIL = 'aosomi@gmail.com';
 export const TRIAL_ORDER_LIMIT = 30;
+export const DEFAULT_TRIAL_STARTS_AT_MS = Date.parse('2028-01-01T00:00:00+07:00');
 
 async function loadFirebaseConfig() {
   try {
@@ -152,6 +153,73 @@ function makeCodedError(code, message) {
   return err;
 }
 
+export async function getAppConfig() {
+  if (!auth.currentUser) {
+    return {
+      trialStartsAt: new Date(DEFAULT_TRIAL_STARTS_AT_MS),
+      trialStartsAtMs: DEFAULT_TRIAL_STARTS_AT_MS,
+      isDefault: true
+    };
+  }
+  const docPath = 'config/app';
+  try {
+    const snap = await getDoc(doc(db, docPath));
+    if (!snap.exists()) {
+      return {
+        trialStartsAt: new Date(DEFAULT_TRIAL_STARTS_AT_MS),
+        trialStartsAtMs: DEFAULT_TRIAL_STARTS_AT_MS,
+        isDefault: true
+      };
+    }
+    const data = snap.data() || {};
+    const ms = toMs(data.trialStartsAt) || DEFAULT_TRIAL_STARTS_AT_MS;
+    return {
+      trialStartsAt: new Date(ms),
+      trialStartsAtMs: ms,
+      updatedAt: data.updatedAt || null,
+      isDefault: false
+    };
+  } catch (error) {
+    console.warn('Không đọc được config/app, dùng mốc mặc định:', error);
+    return {
+      trialStartsAt: new Date(DEFAULT_TRIAL_STARTS_AT_MS),
+      trialStartsAtMs: DEFAULT_TRIAL_STARTS_AT_MS,
+      isDefault: true
+    };
+  }
+}
+
+export async function adminSetTrialStartsAt(dateOrMs) {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền cấu hình ngày bắt đầu giới hạn.');
+  }
+  let ms = 0;
+  if (dateOrMs instanceof Date) {
+    ms = dateOrMs.getTime();
+  } else if (typeof dateOrMs === 'number') {
+    ms = dateOrMs;
+  } else {
+    ms = Date.parse(String(dateOrMs || ''));
+  }
+  if (!Number.isFinite(ms) || ms <= 0) {
+    throw new Error('Thời gian bắt đầu dùng thử không hợp lệ.');
+  }
+  const docPath = 'config/app';
+  try {
+    await setDoc(doc(db, docPath), {
+      trialStartsAt: Timestamp.fromMillis(ms),
+      updatedAt: serverTimestamp()
+    });
+    return {
+      trialStartsAt: new Date(ms),
+      trialStartsAtMs: ms,
+      isDefault: false
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, docPath);
+  }
+}
+
 export async function getUserProfile() {
   const uid = requireUid();
   const docPath = `users/${uid}`;
@@ -175,13 +243,18 @@ export async function ensureUserProfile(existingOrderCountHint = null) {
   try {
     const snap = await getDoc(userRef);
     if (snap.exists()) {
-      await updateDoc(userRef, {
+      const existingData = snap.data() || {};
+      const patch = {
         lastLoginAt: serverTimestamp(),
         email,
         displayName
-      });
+      };
+      if (!('trialOrders' in existingData)) {
+        patch.trialOrders = 0;
+      }
+      await updateDoc(userRef, patch);
       const fresh = await getDoc(userRef);
-      return { uid, ...(fresh.exists() ? fresh.data() : snap.data()) };
+      return { uid, ...(fresh.exists() ? fresh.data() : { ...existingData, ...patch }) };
     }
     let initialOrders = 0;
     if (typeof existingOrderCountHint === 'number' && Number.isFinite(existingOrderCountHint)) {
@@ -200,6 +273,7 @@ export async function ensureUserProfile(existingOrderCountHint = null) {
       lastLoginAt: serverTimestamp(),
       plan: 'trial',
       ordersCreated: initialOrders,
+      trialOrders: 0,
       paidUntil: null,
       adminNote: ''
     };
@@ -321,8 +395,16 @@ export async function createOrder(customerId, meta, stateStr) {
     const payload = buildOrderPayload(meta, stateStr);
     const txRes = await runTransaction(db, async tx => {
       const userRef = doc(db, userPath);
+      const cfgRef = doc(db, 'config/app');
       const userSnap = await tx.get(userRef);
+      const cfgSnap = await tx.get(cfgRef);
       const profile = userSnap.exists() ? userSnap.data() : null;
+      const cfgData = cfgSnap.exists() ? cfgSnap.data() : null;
+      const startsAtMs = (cfgData && cfgData.trialStartsAt && toMs(cfgData.trialStartsAt)) || DEFAULT_TRIAL_STARTS_AT_MS;
+      const trialActive = Date.now() >= startsAtMs;
+      const curOrders = profile ? Math.max(0, Number(profile.ordersCreated || 0)) : 0;
+      const curTrial = profile ? Math.max(0, Number(profile.trialOrders || 0)) : 0;
+
       if (!admin) {
         if (!profile) {
           throw makeCodedError('NO_PROFILE', 'Không tìm thấy hồ sơ người dùng. Vui lòng tải lại trang.');
@@ -330,28 +412,43 @@ export async function createOrder(customerId, meta, stateStr) {
         if (profile.plan === 'locked') {
           throw makeCodedError('ACCOUNT_LOCKED', 'Tài khoản của bạn đang bị khóa, không thể tạo mã hàng mới.');
         }
-        if (profile.plan === 'paid') {
-          const untilMs = toMs(profile.paidUntil);
-          if (!untilMs || untilMs <= Date.now()) {
-            throw makeCodedError('PAID_EXPIRED', 'Gói trả phí đã hết hạn, vui lòng liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để gia hạn.');
+        if (trialActive) {
+          if (profile.plan === 'paid') {
+            const untilMs = toMs(profile.paidUntil);
+            if (!untilMs || untilMs <= Date.now()) {
+              throw makeCodedError('PAID_EXPIRED', 'Gói trả phí đã hết hạn, vui lòng liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để gia hạn.');
+            }
+          } else if (curTrial >= TRIAL_ORDER_LIMIT) {
+            throw makeCodedError('TRIAL_LIMIT', 'Bạn đã dùng hết 30 đơn dùng thử, liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để nâng cấp.');
           }
-        } else if (Number(profile.ordersCreated || 0) >= TRIAL_ORDER_LIMIT) {
-          throw makeCodedError('TRIAL_LIMIT', 'Bạn đã dùng hết 30 đơn dùng thử, liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để nâng cấp.');
         }
       }
+
       const orderRef = doc(collection(db, colPath));
       tx.set(orderRef, payload);
-      let nextOrdersCreated = profile ? Math.max(0, Number(profile.ordersCreated || 0)) + 1 : null;
+
+      const nextOrdersCreated = profile ? curOrders + 1 : null;
+      const nextTrialOrders = profile ? (trialActive ? curTrial + 1 : curTrial) : null;
       if (profile) {
-        tx.update(userRef, { ordersCreated: nextOrdersCreated });
+        if (trialActive) {
+          tx.update(userRef, {
+            ordersCreated: nextOrdersCreated,
+            trialOrders: nextTrialOrders
+          });
+        } else {
+          tx.update(userRef, {
+            ordersCreated: nextOrdersCreated
+          });
+        }
       }
-      return { id: orderRef.id, nextOrdersCreated };
+      return { id: orderRef.id, nextOrdersCreated, nextTrialOrders };
     });
     const createdSnap = await getDoc(doc(db, `${colPath}/${txRes.id}`));
     return {
       id: txRes.id,
       ...(createdSnap.exists() ? createdSnap.data() : payload),
-      _ordersCreated: txRes.nextOrdersCreated
+      _ordersCreated: txRes.nextOrdersCreated,
+      _trialOrders: txRes.nextTrialOrders
     };
   } catch (error) {
     if (error && (error.code === 'TRIAL_LIMIT' || error.code === 'PAID_EXPIRED' || error.code === 'ACCOUNT_LOCKED' || error.code === 'NO_PROFILE')) {
@@ -437,6 +534,10 @@ export async function adminUpdateUser(targetUid, patch) {
     const n = Math.floor(Number(patch.ordersCreated));
     clean.ordersCreated = Number.isFinite(n) && n >= 0 ? n : 0;
   }
+  if (patch && 'trialOrders' in patch) {
+    const n = Math.floor(Number(patch.trialOrders));
+    clean.trialOrders = Number.isFinite(n) && n >= 0 ? n : 0;
+  }
   if (patch && 'adminNote' in patch) {
     clean.adminNote = String(patch.adminNote ?? '').slice(0, 1000);
   }
@@ -449,9 +550,148 @@ export async function adminUpdateUser(targetUid, patch) {
   }
 }
 
+export async function getPublicStats() {
+  try {
+    const snap = await getDoc(doc(db, 'stats/public'));
+    if (!snap.exists()) return null;
+    const data = snap.data() || {};
+    return {
+      users: Math.max(0, Math.floor(Number(data.users || 0))),
+      orders: Math.max(0, Math.floor(Number(data.orders || 0))),
+      updatedAt: data.updatedAt || null
+    };
+  } catch (error) {
+    console.warn('Không đọc được stats/public:', error);
+    return null;
+  }
+}
+
+export async function adminPublishPublicStats() {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền cập nhật số liệu công khai.');
+  }
+  const docPath = 'stats/public';
+  try {
+    const snap = await getDocs(collection(db, 'users'));
+    const users = snap.size;
+    let orders = 0;
+    snap.docs.forEach(d => {
+      const val = Number(d.data()?.ordersCreated || 0);
+      if (Number.isFinite(val) && val > 0) orders += Math.floor(val);
+    });
+    await setDoc(doc(db, docPath), {
+      users,
+      orders,
+      updatedAt: serverTimestamp()
+    });
+    const fresh = await getDoc(doc(db, docPath));
+    const data = fresh.exists() ? fresh.data() : { users, orders, updatedAt: new Date() };
+    return {
+      users: Math.max(0, Math.floor(Number(data.users ?? users))),
+      orders: Math.max(0, Math.floor(Number(data.orders ?? orders))),
+      updatedAt: data.updatedAt || new Date()
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, docPath);
+  }
+}
+
+export async function listVisibleTestimonials() {
+  try {
+    const q = query(collection(db, 'testimonials'), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    return snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(t => t.visible === true)
+      .slice(0, 6);
+  } catch (error) {
+    console.warn('Không tải được nhận xét người dùng:', error);
+    return [];
+  }
+}
+
+export async function listAllTestimonials() {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền quản lý nhận xét.');
+  }
+  const colPath = 'testimonials';
+  try {
+    const q = query(collection(db, colPath), orderBy('createdAt', 'desc'));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, colPath);
+  }
+}
+
+export async function adminCreateTestimonial({ workshop, person, quote, visible }) {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền thêm nhận xét.');
+  }
+  const cleanWorkshop = clipStr(workshop, 120);
+  const cleanPerson = clipStr(person, 120);
+  const cleanQuote = clipStr(quote, 600);
+  if (!cleanWorkshop) throw new Error('Tên xưởng / đơn vị không được để trống.');
+  if (!cleanQuote) throw new Error('Nội dung nhận xét không được để trống.');
+  const colPath = 'testimonials';
+  try {
+    const ref = await addDoc(collection(db, colPath), {
+      workshop: cleanWorkshop,
+      person: cleanPerson,
+      quote: cleanQuote,
+      visible: Boolean(visible),
+      createdAt: serverTimestamp()
+    });
+    const snap = await getDoc(ref);
+    return {
+      id: ref.id,
+      ...(snap.exists() ? snap.data() : { workshop: cleanWorkshop, person: cleanPerson, quote: cleanQuote, visible: Boolean(visible) })
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.CREATE, colPath);
+  }
+}
+
+export async function adminUpdateTestimonial(id, { workshop, person, quote, visible }) {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền sửa nhận xét.');
+  }
+  const cleanWorkshop = clipStr(workshop, 120);
+  const cleanPerson = clipStr(person, 120);
+  const cleanQuote = clipStr(quote, 600);
+  if (!cleanWorkshop) throw new Error('Tên xưởng / đơn vị không được để trống.');
+  if (!cleanQuote) throw new Error('Nội dung nhận xét không được để trống.');
+  const docPath = `testimonials/${id}`;
+  try {
+    await updateDoc(doc(db, docPath), {
+      workshop: cleanWorkshop,
+      person: cleanPerson,
+      quote: cleanQuote,
+      visible: Boolean(visible)
+    });
+    const snap = await getDoc(doc(db, docPath));
+    return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, docPath);
+  }
+}
+
+export async function adminDeleteTestimonial(id) {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền xóa nhận xét.');
+  }
+  const docPath = `testimonials/${id}`;
+  try {
+    await deleteDoc(doc(db, docPath));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, docPath);
+  }
+}
+
 window.HTBC_FB = {
   ADMIN_EMAIL,
   TRIAL_ORDER_LIMIT,
+  DEFAULT_TRIAL_STARTS_AT_MS,
   auth,
   db,
   Timestamp,
@@ -459,6 +699,8 @@ window.HTBC_FB = {
   signInGoogle,
   signOutUser,
   isCurrentUserAdmin,
+  getAppConfig,
+  adminSetTrialStartsAt,
   getUserProfile,
   ensureUserProfile,
   listCustomers,
@@ -472,7 +714,14 @@ window.HTBC_FB = {
   touchOrderOpened,
   deleteOrder,
   listAllUsers,
-  adminUpdateUser
+  adminUpdateUser,
+  getPublicStats,
+  adminPublishPublicStats,
+  listVisibleTestimonials,
+  listAllTestimonials,
+  adminCreateTestimonial,
+  adminUpdateTestimonial,
+  adminDeleteTestimonial
 };
 
 window.dispatchEvent(new CustomEvent('htbc-fb-ready'));

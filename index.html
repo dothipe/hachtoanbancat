@@ -220,6 +220,21 @@ select{border-radius:8px;padding:7px 8px}
 .adm-preset button{padding:4px 10px;font-size:12px}
 .adm-preview{padding:8px 10px;border-radius:8px;background:var(--acs);border:1px solid var(--ln);font-size:12px;margin:8px 0}
 @media(max-width:780px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-body{padding:12px}.adm-acts{min-width:160px}}
+.home-pubstats{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:13px}
+.testi-box{margin-top:14px}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.testi-card{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.testi-quote{margin:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line}
+.testi-meta{font-size:12px;color:var(--mut);margin-top:auto}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.adm-tabs button.on{background:var(--ac);color:var(--sf);border-color:var(--ac);font-weight:700}
+.adm-cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.adm-cfg-card{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:12px}
+.adm-cfg-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.adm-cfg-row input[type=datetime-local]{flex:1 1 190px;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:6px 8px}
+.adm-warn-banner{padding:8px 12px;border-radius:8px;border:1px solid #d4a72c;background:var(--hl);color:#7a5600;font-size:12px;font-weight:500}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .adm-warn-banner{color:#ffe082;border-color:#9e7d1a}}
+:root[data-theme="dark"] .adm-warn-banner{color:#ffe082;border-color:#9e7d1a}
 </style></head><body><header class="top"><div class="in"><img class="logo" alt="Logo H:N Official" src="images/logo-hn.jpg"><div class="brand"><b>Hạch toán bàn cắt</b><span>Sơ đồ · lớp · bàn · định mức vải</span></div><span class="sp"></span><span class="auth-slot" id="authSlot"></span><button class="pill gbtn" data-gopen="1" type="button">Hướng dẫn</button></div></header>
 <main>
 <div id="cloudArea"></div>
@@ -263,9 +278,9 @@ select{border-radius:8px;padding:7px 8px}
 <footer class="foot"><div class="in"><img class="logo" alt="H:N Official" src="images/logo-hn.jpg"><div class="tx"><b>Phần mềm được phát triển bởi Hiệp Hữu Nguyễn</b><span>Liên hệ để tạo phần mềm riêng cho bạn, bất cứ phần mềm nào, trong bất cứ lĩnh vực nào. Bạn chỉ việc lên ý tưởng, tôi sẽ làm cho bạn!</span></div><div class="ct"><a class="pill" href="https://zalo.me/0968210586" target="_blank" rel="noopener">Zalo: 0968 210 586</a><a class="pill" href="mailto:aosomi@gmail.com">Email: aosomi@gmail.com</a><a class="pill" href="https://fb.me/dothipe" target="_blank" rel="noopener">Facebook: fb.me/dothipe</a></div><div class="cp">Contact at: Hiệp Hữu Nguyễn · H:N Official · Dữ liệu được lưu ngay trên trình duyệt của bạn.</div></div></footer>
 
 <div class="mdl" id="guide" hidden><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gtl"><div class="gh"><b id="gtl">Hướng dẫn sử dụng</b><button data-gclose="1">Đóng</button></div><div class="gb"><nav class="gn"><a href="#" data-ggo="g0">Bắt đầu từ đâu?</a><a href="#" data-ggo="gstart">Bước 0: Đăng nhập, Trang chủ và tạo mã hàng</a><a href="#" data-ggo="g1">Bước 1: Chọn nguyên liệu và nhập thông số</a><a href="#" data-ggo="g2">Bước 2: Nhập kế hoạch sản xuất (KHSX)</a><a href="#" data-ggo="g3">Bước 3: Bấm Auto và đọc kết quả</a><a href="#" data-ggo="g4">Bước 4: Một màu có nhiều đợt xuất (dự phòng và trừ bù)</a><a href="#" data-ggo="g5">Bước 5: Gộp cắt nhiều PO hoặc nhiều màu</a><a href="#" data-ggo="gm">Nhiều loại nguyên liệu</a><a href="#" data-ggo="g6">Bước 6: Xem tổng hợp và xuất Excel</a><a href="#" data-ggo="gnorm">Định mức khách hàng và định mức ngoài</a><a href="#" data-ggo="gprofile">Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</a><a href="#" data-ggo="gq">Mẹo và câu hỏi thường gặp</a></nav><article class="gc" id="gcont"><section id="g0"><h3>Bắt đầu từ đâu?</h3><div class="gvid"><div class="gvid-hd"><b>Video hướng dẫn sử dụng chi tiết</b><a class="pill" href="https://drive.google.com/file/d/1u27EBLxRCUEG1oB3dnRZ3GY9534rWIS0/view?usp=sharing" target="_blank" rel="noopener">Mở trên Google Drive</a></div><div class="gvid-frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1u27EBLxRCUEG1oB3dnRZ3GY9534rWIS0/preview" title="Video hướng dẫn sử dụng Hạch toán bàn cắt" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div><p>Phần mềm giúp bạn <b>tính cách cắt vải</b> cho một mã hàng: mỗi sơ đồ gồm những size nào, cắt bao nhiêu lớp, bao nhiêu bàn, cần bao nhiêu mét vải. Bạn chỉ cần nhập số lượng đơn hàng, bấm <b>Auto</b>, phần mềm tự tính. Muốn sửa gì thì sửa tay, phần còn lại tự tính tiếp.</p>
-<div class="gt3"><div><b>Chỉ 6 bước</b><ol><li>Vào Trang chủ (dùng thử ở <b>Chế độ khách (Demo)</b> tối đa 1 mã hàng hoặc <b>Đăng nhập Google</b> để dùng thử 30 đơn), bấm <b>+ Tạo mã hàng mới</b>.</li><li>Chọn nguyên liệu và nhập thông số (thường để mặc định).</li><li>Nhập kế hoạch sản xuất (KHSX): PO, màu, số lượng từng size.</li><li>Bấm <b>Auto tất cả</b>.</li><li>Nhập <b>Dài sơ đồ (m)</b> do phòng giác sơ đồ cung cấp để ra mét vải.</li><li>Xuất Excel gửi tổ cắt.</li></ol></div>
+<div class="gt3"><div><b>Chỉ 6 bước</b><ol><li>Vào Trang chủ (dùng thử ở <b>Chế độ khách (Demo)</b> tối đa 1 mã hàng hoặc <b>Đăng nhập Google</b> — hiện đang mở dùng miễn phí, từ <b class="guide-trial-date">01/01/2028</b> áp dụng gói dùng thử 30 đơn), bấm <b>+ Tạo mã hàng mới</b>.</li><li>Chọn nguyên liệu và nhập thông số (thường để mặc định).</li><li>Nhập kế hoạch sản xuất (KHSX): PO, màu, số lượng từng size.</li><li>Bấm <b>Auto tất cả</b>.</li><li>Nhập <b>Dài sơ đồ (m)</b> do phòng giác sơ đồ cung cấp để ra mét vải.</li><li>Xuất Excel gửi tổ cắt.</li></ol></div>
 <div><b>Từ cần biết</b><dl><dt>PO / đợt xuất</dt><dd>Một đơn hàng hoặc một lần giao hàng.</dd><dt>KHSX</dt><dd>Kế hoạch sản xuất: bảng số lượng từng size theo PO và màu.</dd><dt>Sơ đồ</dt><dd>Một kiểu xếp các size lên vải, ví dụ <i>S/1; M/2; L/2</i> nghĩa là 1 áo S, 2 áo M, 2 áo L trong một sơ đồ.</dd><dt>Tỉ lệ</dt><dd>Số con của từng size trong một sơ đồ.</dd><dt>Lớp</dt><dd>Số lớp vải trải chồng lên nhau cho sơ đồ đó. Số con cắt ra = tỉ lệ × số lớp.</dd><dt>Bàn</dt><dd>Một bàn cắt chứa tối đa một số lớp nhất định (mặc định 100).</dd><dt>Dự phòng</dt><dd>Số con cắt thêm cho đợt đầu để bù hao hụt, sẽ trừ lại ở đợt cuối.</dd></dl></div></div></section><section id="gstart"><h3>Bước 0: Đăng nhập, Trang chủ và tạo mã hàng</h3><ol><li><b>Chế độ khách (Demo, chưa đăng nhập)</b>: bạn có thể dùng thử ngay trên <b>Trang chủ</b> với tối đa <b>1 mã hàng demo</b>, dữ liệu chỉ lưu cục bộ trên trình duyệt hiện tại (có thể xóa mã hàng demo để tạo lại). Bấm <b>Đăng nhập Google</b> ở góc trên phải hoặc trên Trang chủ để lưu dữ liệu lên đám mây, đồng bộ trên mọi thiết bị. Khi đăng nhập, nếu trình duyệt đang có mã hàng demo, hệ thống sẽ hỏi bạn có muốn chuyển vào tài khoản hay giữ riêng.</li>
-<li><b>Gói dùng thử 30 đơn &amp; gói trả phí</b>: tài khoản Google mới được tặng <b>30 đơn dùng thử</b> (tính tổng số lần tạo mới và nhân bản từ trước đến nay, không giảm khi xóa). Sau khi hết 30 đơn (hoặc khi gói trả phí hết hạn), các mã hàng đã tạo vẫn mở, xem, chỉnh sửa và xuất Excel bình thường; để tạo thêm không giới hạn, liên hệ <b>Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com)</b> để nâng cấp.</li>
+<li><b>Dùng miễn phí hiện tại &amp; gói dùng thử 30 đơn</b>: hiện tại tài khoản Google được <b>dùng miễn phí không giới hạn số đơn</b>. Kể từ mốc <b class="guide-trial-date">01/01/2028</b>, hệ thống mới bắt đầu đếm gói dùng thử <b>30 đơn</b> (đếm lại từ 0 cho các đơn tạo mới hoặc nhân bản từ ngày đó trở đi; các đơn tạo trong thời gian miễn phí trước mốc đó không tính vào 30 đơn, và không giảm khi xóa). Sau khi hết 30 đơn (hoặc khi gói trả phí hết hạn), các mã hàng đã tạo vẫn mở, xem, chỉnh sửa và xuất Excel bình thường; để tạo thêm không giới hạn, liên hệ <b>Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com)</b> để nâng cấp.</li>
 <li><b>Trang chủ</b>: có ô tìm kiếm theo mã hàng hoặc tên khách hàng, bộ lọc theo từng khách hàng (<b>Tất cả khách hàng</b>), cùng danh sách các mã hàng đã mở hoặc tạo gần đây nhất. Mỗi dòng có các nút <b>Mở</b>, <b>Xuất báo cáo</b>, <b>Xuất phiếu cắt</b>, <b>Nhân bản</b>, <b>Đổi tên</b> và <b>Xóa</b> (bấm Xóa luôn hỏi xác nhận lại). Nếu đã quá 14 ngày chưa xuất JSON sao lưu, Trang chủ sẽ hiện một dòng nhắc nhỏ kèm nút <b>Xuất JSON</b>.</li>
 <li>Bấm <b>+ Tạo mã hàng mới</b>: nhập <b>Mã hàng</b>, chọn <b>Khách hàng</b> có sẵn hoặc bấm <b>+ Thêm khách hàng mới</b> để tạo nhanh rồi bấm <b>Tạo mã hàng</b>. Tên khách hàng sẽ được tự điền vào ô <b>Khách hàng / Buyer</b> trong KHSX và con trỏ tự đặt sẵn ở ô <b>PO</b> đầu tiên.</li>
 <li>Ứng dụng mở màn hình hạch toán trống để bạn nhập KHSX từ đầu, với thông số mặc định <b>Hao hụt vải (%) = 0</b> và <b>Dư tối đa (con/size) = 5</b>.</li>
@@ -335,7 +350,7 @@ select{border-radius:8px;padding:7px 8px}
 <li><span class="st-tag st-warn">DƯ NHIỀU</span> (vàng): khi lượng vải dư vượt trên ngưỡng cho phép (mặc định &gt; 3%).</li>
 <li><b>-</b>: khi chưa nhập cả ĐM khách và Mét vải về, hoặc còn sơ đồ chưa nhập <b>Dài sơ đồ (m)</b>.</li></ul></section><section id="gprofile"><h3>Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</h3><ul><li><b>Bảng điều khiển hồ sơ</b>: bấm nút <b>Hồ sơ &amp; JSON</b> trên Trang chủ (hoặc bấm vào tên tài khoản ở góc trên phải / nút <b>Hồ sơ</b> trong màn hình hạch toán) để mở cửa sổ quản lý dạng cây <b>Khách hàng &rsaquo; Mã hàng</b>.</li>
 <li>Trong bảng điều khiển này bạn có thể: tìm kiếm nhanh theo khách hàng hoặc mã hàng, sắp xếp theo mới cập nhật hoặc theo tên, thêm/đổi tên/xóa khách hàng và mã hàng, <b>Nhân bản</b> mã hàng, <b>Xuất JSON</b> / <b>Nhập JSON</b> để sao lưu (ở chế độ khách Demo vẫn tuân theo giới hạn tối đa 1 mã hàng; sau 14 ngày chưa xuất JSON, Trang chủ sẽ nhắc sao lưu), và <b>Đăng xuất</b> khi đang đăng nhập.</li>
-<li><b>Sao chép nguyên liệu</b>: ngay cạnh tab nguyên liệu đang xem có nút <b>Sao chép</b>. Bấm vào sẽ tạo một bản sao độc lập (có gắn ngày giờ) chứa toàn bộ thông số, sơ đồ, số lớp, dự phòng và màu của nguyên liệu đó để bạn thử phương án khác mà vẫn giữ nguyên bản gốc để đối chiếu như một bản backup. Bản sao có thể đổi tên hoặc xóa bình thường; riêng tab <b>Vải chính</b> gốc không xóa được.</li></ul></section><section id="gq"><h3>Mẹo và câu hỏi thường gặp</h3><dl class="faq"><dt>Dữ liệu của tôi được lưu ở đâu và dùng thử được bao nhiêu đơn?</dt><dd>Ở <b>Chế độ khách (Demo)</b> (chưa đăng nhập), bạn dùng thử tối đa <b>1 mã hàng demo</b> và dữ liệu chỉ lưu trên trình duyệt của máy đang dùng. Khi <b>Đăng nhập Google</b>, dữ liệu tự lưu trên tài khoản Google (Firebase) để dùng trên mọi thiết bị với gói dùng thử tối đa <b>30 đơn đã tạo</b> (tính cả tạo mới và nhân bản, không giảm khi xóa). Hết 30 đơn bạn vẫn mở, sửa và xuất Excel các đơn cũ bình thường; liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để nâng cấp gói trả phí không giới hạn.</dd>
+<li><b>Sao chép nguyên liệu</b>: ngay cạnh tab nguyên liệu đang xem có nút <b>Sao chép</b>. Bấm vào sẽ tạo một bản sao độc lập (có gắn ngày giờ) chứa toàn bộ thông số, sơ đồ, số lớp, dự phòng và màu của nguyên liệu đó để bạn thử phương án khác mà vẫn giữ nguyên bản gốc để đối chiếu như một bản backup. Bản sao có thể đổi tên hoặc xóa bình thường; riêng tab <b>Vải chính</b> gốc không xóa được.</li></ul></section><section id="gq"><h3>Mẹo và câu hỏi thường gặp</h3><dl class="faq"><dt>Dữ liệu của tôi được lưu ở đâu và dùng thử được bao nhiêu đơn?</dt><dd>Ở <b>Chế độ khách (Demo)</b> (chưa đăng nhập), bạn dùng thử tối đa <b>1 mã hàng demo</b> và dữ liệu chỉ lưu trên trình duyệt của máy đang dùng. Khi <b>Đăng nhập Google</b>, dữ liệu tự lưu trên tài khoản Google (Firebase) để dùng trên mọi thiết bị. Hiện tại phần mềm đang mở dùng miễn phí không giới hạn số đơn; kể từ <b class="guide-trial-date">01/01/2028</b> mới bắt đầu tính gói dùng thử tối đa <b>30 đơn đã tạo</b> kể từ mốc đó (tính cả tạo mới và nhân bản, không giảm khi xóa). Hết 30 đơn bạn vẫn mở, sửa và xuất Excel các đơn cũ bình thường; liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để nâng cấp gói trả phí không giới hạn.</dd>
 <dt>Tôi có thể thử thay đổi mà không mất bản cũ không?</dt><dd>Có. Bạn có thể dùng nút <b>Nhân bản</b> mã hàng (ở Trang chủ hoặc Bảng điều khiển hồ sơ) để tạo mã hàng bản sao, hoặc bấm nút <b>Sao chép</b> cạnh tab nguyên liệu để tạo bản sao độc lập cho nguyên liệu đang xem và giữ nguyên bản gốc để đối chiếu.</dd>
 <dt>Auto không ra kết quả đẹp hoặc báo không đạt?</dt><dd>Thử tăng <b>Dư tối đa (con/size)</b> lên 2 đến 5, tăng <b>Tỷ lệ lớn nhất</b>, hoặc bấm Auto nhiều lần để xem phương án khác.</dd>
 <dt>Tôi muốn tự quyết một sơ đồ?</dt><dd>Gõ tay tỉ lệ và số lớp vào sơ đồ đó, ô chuyển sang màu xanh và Auto sẽ giữ nguyên, chỉ tính tiếp phần còn lại.</dd>
@@ -348,7 +363,7 @@ select{border-radius:8px;padding:7px 8px}
 <div class="mdl topmost" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><p id="mp"></p><div class="mbt"><button id="mno" data-mno="1"></button><button class="p dg" id="mok" data-mok="1"></button></div></div></div>
 <div class="mdl topmost" id="inmodal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="imt"><h3 id="imt"></h3><p id="imp" style="margin-bottom:10px"></p><input id="inval" type="text" maxlength="120" style="width:100%;text-align:left;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;margin-bottom:14px"><div class="mbt"><button id="inno" type="button">Hủy</button><button class="p" id="inok" type="button">Lưu</button></div></div></div>
 <div class="mdl topmost" id="pasteModal" hidden><div class="mbox pastebox" role="dialog" aria-modal="true" aria-labelledby="ptl"><h3 id="ptl">Dán dữ liệu từ Excel vào KHSX</h3><p class="mut" id="pasteHint" style="margin-bottom:8px"></p><textarea id="pasteText" rows="8" style="width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical;margin-bottom:10px" placeholder="Dán dữ liệu đã copy từ Excel (Ctrl+V / Cmd+V hoặc nhấn giữ -&gt; Dán)..."></textarea><div class="co-field"><label for="pasteMode">Cách áp dụng</label><select id="pasteMode"><option value="append">Thêm tiếp vào bảng KHSX (tự thay dòng trống nếu chưa nhập)</option><option value="replace">Ghi đè toàn bộ các dòng KHSX hiện tại</option></select></div><div class="bad" id="pasteErr" style="font-size:12px;min-height:18px;margin-bottom:8px"></div><div class="mbt"><button id="pasteCancel" type="button">Hủy</button><button class="p" id="pasteApply" type="button">Áp dụng vào KHSX</button></div></div></div>
-<div class="mdl adm-layer" id="adminModal" hidden><div class="admbox" role="dialog" aria-modal="true" aria-labelledby="admtl"><div class="gh"><div><b id="admtl">Quản trị người dùng &amp; gói cước</b><div class="mut" style="font-size:12px">Quản lý tài khoản Google, gói dùng thử (30 đơn), gia hạn và trạng thái sử dụng</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="admRefresh" type="button">Làm mới</button><button class="p" data-admclose="1" type="button">Đóng</button></div></div><div class="adm-body"><div class="kpi-grid" id="admKpis"></div><div class="adm-tools"><input id="admSearch" type="search" placeholder="Tìm theo email, tên hiển thị hoặc ghi chú..." autocomplete="off"><select id="admFilter" aria-label="Lọc gói"><option value="all">Tất cả gói</option><option value="trial">Dùng thử (trial)</option><option value="paid">Trả phí (paid)</option><option value="locked">Đã khóa (locked)</option><option value="expiring">Sắp hết hạn (≤ 30 ngày)</option><option value="exhausted">Hết lượt / Hết hạn</option></select><select id="admSort" aria-label="Sắp xếp"><option value="login_desc">Sắp xếp: Đăng nhập gần nhất</option><option value="created_desc">Sắp xếp: Ngày tạo mới nhất</option><option value="orders_desc">Sắp xếp: Đơn đã tạo (nhiều nhất)</option><option value="paid_asc">Sắp xếp: Hạn trả phí gần nhất</option><option value="email_asc">Sắp xếp: Email (A–Z)</option></select></div><div id="admMsgWrap"></div><div class="sc" id="admTableWrap"></div></div></div></div>
+<div class="mdl adm-layer" id="adminModal" hidden><div class="admbox" role="dialog" aria-modal="true" aria-labelledby="admtl"><div class="gh"><div><b id="admtl">Quản trị hệ thống, gói cước &amp; nhận xét</b><div class="mut" style="font-size:12px">Quản lý mốc dùng thử, số liệu công khai, tài khoản Google và nhận xét thật từ xưởng</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="admRefresh" type="button">Làm mới</button><button class="p" data-admclose="1" type="button">Đóng</button></div></div><div class="adm-body"><div class="adm-tabs" id="admTabs"><button type="button" id="admTabUsers" class="on">Người dùng &amp; Cấu hình</button><button type="button" id="admTabTesti">Nhận xét ("Xưởng đang dùng")</button></div><div id="admMsgWrap"></div><div id="admUsersPane"><div class="kpi-grid" id="admKpis" style="margin-bottom:12px"></div><div id="admCfgWrap" style="margin-bottom:12px"></div><div class="adm-tools" style="margin-bottom:10px"><input id="admSearch" type="search" placeholder="Tìm theo email, tên hiển thị hoặc ghi chú..." autocomplete="off"><select id="admFilter" aria-label="Lọc gói"><option value="all">Tất cả gói</option><option value="trial">Dùng thử (trial)</option><option value="paid">Trả phí (paid)</option><option value="locked">Đã khóa (locked)</option><option value="expiring">Sắp hết hạn (≤ 30 ngày)</option><option value="exhausted">Hết lượt / Hết hạn</option></select><select id="admSort" aria-label="Sắp xếp"><option value="login_desc">Sắp xếp: Đăng nhập gần nhất</option><option value="created_desc">Sắp xếp: Ngày tạo mới nhất</option><option value="orders_desc">Sắp xếp: Đơn đã tạo (nhiều nhất)</option><option value="trial_desc">Sắp xếp: Đơn dùng thử (nhiều nhất)</option><option value="paid_asc">Sắp xếp: Hạn trả phí gần nhất</option><option value="email_asc">Sắp xếp: Email (A–Z)</option></select></div><div class="sc" id="admTableWrap"></div></div><div id="admTestiPane" hidden><div id="admTestiWrap"></div></div></div></div></div>
 <div class="mdl adm-act-layer" id="adminActionModal" hidden><div class="mbox cobox" role="dialog" aria-modal="true" aria-labelledby="admActTitle"><h3 id="admActTitle"></h3><p class="mut" id="admActDesc" style="margin-bottom:10px"></p><div id="admActForm"></div><div class="bad" id="admActErr" style="font-size:12px;min-height:18px;margin-bottom:8px"></div><div class="mbt"><button id="admActCancel" type="button">Hủy</button><button class="p" id="admActSubmit" type="button">Tiếp tục</button></div></div></div>
 <script>
 /* ---------- Bộ giải ---------- */
@@ -1036,7 +1051,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,mat=cm();
  else return;
  save();render()});
 document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;if(d.mok){const f=PEND;closeAsk();if(f)f();return}
- if(d.gopen){$('#guide').hidden=false;try{document.body.style.overflow='hidden';$('#gcont').scrollTop=0}catch(e){}return}
+ if(d.gopen){updateGuideTrialDates();$('#guide').hidden=false;try{document.body.style.overflow='hidden';$('#gcont').scrollTop=0}catch(e){}return}
  if(d.gclose||t.id=='guide'){$('#guide').hidden=true;try{document.body.style.overflow=''}catch(e){}return}
  if(d.ggo!==undefined){e.preventDefault&&e.preventDefault();const s=$('#'+d.ggo);try{s.scrollIntoView({block:'start'})}catch(x){}return}
  if(d.mno||t.id=='modal'){closeAsk();return}
@@ -1099,10 +1114,14 @@ const BACKUP_REMIND_MS=BACKUP_REMIND_DAYS*86400000;
 const GUEST_ORDER_LIMIT=1;
 const ADMIN_EMAIL='aosomi@gmail.com';
 const TRIAL_ORDER_LIMIT=30;
+const DEFAULT_TRIAL_STARTS_AT_MS=Date.parse('2028-01-01T00:00:00+07:00');
+const PUBLIC_STATS_MIN_USERS=100;
+const PUBLIC_STATS_MIN_ORDERS=500;
 let FB_USER=null,USER_PROFILE=null,VIEW_MODE='home',CUSTOMERS=[],ORDERS_BY_CUST={},EXPANDED_CUSTS=new Set(),ACTIVE_CUST_ID=null,ACTIVE_ORDER_ID=null;
 let SAVE_STATE='idle',SAVE_MSG='',SAVE_TIMER=null,CLOUD_LOADING=false;
 let HOME_QUERY='',HOME_CUST_FILTER='',HOME_NOTE='',CP_QUERY='',CP_SORT='recent',CP_NOTE='',CO_NEW_CUST_MODE=false,CO_BUSY=false;
-let ADMIN_USERS=[],ADMIN_LOADING=false,ADMIN_QUERY='',ADMIN_FILTER='all',ADMIN_SORT='login_desc',ADMIN_MSG='',ADMIN_MSG_ERR=false,ADMIN_ACT=null;
+let APP_CONFIG={trialStartsAtMs:DEFAULT_TRIAL_STARTS_AT_MS,isDefault:true},PUBLIC_STATS=null,PUBLIC_TESTIMONIALS=[];
+let ADMIN_USERS=[],ADMIN_TESTIMONIALS=[],ADMIN_TAB='users',ADMIN_LOADING=false,ADMIN_QUERY='',ADMIN_FILTER='all',ADMIN_SORT='login_desc',ADMIN_MSG='',ADMIN_MSG_ERR=false,ADMIN_ACT=null;
 
 const ordersOf=cid=>ORDERS_BY_CUST[cid]||[];
 const totalOrdersCount=()=>CUSTOMERS.reduce((s,c)=>s+ordersOf(c.id).length,0);
@@ -1214,33 +1233,55 @@ function fmtDate(ts){
  try{return new Date(ms).toLocaleDateString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric'})}catch(e){return ''}
 }
 
-function getPlanAccess(profile=USER_PROFILE){
+function getTrialStartsAtMs(){
+ const ms=APP_CONFIG&&Number(APP_CONFIG.trialStartsAtMs);
+ return Number.isFinite(ms)&&ms>0?ms:DEFAULT_TRIAL_STARTS_AT_MS;
+}
+
+function isTrialLimitActive(now=Date.now()){
+ return now>=getTrialStartsAtMs();
+}
+
+function updateGuideTrialDates(){
+ const label=fmtDate(getTrialStartsAtMs())||'01/01/2028';
+ document.querySelectorAll('.guide-trial-date').forEach(el=>{el.textContent=label});
+}
+
+function getPlanAccess(profile=USER_PROFILE,now=Date.now()){
+ const trialActive=isTrialLimitActive(now);
  if(!FB_USER){
   const cnt=totalOrdersCount();
-  return{mode:'guest',canCreate:cnt<GUEST_ORDER_LIMIT,canEdit:true,isLocked:false,isAdmin:false,ordersCreated:cnt,paidUntilMs:0};
+  return{mode:'guest',canCreate:cnt<GUEST_ORDER_LIMIT,canEdit:true,isLocked:false,isAdmin:false,ordersCreated:cnt,trialOrders:0,paidUntilMs:0,trialActive:false};
  }
  if(isAdminUser()){
-  return{mode:'admin',canCreate:true,canEdit:true,isLocked:false,isAdmin:true,ordersCreated:Math.max(0,Number((profile&&profile.ordersCreated)||0)),paidUntilMs:tsMs(profile&&profile.paidUntil)};
+  return{mode:'admin',canCreate:true,canEdit:true,isLocked:false,isAdmin:true,ordersCreated:Math.max(0,Number((profile&&profile.ordersCreated)||0)),trialOrders:Math.max(0,Number((profile&&profile.trialOrders)||0)),paidUntilMs:tsMs(profile&&profile.paidUntil),trialActive};
  }
  if(!profile){
-  return{mode:'loading',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated:0,paidUntilMs:0};
+  return{mode:'loading',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated:0,trialOrders:0,paidUntilMs:0,trialActive};
  }
  const plan=String(profile.plan||'trial');
  const ordersCreated=Math.max(0,Number(profile.ordersCreated||0));
+ const trialOrders=Math.max(0,Number(profile.trialOrders||0));
  const paidUntilMs=tsMs(profile.paidUntil);
  if(plan==='locked'){
-  return{mode:'locked',canCreate:false,canEdit:false,isLocked:true,isAdmin:false,ordersCreated,paidUntilMs};
+  return{mode:'locked',canCreate:false,canEdit:false,isLocked:true,isAdmin:false,ordersCreated,trialOrders,paidUntilMs,trialActive};
+ }
+ if(!trialActive){
+  if(plan==='paid'&&paidUntilMs>now){
+   return{mode:'paid',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,trialOrders,paidUntilMs,trialActive:false};
+  }
+  return{mode:'free_period',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,trialOrders,paidUntilMs,trialActive:false};
  }
  if(plan==='paid'){
-  if(paidUntilMs>Date.now()){
-   return{mode:'paid',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,paidUntilMs};
+  if(paidUntilMs>now){
+   return{mode:'paid',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,trialOrders,paidUntilMs,trialActive:true};
   }
-  return{mode:'paid_expired',canCreate:false,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,paidUntilMs};
+  return{mode:'paid_expired',canCreate:false,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,trialOrders,paidUntilMs,trialActive:true};
  }
- if(ordersCreated<TRIAL_ORDER_LIMIT){
-  return{mode:'trial',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,paidUntilMs:0};
+ if(trialOrders<TRIAL_ORDER_LIMIT){
+  return{mode:'trial',canCreate:true,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,trialOrders,paidUntilMs:0,trialActive:true};
  }
- return{mode:'trial_exhausted',canCreate:false,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,paidUntilMs:0};
+ return{mode:'trial_exhausted',canCreate:false,canEdit:true,isLocked:false,isAdmin:false,ordersCreated,trialOrders,paidUntilMs:0,trialActive:true};
 }
 
 function showPlanLimitDialog(modeOrCode){
@@ -1274,7 +1315,13 @@ function checkCloudEditAllowed(silent=false){
 async function handleOrderCreateError(err,fallbackMsg){
  const code=err&&err.code?String(err.code):'';
  if(code==='TRIAL_LIMIT'||code==='PAID_EXPIRED'||code==='ACCOUNT_LOCKED'){
-  try{if(window.HTBC_FB)USER_PROFILE=await window.HTBC_FB.getUserProfile()||USER_PROFILE}catch(e){}
+  try{
+   if(window.HTBC_FB){
+    APP_CONFIG=await window.HTBC_FB.getAppConfig();
+    updateGuideTrialDates();
+    USER_PROFILE=await window.HTBC_FB.getUserProfile()||USER_PROFILE;
+   }
+  }catch(e){}
   renderCloudUI();
   showPlanLimitDialog(code);
   return true;
@@ -1455,10 +1502,13 @@ function renderPlanBanner(){
  if(!FB_USER||!USER_PROFILE)return '';
  const acc=getPlanAccess();
  if(acc.mode==='admin'){
-  return `<div class="plan-bar"><span><b>Quản trị viên</b> · Không giới hạn mã hàng (đã tạo ${acc.ordersCreated} đơn).</span><button type="button" class="pill" data-admopen="1">Mở bảng Quản trị</button></div>`;
+  return `<div class="plan-bar"><span><b>Quản trị viên</b> · Không giới hạn mã hàng (đã tạo ${acc.ordersCreated} đơn · mốc dùng thử ${escHtml(fmtDate(getTrialStartsAtMs()))}).</span><button type="button" class="pill" data-admopen="1">Mở bảng Quản trị</button></div>`;
  }
  if(acc.mode==='locked'){
   return `<div class="plan-bar bad"><span><b>Tài khoản đang bị khóa:</b> chỉ xem và xuất Excel/JSON, không thể tạo mới hoặc chỉnh sửa đơn. Liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com).</span></div>`;
+ }
+ if(acc.mode==='free_period'){
+  return '';
  }
  if(acc.mode==='paid'){
   return `<div class="plan-bar"><span><b>Gói trả phí:</b> không giới hạn đơn · Hiệu lực đến <b>${escHtml(fmtDate(USER_PROFILE.paidUntil))}</b> (đã tạo ${acc.ordersCreated} đơn).</span></div>`;
@@ -1467,9 +1517,24 @@ function renderPlanBanner(){
   return `<div class="plan-bar warn"><span><b>Gói trả phí đã hết hạn</b> (${escHtml(fmtDate(USER_PROFILE.paidUntil)||'không rõ hạn')}) · Chỉ xem/sửa/xuất các đơn cũ, không tạo được đơn mới. Liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để gia hạn.</span></div>`;
  }
  if(acc.mode==='trial_exhausted'){
-  return `<div class="plan-bar warn"><span><b>Gói dùng thử: đã tạo ${acc.ordersCreated}/${TRIAL_ORDER_LIMIT} đơn</b> (đã hết lượt tạo mới). Liên hệ <b>Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com)</b> để nâng cấp.</span></div>`;
+  return `<div class="plan-bar warn"><span><b>Gói dùng thử: đã tạo ${acc.trialOrders}/${TRIAL_ORDER_LIMIT} đơn</b> (đã hết lượt tạo mới). Liên hệ <b>Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com)</b> để nâng cấp.</span></div>`;
  }
- return `<div class="plan-bar"><span><b>Gói dùng thử:</b> đã tạo <b>${acc.ordersCreated}/${TRIAL_ORDER_LIMIT}</b> đơn (tính cả tạo mới và nhân bản).</span><span class="mut" style="font-size:12px">Nâng cấp không giới hạn: Zalo 0968210586 · aosomi@gmail.com</span></div>`;
+ return `<div class="plan-bar"><span><b>Gói dùng thử:</b> đã tạo <b>${acc.trialOrders}/${TRIAL_ORDER_LIMIT}</b> đơn từ ${escHtml(fmtDate(getTrialStartsAtMs()))} (tính cả tạo mới và nhân bản).</span><span class="mut" style="font-size:12px">Nâng cấp không giới hạn: Zalo 0968210586 · aosomi@gmail.com</span></div>`;
+}
+
+function renderPublicStatsStrip(){
+ const s=PUBLIC_STATS;
+ if(s&&(Number(s.users||0)>=PUBLIC_STATS_MIN_USERS||Number(s.orders||0)>=PUBLIC_STATS_MIN_ORDERS)){
+  return `<div class="home-pubstats"><span><b>Đã có ${fmt(s.users,0)} người dùng</b> · <b>${fmt(s.orders,0)} đơn đã hạch toán</b></span><span class="mut" style="font-size:12px">Số liệu thực tế từ hệ thống</span></div>`;
+ }
+ return `<div class="home-pubstats"><span><b>Đang mở dùng miễn phí</b></span></div>`;
+}
+
+function renderTestimonialsSection(){
+ const list=(Array.isArray(PUBLIC_TESTIMONIALS)?PUBLIC_TESTIMONIALS:[]).filter(t=>t&&t.visible===true&&t.workshop&&t.quote).slice(0,6);
+ if(!list.length)return '';
+ const cards=list.map(t=>`<div class="testi-card"><p class="testi-quote">“${escHtml(t.quote)}”</p><div class="testi-meta"><b>${escHtml(t.workshop)}</b>${t.person?` · ${escHtml(t.person)}`:''}</div></div>`).join('');
+ return `<div class="box testi-box"><div class="hd" style="margin-bottom:10px"><b>Xưởng đang dùng</b></div><div class="testi-grid">${cards}</div></div>`;
 }
 
 function renderHomeView(){
@@ -1481,11 +1546,13 @@ function renderHomeView(){
   :(all.length?`${all.length}/${GUEST_ORDER_LIMIT} mã hàng demo · ${CUSTOMERS.length} khách hàng (lưu trên trình duyệt)`:'Chế độ Demo · tối đa 1 mã hàng lưu trên trình duyệt');
  const guestBar=!FB_USER?`<div class="guest-bar"><span>Chế độ Demo: <b>1 mã hàng</b>, dữ liệu chỉ lưu trên trình duyệt này.</span><button type="button" class="pill gbtn" id="btnLoginGuestBar">Đăng nhập Google</button></div>`:'';
  const planBar=FB_USER?renderPlanBanner():'';
+ const pubStatsBar=renderPublicStatsStrip();
  const rem=getBackupReminderInfo(all);
  const backupBar=rem?`<div class="backup-bar"><span>${rem.never?`Bạn chưa xuất JSON sao lưu cho dữ liệu đã lưu hơn ${rem.days} ngày.`:`Đã ${rem.days} ngày bạn chưa bấm xuất JSON sao lưu.`} Hãy xuất bản dự phòng để an toàn dữ liệu.</span><button type="button" id="btnHomeBackupJson">Xuất JSON</button></div>`:'';
  const sortedCusts=[...CUSTOMERS].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'vi',{sensitivity:'base'}));
  const custOpts=`<option value="">Tất cả khách hàng</option>`+sortedCusts.map(c=>`<option value="${escHtml(c.id)}"${HOME_CUST_FILTER===c.id?' selected':''}>${escHtml(c.name)} (${ordersOf(c.id).length})</option>`).join('');
- hv.innerHTML=`<div class="box">${guestBar}${planBar}${backupBar}<div class="home-head"><div><h1>Trang chủ</h1><p class="mut" style="margin:0">${subtitle}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" data-cpopen="1">Hồ sơ &amp; JSON</button><button type="button" class="p home-create-btn" id="btnHomeCreate">+ Tạo mã hàng mới</button></div></div><div class="home-tools"><input id="homeSearch" type="search" placeholder="Tìm theo mã hàng hoặc tên khách hàng..." value="${escHtml(HOME_QUERY)}" autocomplete="off"><select id="homeCustFilter" aria-label="Lọc theo khách hàng">${custOpts}</select></div>${HOME_NOTE?`<div class="ok" style="font-size:12px;margin-bottom:10px">${escHtml(HOME_NOTE)}</div>`:''}<div id="homeList"></div></div>`;
+ const testiHtml=renderTestimonialsSection();
+ hv.innerHTML=`<div class="box">${guestBar}${planBar}${pubStatsBar}${backupBar}<div class="home-head"><div><h1>Trang chủ</h1><p class="mut" style="margin:0">${subtitle}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" data-cpopen="1">Hồ sơ &amp; JSON</button><button type="button" class="p home-create-btn" id="btnHomeCreate">+ Tạo mã hàng mới</button></div></div><div class="home-tools"><input id="homeSearch" type="search" placeholder="Tìm theo mã hàng hoặc tên khách hàng..." value="${escHtml(HOME_QUERY)}" autocomplete="off"><select id="homeCustFilter" aria-label="Lọc theo khách hàng">${custOpts}</select></div>${HOME_NOTE?`<div class="ok" style="font-size:12px;margin-bottom:10px">${escHtml(HOME_NOTE)}</div>`:''}<div id="homeList"></div></div>${testiHtml}`;
  renderHomeList();
 }
 
@@ -1557,9 +1624,10 @@ function formatCpUserInfo(){
  const acc=getPlanAccess();
  if(acc.mode==='admin')return base+` · Quản trị viên (${acc.ordersCreated} đơn)`;
  if(acc.mode==='locked')return base+' · Đã khóa (chỉ xem & xuất)';
+ if(acc.mode==='free_period')return base+` · Đang mở dùng miễn phí (${acc.ordersCreated} đơn)`;
  if(acc.mode==='paid')return base+` · Gói trả phí đến ${fmtDate(USER_PROFILE.paidUntil)}`;
  if(acc.mode==='paid_expired')return base+` · Gói trả phí hết hạn (${fmtDate(USER_PROFILE.paidUntil)})`;
- return base+` · Dùng thử ${acc.ordersCreated}/${TRIAL_ORDER_LIMIT} đơn`;
+ return base+` · Dùng thử ${acc.trialOrders}/${TRIAL_ORDER_LIMIT} đơn`;
 }
 
 function openControlPanel(){
@@ -1755,12 +1823,33 @@ async function goHomeView(){
  renderCloudUI();
 }
 
+async function refreshPublicLandingData(){
+ if(!window.HTBC_FB)return;
+ try{
+  const[stats,testis]=await Promise.all([
+   window.HTBC_FB.getPublicStats(),
+   window.HTBC_FB.listVisibleTestimonials()
+  ]);
+  PUBLIC_STATS=stats||null;
+  PUBLIC_TESTIMONIALS=Array.isArray(testis)?testis:[];
+  if(VIEW_MODE==='home')renderHomeView();
+ }catch(err){
+  console.warn('Không tải được dữ liệu công khai:',err);
+ }
+}
+
 async function refreshCloudData(){
  if(!FB_USER||!window.HTBC_FB)return;
  CLOUD_LOADING=true;VIEW_MODE='home';ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;
  renderCloudUI();
  try{
-  CUSTOMERS=await window.HTBC_FB.listCustomers();
+  const[cfg,custs]=await Promise.all([
+   window.HTBC_FB.getAppConfig(),
+   window.HTBC_FB.listCustomers()
+  ]);
+  if(cfg&&cfg.trialStartsAtMs)APP_CONFIG=cfg;
+  updateGuideTrialDates();
+  CUSTOMERS=custs;
   const entries=await Promise.all(CUSTOMERS.map(async c=>[c.id,await window.HTBC_FB.listOrders(c.id)]));
   ORDERS_BY_CUST=Object.fromEntries(entries);
   const existingCount=totalOrdersCount();
@@ -1769,6 +1858,7 @@ async function refreshCloudData(){
   }catch(profErr){
    console.error(profErr);
   }
+  await refreshPublicLandingData();
   CLOUD_LOADING=false;
   SAVE_STATE='idle';SAVE_MSG='';
   renderCloudUI();
@@ -1819,7 +1909,10 @@ async function migrateGuestOrdersToCloud(){
      if(go.by!=null&&!parsed.meta.by)parsed.meta.by=String(go.by);
      const meta={code:finalCode,buyer:String(parsed.meta.buyer||''),by:String(parsed.meta.by||'')};
      const created=await window.HTBC_FB.createOrder(targetCust.id,meta,JSON.stringify(parsed));
-     if(USER_PROFILE&&typeof created._ordersCreated==='number')USER_PROFILE.ordersCreated=created._ordersCreated;
+     if(USER_PROFILE){
+      if(typeof created._ordersCreated==='number')USER_PROFILE.ordersCreated=created._ordersCreated;
+      if(typeof created._trialOrders==='number')USER_PROFILE.trialOrders=created._trialOrders;
+     }
      if(!ORDERS_BY_CUST[targetCust.id])ORDERS_BY_CUST[targetCust.id]=[];
      ORDERS_BY_CUST[targetCust.id].unshift(created);
     }
@@ -2041,7 +2134,10 @@ async function submitCreateOrderModal(){
  }
  try{
   const created=await window.HTBC_FB.createOrder(custId,fresh.meta,JSON.stringify(fresh));
-  if(USER_PROFILE&&typeof created._ordersCreated==='number')USER_PROFILE.ordersCreated=created._ordersCreated;
+  if(USER_PROFILE){
+   if(typeof created._ordersCreated==='number')USER_PROFILE.ordersCreated=created._ordersCreated;
+   if(typeof created._trialOrders==='number')USER_PROFILE.trialOrders=created._trialOrders;
+  }
   ORDERS_BY_CUST[custId]=await window.HTBC_FB.listOrders(custId);
   EXPANDED_CUSTS.add(custId);
   closeCreateOrderModal();
@@ -2064,6 +2160,21 @@ function toIsoDateInput(ms){
  return `${y}-${m}-${day}`;
 }
 
+function toDateTimeLocalInput(ms){
+ const d=new Date(ms);
+ if(isNaN(d.getTime()))return '';
+ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+ const hh=String(d.getHours()).padStart(2,'0'),mm=String(d.getMinutes()).padStart(2,'0');
+ return `${y}-${m}-${day}T${hh}:${mm}`;
+}
+
+function parseDateTimeLocalInput(str){
+ if(!str)return 0;
+ const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/.exec(str.trim());
+ if(!m)return 0;
+ return new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],0,0).getTime();
+}
+
 function parseDateInputEndOfDay(str){
  if(!str)return 0;
  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(str.trim());
@@ -2074,19 +2185,27 @@ function parseDateInputEndOfDay(str){
 function adminUserStatus(u,now=Date.now()){
  const plan=String(u.plan||'trial');
  const oc=Math.max(0,Number(u.ordersCreated||0));
+ const tr=Math.max(0,Number(u.trialOrders??0));
  const pu=tsMs(u.paidUntil);
+ const trialActive=isTrialLimitActive(now);
  if(plan==='locked')return{key:'locked',label:'Đã khóa',cls:'st-bad',detail:'Chỉ xem & xuất',expiringSoon:false,exhausted:true};
  if(plan==='paid'){
   if(pu>now){
    const daysLeft=Math.ceil((pu-now)/86400000);
    return{key:'paid',label:'Trả phí',cls:'st-ok',detail:`Còn ${daysLeft} ngày (${fmtDate(pu)})`,expiringSoon:daysLeft<=30,exhausted:false};
   }
+  if(!trialActive){
+   return{key:'paid_expired',label:'Miễn phí trước mốc',cls:'mode-pill',detail:`Hạn trả phí cũ: ${fmtDate(pu)||'—'}`,expiringSoon:false,exhausted:false};
+  }
   return{key:'paid_expired',label:'Trả phí hết hạn',cls:'st-warn',detail:pu?`Hết hạn ${fmtDate(pu)}`:'Chưa có hạn',expiringSoon:false,exhausted:true};
  }
- if(oc>=TRIAL_ORDER_LIMIT){
-  return{key:'trial_exhausted',label:'Hết dùng thử',cls:'st-warn',detail:`${oc}/${TRIAL_ORDER_LIMIT} đơn`,expiringSoon:false,exhausted:true};
+ if(!trialActive){
+  return{key:'trial',label:'Miễn phí trước mốc',cls:'mode-pill',detail:`Tổng ${oc} · Dùng thử ${tr}/${TRIAL_ORDER_LIMIT}`,expiringSoon:false,exhausted:false};
  }
- return{key:'trial',label:'Dùng thử',cls:'mode-pill',detail:`${oc}/${TRIAL_ORDER_LIMIT} đơn`,expiringSoon:false,exhausted:false};
+ if(tr>=TRIAL_ORDER_LIMIT){
+  return{key:'trial_exhausted',label:'Hết dùng thử',cls:'st-warn',detail:`${tr}/${TRIAL_ORDER_LIMIT} đơn dùng thử`,expiringSoon:false,exhausted:true};
+ }
+ return{key:'trial',label:'Dùng thử',cls:'mode-pill',detail:`${tr}/${TRIAL_ORDER_LIMIT} đơn dùng thử`,expiringSoon:false,exhausted:false};
 }
 
 async function openAdminPanel(){
@@ -2113,27 +2232,82 @@ async function loadAdminUsers(){
  if(!isAdminUser()||!window.HTBC_FB)return;
  ADMIN_LOADING=true;renderAdminPanel();
  try{
-  ADMIN_USERS=await window.HTBC_FB.listAllUsers();
+  const[cfg,users,stats,testis]=await Promise.all([
+   window.HTBC_FB.getAppConfig(),
+   window.HTBC_FB.listAllUsers(),
+   window.HTBC_FB.getPublicStats(),
+   window.HTBC_FB.listAllTestimonials()
+  ]);
+  if(cfg&&cfg.trialStartsAtMs)APP_CONFIG=cfg;
+  updateGuideTrialDates();
+  ADMIN_USERS=Array.isArray(users)?users:[];
+  PUBLIC_STATS=stats||null;
+  ADMIN_TESTIMONIALS=Array.isArray(testis)?testis:[];
+  PUBLIC_TESTIMONIALS=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).slice(0,6);
+  if(VIEW_MODE==='home')renderHomeView();
  }catch(err){
   console.error(err);
-  ADMIN_MSG='Lỗi tải danh sách người dùng: '+(err&&err.message?err.message:'không xác định');
+  ADMIN_MSG='Lỗi tải dữ liệu quản trị: '+(err&&err.message?err.message:'không xác định');
   ADMIN_MSG_ERR=true;
  }
  ADMIN_LOADING=false;
  renderAdminPanel();
 }
 
+function renderAdminConfigSection(){
+ const cfgEl=$('#admCfgWrap');if(!cfgEl)return;
+ const startMs=getTrialStartsAtMs();
+ const active=isTrialLimitActive();
+ const startTxt=new Date(startMs).toLocaleString('vi-VN');
+ const stBadge=active
+  ?'<span class="st-tag st-warn">ĐÃ BẬT giới hạn 30 đơn</span>'
+  :'<span class="st-tag st-ok">Đang miễn phí (chưa bật giới hạn 30 đơn)</span>';
+ const curInputEl=$('#admTrialStartInput');
+ const inputVal=curInputEl&&document.activeElement===curInputEl?curInputEl.value:toDateTimeLocalInput(startMs);
+ const totalRealOrders=ADMIN_USERS.reduce((s,u)=>s+Math.max(0,Number(u.ordersCreated||0)),0);
+ const pubTxt=PUBLIC_STATS
+  ?`Đã công bố: <b>${fmt(PUBLIC_STATS.users,0)} người dùng · ${fmt(PUBLIC_STATS.orders,0)} đơn</b>${PUBLIC_STATS.updatedAt?` (${escHtml(fmtTs(PUBLIC_STATS.updatedAt))})`:''}`
+  :'Chưa có tài liệu stats/public (Trang chủ đang hiện "Đang mở dùng miễn phí").';
+ const liveCheckTxt=`Thực tế hiện có: <b>${fmt(ADMIN_USERS.length,0)} người dùng · ${fmt(totalRealOrders,0)} đơn</b>`;
+ cfgEl.innerHTML=`<div class="adm-cfg-grid"><div class="adm-cfg-card"><div><b>Ngày bắt đầu giới hạn dùng thử (trialStartsAt)</b> ${stBadge}</div><div class="mut">Mốc đang áp dụng: <b>${escHtml(startTxt)}</b>${APP_CONFIG.isDefault?' (mặc định)':''}</div><div class="adm-cfg-row"><input id="admTrialStartInput" type="datetime-local" value="${escHtml(inputVal)}"><button id="admTrialDefaultBtn" type="button">Mặc định 01/01/2028</button><button class="p" id="admTrialSaveBtn" type="button">Lưu ngày bắt đầu</button></div></div><div class="adm-cfg-card"><div><b>Số liệu công khai trên Trang chủ (stats/public)</b></div><div>${pubTxt}</div><div class="mut">${liveCheckTxt} · Hiện số liệu khi ≥ ${PUBLIC_STATS_MIN_USERS} người dùng hoặc ≥ ${PUBLIC_STATS_MIN_ORDERS} đơn</div><div class="adm-cfg-row"><button class="p" id="admPublishStatsBtn" type="button">Cập nhật số liệu công khai</button></div></div></div>`;
+}
+
+function renderAdminTestimonialsSection(){
+ const wrap=$('#admTestiWrap');if(!wrap)return;
+ const visCount=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).length;
+ const rows=ADMIN_TESTIMONIALS.length
+  ?`<div class="sc"><table class="adm-table"><thead><tr><th>Xưởng / Đơn vị</th><th>Người đại diện</th><th>Nội dung nhận xét</th><th>Hiển thị</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead><tbody>${ADMIN_TESTIMONIALS.map(t=>{
+   const idEsc=escHtml(t.id);
+   const vis=t.visible===true;
+   return `<tr><td><b>${escHtml(t.workshop||'')}</b></td><td>${t.person?escHtml(t.person):'<span class="mut">—</span>'}</td><td style="max-width:340px;white-space:pre-line">${escHtml(t.quote||'')}</td><td><span class="st-tag ${vis?'st-ok':'st-warn'}">${vis?'Đang hiện':'Đang ẩn'}</span></td><td>${escHtml(fmtTs(t.createdAt)||'—')}</td><td><div class="adm-acts"><button type="button" data-admtestiedit="${idEsc}">Sửa</button><button type="button" data-admtestitog="${idEsc}">${vis?'Ẩn':'Hiện'}</button><button type="button" class="dg" data-admtestidel="${idEsc}">Xóa</button></div></td></tr>`;
+  }).join('')}</tbody></table></div>`
+  :'<div class="home-empty"><p>Chưa có nhận xét nào. Bấm "+ Thêm nhận xét" khi có phản hồi thật từ người dùng.</p></div>';
+ wrap.innerHTML=`<div class="adm-warn-banner" style="margin-bottom:10px">Chỉ nhập nhận xét thật của người dùng đã đồng ý cho đăng.</div><div class="hd" style="margin-bottom:10px"><span>Tổng <b>${ADMIN_TESTIMONIALS.length}</b> nhận xét · <b>${visCount}</b> đang hiển thị (Trang chủ lấy tối đa 6 nhận xét mới nhất đang bật hiển thị)</span><span class="sp"></span><button type="button" class="p" id="admAddTestiBtn">+ Thêm nhận xét</button></div>${ADMIN_LOADING?'<div class="home-empty"><p>Đang tải danh sách nhận xét...</p></div>':rows}`;
+}
+
 function renderAdminPanel(){
  const kpisEl=$('#admKpis'),msgEl=$('#admMsgWrap'),wrapEl=$('#admTableWrap');
+ const usersPane=$('#admUsersPane'),testiPane=$('#admTestiPane');
+ const tabUsers=$('#admTabUsers'),tabTesti=$('#admTabTesti');
  if(!kpisEl||!msgEl||!wrapEl)return;
+ if(tabUsers)tabUsers.classList.toggle('on',ADMIN_TAB==='users');
+ if(tabTesti)tabTesti.classList.toggle('on',ADMIN_TAB==='testi');
+ if(usersPane)usersPane.hidden=ADMIN_TAB!=='users';
+ if(testiPane)testiPane.hidden=ADMIN_TAB!=='testi';
+ msgEl.innerHTML=ADMIN_MSG?`<div class="adm-msg${ADMIN_MSG_ERR?' err':''}">${escHtml(ADMIN_MSG)}</div>`:'';
+ if(ADMIN_TAB==='testi'){
+  renderAdminTestimonialsSection();
+  return;
+ }
  const now=Date.now(),d30=30*86400000;
  const total=ADMIN_USERS.length;
  const active30=ADMIN_USERS.filter(u=>tsMs(u.lastLoginAt)>=now-d30).length;
  const paidAll=ADMIN_USERS.filter(u=>u.plan==='paid');
  const paidActive=paidAll.filter(u=>tsMs(u.paidUntil)>now).length;
  const expiring30=paidAll.filter(u=>{const pu=tsMs(u.paidUntil);return pu>now&&pu<=now+d30}).length;
- kpisEl.innerHTML=`<div class="kpi-card"><span>Tổng người dùng</span><b>${total}</b><small>Tài khoản đã đăng nhập</small></div><div class="kpi-card"><span>Hoạt động 30 ngày</span><b>${active30}</b><small>Đăng nhập trong 30 ngày qua</small></div><div class="kpi-card"><span>Tài khoản trả phí</span><b>${paidAll.length}</b><small>${paidActive} đang còn hạn</small></div><div class="kpi-card"><span>Sắp hết hạn (≤ 30 ngày)</span><b>${expiring30}</b><small>Gói trả phí cần gia hạn</small></div>`;
- msgEl.innerHTML=ADMIN_MSG?`<div class="adm-msg${ADMIN_MSG_ERR?' err':''}">${escHtml(ADMIN_MSG)}</div>`:'';
+ const totalOrdersAll=ADMIN_USERS.reduce((s,u)=>s+Math.max(0,Number(u.ordersCreated||0)),0);
+ kpisEl.innerHTML=`<div class="kpi-card"><span>Tổng người dùng</span><b>${total}</b><small>${active30} hoạt động 30 ngày qua</small></div><div class="kpi-card"><span>Tổng đơn đã tạo</span><b>${totalOrdersAll}</b><small>Cộng dồn toàn hệ thống</small></div><div class="kpi-card"><span>Tài khoản trả phí</span><b>${paidAll.length}</b><small>${paidActive} đang còn hạn</small></div><div class="kpi-card"><span>Sắp hết hạn (≤ 30 ngày)</span><b>${expiring30}</b><small>Gói trả phí cần gia hạn</small></div>`;
+ renderAdminConfigSection();
  if(ADMIN_LOADING){wrapEl.innerHTML='<div class="home-empty"><p>Đang tải danh sách người dùng...</p></div>';return}
  const q=ADMIN_QUERY.trim().toLowerCase();
  let list=ADMIN_USERS.filter(u=>{
@@ -2152,6 +2326,7 @@ function renderAdminPanel(){
  list=[...list].sort((a,b)=>{
   if(ADMIN_SORT==='created_desc')return tsMs(b.createdAt)-tsMs(a.createdAt);
   if(ADMIN_SORT==='orders_desc')return Number(b.ordersCreated||0)-Number(a.ordersCreated||0);
+  if(ADMIN_SORT==='trial_desc')return Number(b.trialOrders||0)-Number(a.trialOrders||0);
   if(ADMIN_SORT==='paid_asc'){
    const pa=tsMs(a.paidUntil)||9e15,pb=tsMs(b.paidUntil)||9e15;
    return pa-pb;
@@ -2163,21 +2338,22 @@ function renderAdminPanel(){
   wrapEl.innerHTML='<div class="home-empty"><p>Không có tài khoản nào khớp bộ lọc hiện tại.</p></div>';
   return;
  }
- wrapEl.innerHTML=`<table class="adm-table"><thead><tr><th>Email &amp; Tên</th><th>Ngày tạo / Đăng nhập</th><th>Đơn đã tạo</th><th>Gói &amp; Hạn dùng</th><th>Ghi chú quản trị</th><th>Thao tác</th></tr></thead><tbody>${list.map(u=>{
+ wrapEl.innerHTML=`<table class="adm-table"><thead><tr><th>Email &amp; Tên</th><th>Ngày tạo / Đăng nhập</th><th>Tổng đơn / Dùng thử</th><th>Gói &amp; Hạn dùng</th><th>Ghi chú quản trị</th><th>Thao tác</th></tr></thead><tbody>${list.map(u=>{
   const st=adminUserStatus(u,now);
   const oc=Math.max(0,Number(u.ordersCreated||0));
-  const ocTxt=u.plan==='paid'?`${oc} đơn`:`${oc}/${TRIAL_ORDER_LIMIT} đơn`;
+  const tr=Math.max(0,Number(u.trialOrders??0));
   const uidEsc=escHtml(u.uid);
   const isLocked=u.plan==='locked';
-  return `<tr><td><b>${escHtml(u.email||'(không có email)')}</b><div class="mut">${escHtml(u.displayName||'—')}</div></td><td><div>Tạo: ${escHtml(fmtDate(u.createdAt)||'—')}</div><div class="mut">Login: ${escHtml(fmtTs(u.lastLoginAt)||'—')}</div></td><td><b>${escHtml(ocTxt)}</b></td><td><span class="st-tag ${st.cls}">${escHtml(st.label)}</span><div class="mut" style="margin-top:3px">${escHtml(st.detail)}</div></td><td class="adm-note-cell">${u.adminNote?escHtml(u.adminNote):'<span class="mut">—</span>'}</td><td><div class="adm-acts"><button class="p" type="button" data-admpaid="${uidEsc}">Nâng lên trả phí</button><button type="button" data-admextend="${uidEsc}">Gia hạn thêm</button><button type="button" data-admgift="${uidEsc}">Tặng thêm đơn</button><button type="button" data-admlock="${uidEsc}">${isLocked?'Mở khóa':'Khóa'}</button><button type="button" data-admnote="${uidEsc}">Sửa ghi chú</button></div></td></tr>`;
+  return `<tr><td><b>${escHtml(u.email||'(không có email)')}</b><div class="mut">${escHtml(u.displayName||'—')}</div></td><td><div>Tạo: ${escHtml(fmtDate(u.createdAt)||'—')}</div><div class="mut">Login: ${escHtml(fmtTs(u.lastLoginAt)||'—')}</div></td><td><div><b>Tổng: ${oc}</b></div><div class="mut">Dùng thử: <b>${tr}/${TRIAL_ORDER_LIMIT}</b></div></td><td><span class="st-tag ${st.cls}">${escHtml(st.label)}</span><div class="mut" style="margin-top:3px">${escHtml(st.detail)}</div></td><td class="adm-note-cell">${u.adminNote?escHtml(u.adminNote):'<span class="mut">—</span>'}</td><td><div class="adm-acts"><button class="p" type="button" data-admpaid="${uidEsc}">Nâng lên trả phí</button><button type="button" data-admextend="${uidEsc}">Gia hạn thêm</button><button type="button" data-admgift="${uidEsc}">Tặng thêm đơn</button><button type="button" data-admlock="${uidEsc}">${isLocked?'Mở khóa':'Khóa'}</button><button type="button" data-admnote="${uidEsc}">Sửa ghi chú</button></div></td></tr>`;
  }).join('')}</tbody></table>`;
 }
 
 function updateAdminActionPreview(changedId){
  if(!ADMIN_ACT)return;
- const u=ADMIN_USERS.find(x=>x.uid===ADMIN_ACT.uid);if(!u)return;
  const errEl=$('#admActErr'),prevEl=$('#admActPreview');
  if(errEl)errEl.textContent='';
+ if(ADMIN_ACT.kind==='testi_add'||ADMIN_ACT.kind==='testi_edit')return;
+ const u=ADMIN_USERS.find(x=>x.uid===ADMIN_ACT.uid);if(!u)return;
  if(ADMIN_ACT.kind==='upgrade'){
   const daysEl=$('#admActDays'),dateEl=$('#admActDate');
   if(!daysEl||!dateEl||!prevEl)return;
@@ -2199,19 +2375,30 @@ function updateAdminActionPreview(changedId){
   const giftEl=$('#admActGift');
   if(!giftEl||!prevEl)return;
   const g=Math.floor(Number(giftEl.value));
-  const cur=Math.max(0,Number(u.ordersCreated||0));
+  const cur=Math.max(0,Number(u.trialOrders??0));
   if(!Number.isFinite(g)||g<1){prevEl.textContent='Nhập số đơn muốn tặng thêm (≥ 1).';return}
   const next=Math.max(0,cur-g);
-  prevEl.textContent=`Số đơn đã tạo: ${cur}/${TRIAL_ORDER_LIMIT} → Sau khi tặng ${g} đơn: ${next}/${TRIAL_ORDER_LIMIT} (còn ${Math.max(0,TRIAL_ORDER_LIMIT-next)} lượt tạo mới).`;
+  prevEl.textContent=`Đơn dùng thử sau mốc: ${cur}/${TRIAL_ORDER_LIMIT} → Sau khi tặng ${g} đơn: ${next}/${TRIAL_ORDER_LIMIT} (còn ${Math.max(0,TRIAL_ORDER_LIMIT-next)} lượt). Tổng đơn đã tạo (${Math.max(0,Number(u.ordersCreated||0))}) giữ nguyên để thống kê.`;
  }
 }
 
-function openAdminActionModal(uid,kind){
- const u=ADMIN_USERS.find(x=>x.uid===uid);if(!u)return;
+function openAdminActionModal(uid,kind,extraId=''){
  const modal=$('#adminActionModal');if(!modal)return;
- ADMIN_ACT={uid,kind};
  $('#admActErr').textContent='';
  const form=$('#admActForm');
+ if(kind==='testi_add'||kind==='testi_edit'){
+  const item=kind==='testi_edit'?ADMIN_TESTIMONIALS.find(x=>x.id===extraId):null;
+  if(kind==='testi_edit'&&!item)return;
+  ADMIN_ACT={uid:'',kind,testiId:item?item.id:''};
+  $('#admActTitle').textContent=kind==='testi_edit'?'Sửa nhận xét người dùng':'Thêm nhận xét người dùng';
+  $('#admActDesc').textContent='Chỉ nhập nhận xét thật của người dùng đã đồng ý cho đăng.';
+  form.innerHTML=`<div class="co-field"><label for="admTestiWorkshop">Tên xưởng / đơn vị <span class="bad">*</span></label><input id="admTestiWorkshop" type="text" maxlength="120" value="${escHtml(item?item.workshop:'')}" placeholder="Ví dụ: Xưởng may Minh Tâm - Nam Định"></div><div class="co-field"><label for="admTestiPerson">Người đại diện (không bắt buộc)</label><input id="admTestiPerson" type="text" maxlength="120" value="${escHtml(item?(item.person||''):'')}" placeholder="Ví dụ: Anh Hùng - Tổ cắt"></div><div class="co-field"><label for="admTestiQuote">Nội dung nhận xét <span class="bad">*</span></label><textarea id="admTestiQuote" rows="4" maxlength="600" style="width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical" placeholder="Nhập nguyên văn phản hồi thật...">${escHtml(item?item.quote:'')}</textarea></div><label class="ck" style="margin-bottom:8px"><input id="admTestiVisible" type="checkbox"${!item||item.visible!==false?' checked':''}> Hiển thị ngoài Trang chủ ("Xưởng đang dùng")</label>`;
+  modal.hidden=false;
+  setTimeout(()=>{try{$('#admTestiWorkshop').focus()}catch(e){}},0);
+  return;
+ }
+ const u=ADMIN_USERS.find(x=>x.uid===uid);if(!u)return;
+ ADMIN_ACT={uid,kind};
  if(kind==='upgrade'){
   $('#admActTitle').textContent='Nâng lên gói trả phí';
   $('#admActDesc').textContent=`Tài khoản: ${u.email||uid}`;
@@ -2224,9 +2411,10 @@ function openAdminActionModal(uid,kind){
   form.innerHTML=`<div class="adm-preset"><button type="button" data-admpreset="30">+30 ngày</button><button type="button" data-admpreset="90">+90 ngày</button><button type="button" data-admpreset="180">+180 ngày</button><button type="button" data-admpreset="365">+365 ngày</button></div><div class="co-field"><label for="admActDays">Số ngày cộng thêm</label><input id="admActDays" type="number" min="1" max="3650" value="30"></div><div class="adm-preview" id="admActPreview"></div>`;
   updateAdminActionPreview('admActDays');
  }else if(kind==='gift'){
-  $('#admActTitle').textContent='Tặng thêm lượt tạo đơn';
-  $('#admActDesc').textContent=`Tài khoản: ${u.email||uid} (hiện đã tạo ${u.ordersCreated||0} đơn)`;
-  form.innerHTML=`<div class="adm-preset"><button type="button" data-admpreset="5">+5 đơn</button><button type="button" data-admpreset="10">+10 đơn</button><button type="button" data-admpreset="20">+20 đơn</button><button type="button" data-admpreset="30">+30 đơn</button></div><div class="co-field"><label for="admActGift">Số đơn muốn tặng thêm (giảm bớt ordersCreated, tối thiểu 0)</label><input id="admActGift" type="number" min="1" max="1000" value="10"></div><div class="adm-preview" id="admActPreview"></div>`;
+  const curTr=Math.max(0,Number(u.trialOrders??0));
+  $('#admActTitle').textContent='Tặng thêm lượt tạo đơn dùng thử';
+  $('#admActDesc').textContent=`Tài khoản: ${u.email||uid} (dùng thử ${curTr}/${TRIAL_ORDER_LIMIT} · tổng ${Math.max(0,Number(u.ordersCreated||0))} đơn)`;
+  form.innerHTML=`<div class="adm-preset"><button type="button" data-admpreset="5">+5 đơn</button><button type="button" data-admpreset="10">+10 đơn</button><button type="button" data-admpreset="20">+20 đơn</button><button type="button" data-admpreset="30">+30 đơn</button></div><div class="co-field"><label for="admActGift">Số đơn muốn tặng thêm (giảm bớt trialOrders, tối thiểu 0)</label><input id="admActGift" type="number" min="1" max="1000" value="10"></div><div class="adm-preview" id="admActPreview"></div>`;
   updateAdminActionPreview('admActGift');
  }else if(kind==='note'){
   $('#admActTitle').textContent='Sửa ghi chú quản trị';
@@ -2263,11 +2451,112 @@ async function applyAdminPatch(targetUid,patch,successMsg){
  }
 }
 
+async function handleSaveTrialStartConfig(ms){
+ if(!isAdminUser()||!window.HTBC_FB)return;
+ if(!Number.isFinite(ms)||ms<=0){
+  ADMIN_MSG='Thời gian bắt đầu dùng thử không hợp lệ.';ADMIN_MSG_ERR=true;renderAdminPanel();return;
+ }
+ const dateTxt=new Date(ms).toLocaleString('vi-VN');
+ const willActivate=Date.now()>=ms;
+ ask(
+  'Xác nhận lưu mốc bắt đầu dùng thử?',
+  `Đặt trialStartsAt thành ${dateTxt} (${willActivate?'SẼ BẬT ngay giới hạn 30 đơn cho gói dùng thử':'CHƯA bật giới hạn, người dùng dùng miễn phí đến mốc này'})?`,
+  'Lưu cấu hình',
+  'Hủy',
+  async()=>{
+   try{
+    APP_CONFIG=await window.HTBC_FB.adminSetTrialStartsAt(ms);
+    updateGuideTrialDates();
+    ADMIN_MSG=`Đã cập nhật ngày bắt đầu giới hạn dùng thử: ${dateTxt}.`;ADMIN_MSG_ERR=false;
+    renderAdminPanel();
+    renderCloudUI();
+    showNotice('Đã lưu cấu hình',ADMIN_MSG);
+   }catch(err){
+    console.error(err);
+    ADMIN_MSG='Lỗi lưu cấu hình: '+(err&&err.message?err.message:'không xác định');ADMIN_MSG_ERR=true;
+    renderAdminPanel();
+    showNotice('Lưu cấu hình thất bại',ADMIN_MSG);
+   }
+  },
+  true
+ );
+}
+
+async function handlePublishPublicStats(){
+ if(!isAdminUser()||!window.HTBC_FB)return;
+ ask(
+  'Cập nhật số liệu công khai?',
+  'Hệ thống sẽ đếm chính xác tổng người dùng và tổng ordersCreated trong Firestore để ghi vào tài liệu công khai hiển thị trên Trang chủ.',
+  'Cập nhật ngay',
+  'Hủy',
+  async()=>{
+   try{
+    const res=await window.HTBC_FB.adminPublishPublicStats();
+    PUBLIC_STATS=res;
+    ADMIN_MSG=`Đã cập nhật số liệu công khai: ${fmt(res.users,0)} người dùng · ${fmt(res.orders,0)} đơn đã hạch toán.`;
+    ADMIN_MSG_ERR=false;
+    renderAdminPanel();
+    if(VIEW_MODE==='home')renderHomeView();
+    showNotice('Cập nhật thành công',ADMIN_MSG);
+   }catch(err){
+    console.error(err);
+    ADMIN_MSG='Lỗi cập nhật số liệu công khai: '+(err&&err.message?err.message:'không xác định');
+    ADMIN_MSG_ERR=true;
+    renderAdminPanel();
+    showNotice('Cập nhật thất bại',ADMIN_MSG);
+   }
+  },
+  true
+ );
+}
+
+async function refreshAdminTestimonials(){
+ if(!isAdminUser()||!window.HTBC_FB)return;
+ ADMIN_TESTIMONIALS=await window.HTBC_FB.listAllTestimonials();
+ PUBLIC_TESTIMONIALS=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).slice(0,6);
+ renderAdminPanel();
+ if(VIEW_MODE==='home')renderHomeView();
+}
+
 function submitAdminActionModal(){
  if(!ADMIN_ACT)return;
- const{uid,kind}=ADMIN_ACT;
- const u=ADMIN_USERS.find(x=>x.uid===uid);if(!u)return;
+ const{uid,kind,testiId}=ADMIN_ACT;
  const errEl=$('#admActErr');errEl.textContent='';
+ if(kind==='testi_add'||kind==='testi_edit'){
+  const workshop=String($('#admTestiWorkshop')?.value||'').trim();
+  const person=String($('#admTestiPerson')?.value||'').trim();
+  const quote=String($('#admTestiQuote')?.value||'').trim();
+  const visible=!!$('#admTestiVisible')?.checked;
+  if(!workshop){errEl.textContent='Vui lòng nhập Tên xưởng / đơn vị.';$('#admTestiWorkshop')?.focus();return}
+  if(!quote){errEl.textContent='Vui lòng nhập Nội dung nhận xét thật.';$('#admTestiQuote')?.focus();return}
+  const isEdit=kind==='testi_edit';
+  ask(
+   isEdit?'Xác nhận lưu chỉnh sửa nhận xét?':'Xác nhận thêm nhận xét thật?',
+   `Xưởng: "${workshop}"${person?` (${person})`:''}\nTrạng thái: ${visible?'Hiển thị trên Trang chủ':'Đang ẩn'}`,
+   isEdit?'Lưu thay đổi':'Thêm nhận xét',
+   'Hủy',
+   async()=>{
+    closeAdminActionModal();
+    try{
+     if(isEdit)await window.HTBC_FB.adminUpdateTestimonial(testiId,{workshop,person,quote,visible});
+     else await window.HTBC_FB.adminCreateTestimonial({workshop,person,quote,visible});
+     ADMIN_MSG=isEdit?`Đã cập nhật nhận xét của "${workshop}".`:`Đã thêm nhận xét của "${workshop}".`;
+     ADMIN_MSG_ERR=false;
+     await refreshAdminTestimonials();
+     showNotice('Thành công',ADMIN_MSG);
+    }catch(err){
+     console.error(err);
+     ADMIN_MSG='Lỗi lưu nhận xét: '+(err&&err.message?err.message:'không xác định');
+     ADMIN_MSG_ERR=true;
+     renderAdminPanel();
+     showNotice('Thao tác thất bại',ADMIN_MSG);
+    }
+   },
+   true
+  );
+  return;
+ }
+ const u=ADMIN_USERS.find(x=>x.uid===uid);if(!u)return;
  const label=u.email||uid;
  if(kind==='upgrade'){
   const endMs=parseDateInputEndOfDay($('#admActDate')?.value||'');
@@ -2290,11 +2579,11 @@ function submitAdminActionModal(){
  }else if(kind==='gift'){
   const g=Math.floor(Number($('#admActGift')?.value));
   if(!Number.isFinite(g)||g<1){errEl.textContent='Vui lòng nhập số đơn ≥ 1.';return}
-  const cur=Math.max(0,Number(u.ordersCreated||0));
+  const cur=Math.max(0,Number(u.trialOrders??0));
   const next=Math.max(0,cur-g);
-  ask('Xác nhận tặng thêm đơn?',`Giảm số đơn đã tạo của "${label}" từ ${cur} xuống ${next} (tặng ${g} đơn)?`,'Xác nhận','Hủy',async()=>{
+  ask('Xác nhận tặng thêm đơn dùng thử?',`Giảm đơn dùng thử (trialOrders) của "${label}" từ ${cur} xuống ${next} (tặng ${g} đơn)? Tổng ordersCreated giữ nguyên.`,'Xác nhận','Hủy',async()=>{
    closeAdminActionModal();
-   await applyAdminPatch(uid,{ordersCreated:next},`Đã tặng thêm đơn cho "${label}" (ordersCreated: ${cur} → ${next}).`);
+   await applyAdminPatch(uid,{trialOrders:next},`Đã tặng thêm đơn dùng thử cho "${label}" (trialOrders: ${cur} → ${next}).`);
   },true);
  }else if(kind==='note'){
   const note=String($('#admActNote')?.value??'').slice(0,1000);
@@ -2320,13 +2609,66 @@ function handleAdminLockToggle(uid){
  }
 }
 
+function handleToggleTestimonial(id){
+ const item=ADMIN_TESTIMONIALS.find(x=>x.id===id);if(!item)return;
+ const nextVis=item.visible!==true;
+ ask(
+  nextVis?'Hiện nhận xét trên Trang chủ?':'Ẩn nhận xét khỏi Trang chủ?',
+  `${nextVis?'Bật hiển thị':'Tạm ẩn'} nhận xét của "${item.workshop}"?`,
+  nextVis?'Hiện':'Ẩn',
+  'Hủy',
+  async()=>{
+   try{
+    await window.HTBC_FB.adminUpdateTestimonial(id,{workshop:item.workshop,person:item.person||'',quote:item.quote,visible:nextVis});
+    ADMIN_MSG=`Đã ${nextVis?'bật hiển thị':'ẩn'} nhận xét của "${item.workshop}".`;ADMIN_MSG_ERR=false;
+    await refreshAdminTestimonials();
+   }catch(err){
+    console.error(err);
+    ADMIN_MSG='Lỗi cập nhật nhận xét: '+(err&&err.message?err.message:'không xác định');ADMIN_MSG_ERR=true;
+    renderAdminPanel();
+   }
+  },
+  true
+ );
+}
+
+function handleDeleteTestimonial(id){
+ const item=ADMIN_TESTIMONIALS.find(x=>x.id===id);if(!item)return;
+ ask(
+  'Xóa nhận xét này?',
+  `Xóa vĩnh viễn nhận xét của "${item.workshop}"?`,
+  'Xóa',
+  'Giữ lại',
+  async()=>{
+   try{
+    await window.HTBC_FB.adminDeleteTestimonial(id);
+    ADMIN_MSG=`Đã xóa nhận xét của "${item.workshop}".`;ADMIN_MSG_ERR=false;
+    await refreshAdminTestimonials();
+   }catch(err){
+    console.error(err);
+    ADMIN_MSG='Lỗi xóa nhận xét: '+(err&&err.message?err.message:'không xác định');ADMIN_MSG_ERR=true;
+    renderAdminPanel();
+   }
+  }
+ );
+}
+
 document.addEventListener('click',async e=>{
  const t=e.target;
  if(!t)return;
  const id=t.id,d=t.dataset||{};
  if(t.closest&&t.closest('[data-admopen]')){await openAdminPanel();return}
  if(d.admclose||t.id==='adminModal'){closeAdminPanel();return}
+ if(id==='admTabUsers'){ADMIN_TAB='users';renderAdminPanel();return}
+ if(id==='admTabTesti'){ADMIN_TAB='testi';renderAdminPanel();return}
  if(id==='admRefresh'){await loadAdminUsers();return}
+ if(id==='admTrialDefaultBtn'){const inp=$('#admTrialStartInput');if(inp)inp.value=toDateTimeLocalInput(DEFAULT_TRIAL_STARTS_AT_MS);return}
+ if(id==='admTrialSaveBtn'){const ms=parseDateTimeLocalInput($('#admTrialStartInput')?.value||'');await handleSaveTrialStartConfig(ms);return}
+ if(id==='admPublishStatsBtn'){await handlePublishPublicStats();return}
+ if(id==='admAddTestiBtn'){openAdminActionModal('','testi_add');return}
+ if(d.admtestiedit){openAdminActionModal('','testi_edit',d.admtestiedit);return}
+ if(d.admtestitog){handleToggleTestimonial(d.admtestitog);return}
+ if(d.admtestidel){handleDeleteTestimonial(d.admtestidel);return}
  if(id==='admActCancel'||t.id==='adminActionModal'){closeAdminActionModal();return}
  if(id==='admActSubmit'){submitAdminActionModal();return}
  if(d.admpreset&&ADMIN_ACT){
@@ -2485,7 +2827,10 @@ document.addEventListener('click',async e=>{
      saveGuestStore();
     }else{
      const created=await window.HTBC_FB.createOrder(cid,cloned.meta,JSON.stringify(cloned));
-     if(USER_PROFILE&&typeof created._ordersCreated==='number')USER_PROFILE.ordersCreated=created._ordersCreated;
+     if(USER_PROFILE){
+      if(typeof created._ordersCreated==='number')USER_PROFILE.ordersCreated=created._ordersCreated;
+      if(typeof created._trialOrders==='number')USER_PROFILE.trialOrders=created._trialOrders;
+     }
      ORDERS_BY_CUST[cid]=await window.HTBC_FB.listOrders(cid);
     }
     EXPANDED_CUSTS.add(cid);
@@ -2566,22 +2911,27 @@ document.addEventListener('click',async e=>{
 let WAS_LOGGED_IN=false;
 function initFirebaseBinding(){
  if(!window.HTBC_FB)return;
+ refreshPublicLandingData();
  window.HTBC_FB.onAuthChange(async user=>{
   if(SAVE_TIMER){clearTimeout(SAVE_TIMER);SAVE_TIMER=null}
   FB_USER=user||null;
   if(!FB_USER){
    if(!WAS_LOGGED_IN)return;
    WAS_LOGGED_IN=false;
-   USER_PROFILE=null;ADMIN_USERS=[];closeAdminPanel();
+   USER_PROFILE=null;ADMIN_USERS=[];ADMIN_TESTIMONIALS=[];
+   APP_CONFIG={trialStartsAtMs:DEFAULT_TRIAL_STARTS_AT_MS,isDefault:true};
+   updateGuideTrialDates();
+   closeAdminPanel();
    CUSTOMERS=[];ORDERS_BY_CUST={};EXPANDED_CUSTS=new Set();ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;
    VIEW_MODE='home';HOME_QUERY='';HOME_CUST_FILTER='';HOME_NOTE='';CP_NOTE='';SAVE_STATE='idle';SAVE_MSG='';
    S=mkS();SEL={};MSG='';
    loadGuestDataIntoApp();
    render();renderCloudUI();
+   refreshPublicLandingData();
    return;
   }
   WAS_LOGGED_IN=true;
-  USER_PROFILE=null;ADMIN_USERS=[];
+  USER_PROFILE=null;ADMIN_USERS=[];ADMIN_TESTIMONIALS=[];
   HOME_CUST_FILTER='';
   CUSTOMERS=[];ORDERS_BY_CUST={};EXPANDED_CUSTS=new Set();ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;
   await refreshCloudData();
@@ -2660,6 +3010,7 @@ async function doGoogleSignIn(){
  }
 }
 loadGuestDataIntoApp();
+updateGuideTrialDates();
 render();
 renderCloudUI();
 if(window.HTBC_FB)initFirebaseBinding();

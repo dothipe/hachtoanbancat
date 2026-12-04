@@ -1,8 +1,83 @@
 {
   "entities": {
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Cấu hình toàn cục của ứng dụng, lưu ngày bắt đầu áp dụng giới hạn dùng thử.",
+      "type": "object",
+      "properties": {
+        "trialStartsAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm bắt đầu áp dụng giới hạn 30 đơn dùng thử (mặc định 2028-01-01T00:00:00+07:00)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian cập nhật cấu hình"
+        }
+      },
+      "required": ["trialStartsAt"]
+    },
+    "PublicStats": {
+      "title": "PublicStats",
+      "description": "Số liệu thống kê thật công khai trên Trang chủ (từ Firestore thật).",
+      "type": "object",
+      "properties": {
+        "users": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Tổng số người dùng thật"
+        },
+        "orders": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Tổng số đơn đã hạch toán thật"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian admin cập nhật số liệu công khai"
+        }
+      },
+      "required": ["users", "orders", "updatedAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Nhận xét thật của xưởng / người dùng đã đồng ý cho đăng.",
+      "type": "object",
+      "properties": {
+        "workshop": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "description": "Tên xưởng may hoặc doanh nghiệp"
+        },
+        "person": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Tên người nhận xét / chức vụ"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Nội dung nhận xét"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian tạo nhận xét"
+        },
+        "visible": {
+          "type": "boolean",
+          "description": "Hiển thị công khai trên Trang chủ hay đang ẩn"
+        }
+      },
+      "required": ["workshop", "person", "quote", "createdAt", "visible"]
+    },
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Hồ sơ người dùng, gói sử dụng (trial/paid/locked), số đơn đã tạo lũy kế và hạn sử dụng.",
+      "description": "Hồ sơ người dùng, gói sử dụng (trial/paid/locked), tổng đơn lũy kế, đơn dùng thử sau mốc và hạn sử dụng.",
       "type": "object",
       "properties": {
         "email": {
@@ -33,7 +108,12 @@
         "ordersCreated": {
           "type": "integer",
           "minimum": 0,
-          "description": "Tổng số đơn đã tạo lũy kế (bao gồm tạo mới và nhân bản, không giảm khi xóa)"
+          "description": "Tổng số đơn đã tạo từ trước đến nay (phục vụ thống kê, không giảm khi xóa)"
+        },
+        "trialOrders": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Số đơn tính vào giới hạn 30 đơn dùng thử (chỉ tăng khi tạo vào hoặc sau trialStartsAt)"
         },
         "paidUntil": {
           "type": ["string", "null"],
@@ -108,9 +188,21 @@
     }
   },
   "firestore": {
+    "/config/app": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Cấu hình thời điểm bắt đầu áp dụng giới hạn dùng thử (mặc định 2028-01-01T00:00:00+07:00)."
+    },
+    "/stats/public": {
+      "schema": { "$ref": "#/entities/PublicStats" },
+      "description": "Số liệu thật công khai (tổng người dùng và tổng đơn đã hạch toán)."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Nhận xét thật của các xưởng may đang sử dụng."
+    },
     "/users/{uid}": {
       "schema": { "$ref": "#/entities/UserProfile" },
-      "description": "Hồ sơ tài khoản, gói cước và bộ đếm đơn hàng lũy kế của từng người dùng."
+      "description": "Hồ sơ tài khoản, gói cước và bộ đếm đơn hàng của từng người dùng."
     },
     "/users/{uid}/customers/{customerId}": {
       "schema": { "$ref": "#/entities/Customer" },

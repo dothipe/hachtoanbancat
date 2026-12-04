@@ -37,15 +37,62 @@ service cloud.firestore {
       return isSignedIn() && isValidId(uid) && request.auth.uid == uid;
     }
 
+    // 2028-01-01T00:00:00+07:00 == 2027-12-31T17:00:00.000Z == 1830272400000 ms
+    function defaultTrialStartsAt() {
+      return timestamp.value(1830272400000);
+    }
+
+    function getTrialStartsAt() {
+      return exists(/databases/$(database)/documents/config/app)
+        && ('trialStartsAt' in get(/databases/$(database)/documents/config/app).data)
+        && (get(/databases/$(database)/documents/config/app).data.trialStartsAt is timestamp)
+        ? get(/databases/$(database)/documents/config/app).data.trialStartsAt
+        : defaultTrialStartsAt();
+    }
+
+    function isTrialLimitActive() {
+      return request.time >= getTrialStartsAt();
+    }
+
+    function getTrialOrders(data) {
+      return ('trialOrders' in data && data.trialOrders is int) ? data.trialOrders : 0;
+    }
+
+    function isValidAppConfig(data) {
+      return data.keys().hasAll(['trialStartsAt'])
+        && data.keys().hasOnly(['trialStartsAt', 'updatedAt'])
+        && data.trialStartsAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidPublicStats(data) {
+      return data.keys().hasAll(['users', 'orders', 'updatedAt'])
+        && data.keys().hasOnly(['users', 'orders', 'updatedAt'])
+        && data.users is int && data.users >= 0 && data.users <= 10000000
+        && data.orders is int && data.orders >= 0 && data.orders <= 100000000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll(['workshop', 'person', 'quote', 'createdAt', 'visible'])
+        && data.keys().hasOnly(['workshop', 'person', 'quote', 'createdAt', 'visible'])
+        && data.workshop is string && data.workshop.size() >= 1 && data.workshop.size() <= 120
+        && data.person is string && data.person.size() <= 120
+        && data.quote is string && data.quote.size() >= 1 && data.quote.size() <= 600
+        && data.createdAt is timestamp
+        && data.visible is bool;
+    }
+
     function isValidUserProfile(data) {
       return data.keys().hasAll(['email', 'displayName', 'createdAt', 'lastLoginAt', 'plan', 'ordersCreated', 'paidUntil', 'adminNote'])
-        && data.keys().hasOnly(['email', 'displayName', 'createdAt', 'lastLoginAt', 'plan', 'ordersCreated', 'paidUntil', 'adminNote'])
+        && data.keys().hasOnly(['email', 'displayName', 'createdAt', 'lastLoginAt', 'plan', 'ordersCreated', 'trialOrders', 'paidUntil', 'adminNote'])
         && data.email is string && data.email.size() <= 200
         && data.displayName is string && data.displayName.size() <= 120
         && data.createdAt is timestamp
         && data.lastLoginAt is timestamp
         && data.plan in ['trial', 'paid', 'locked']
         && data.ordersCreated is int && data.ordersCreated >= 0 && data.ordersCreated <= 1000000
+        && (!('trialOrders' in data) || (data.trialOrders is int && data.trialOrders >= 0 && data.trialOrders <= 1000000))
         && (data.paidUntil == null || data.paidUntil is timestamp)
         && data.adminNote is string && data.adminNote.size() <= 1000;
     }
@@ -62,11 +109,11 @@ service cloud.firestore {
       return !userDocExists(uid) || userDoc(uid).plan != 'locked';
     }
 
-    function canCreateOrderFor(uid) {
+    function canCreateOrderDuringTrial(uid) {
       return userDocExists(uid)
         && userDoc(uid).plan != 'locked'
         && (
-          (userDoc(uid).plan == 'trial' && userDoc(uid).ordersCreated < 30)
+          (userDoc(uid).plan == 'trial' && getTrialOrders(userDoc(uid)) < 30)
           || (userDoc(uid).plan == 'paid' && userDoc(uid).paidUntil is timestamp && userDoc(uid).paidUntil > request.time)
         );
     }
@@ -96,6 +143,36 @@ service cloud.firestore {
         && (!('lastOpenedAt' in data) || data.lastOpenedAt is timestamp);
     }
 
+    match /config/app {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isAdmin() && isValidAppConfig(incoming());
+      allow update: if isAdmin() && isValidAppConfig(incoming());
+      allow delete: if false;
+    }
+
+    match /stats/public {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isAdmin() && isValidPublicStats(incoming()) && incoming().updatedAt == request.time;
+      allow update: if isAdmin() && isValidPublicStats(incoming()) && incoming().updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(testimonialId)
+        && isValidTestimonial(incoming())
+        && incoming().createdAt == existing().createdAt;
+      allow delete: if isAdmin() && isValidId(testimonialId);
+    }
+
     match /users/{uid} {
       allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
       allow list: if isAdmin();
@@ -103,6 +180,7 @@ service cloud.firestore {
         && isVerifiedUser()
         && isValidUserProfile(incoming())
         && incoming().plan == 'trial'
+        && ('trialOrders' in incoming()) && incoming().trialOrders == 0
         && incoming().paidUntil == null
         && incoming().adminNote == ''
         && incoming().createdAt == request.time
@@ -115,21 +193,31 @@ service cloud.firestore {
         && (
           (
             isAdmin()
-            && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'paidUntil', 'adminNote', 'ordersCreated', 'lastLoginAt', 'displayName', 'email'])
+            && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'paidUntil', 'adminNote', 'ordersCreated', 'trialOrders', 'lastLoginAt', 'displayName', 'email'])
           )
           || (
             isOwner(uid)
-            && incoming().diff(existing()).affectedKeys().hasOnly(['lastLoginAt', 'displayName', 'email'])
+            && incoming().diff(existing()).affectedKeys().hasOnly(['lastLoginAt', 'displayName', 'email', 'trialOrders'])
             && incoming().lastLoginAt == request.time
             && (!('email' in request.auth.token) || incoming().email == request.auth.token.email)
+            && (!('trialOrders' in incoming().diff(existing()).affectedKeys()) || (!('trialOrders' in existing()) && incoming().trialOrders == 0))
           )
           || (
             isOwner(uid)
+            && !isTrialLimitActive()
+            && existing().plan != 'locked'
             && incoming().diff(existing()).affectedKeys().hasOnly(['ordersCreated'])
             && incoming().ordersCreated == existing().ordersCreated + 1
+          )
+          || (
+            isOwner(uid)
+            && isTrialLimitActive()
             && existing().plan != 'locked'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['ordersCreated', 'trialOrders'])
+            && incoming().ordersCreated == existing().ordersCreated + 1
+            && incoming().trialOrders == getTrialOrders(existing()) + 1
             && (
-              (existing().plan == 'trial' && existing().ordersCreated < 30)
+              (existing().plan == 'trial' && getTrialOrders(existing()) < 30)
               || (existing().plan == 'paid' && existing().paidUntil is timestamp && existing().paidUntil > request.time)
             )
           )
@@ -171,8 +259,16 @@ service cloud.firestore {
             && (
               isAdmin()
               || (
-                canCreateOrderFor(uid)
+                !isTrialLimitActive()
+                && userDocExists(uid)
+                && userDoc(uid).plan != 'locked'
                 && getAfter(/databases/$(database)/documents/users/$(uid)).data.ordersCreated == userDoc(uid).ordersCreated + 1
+              )
+              || (
+                isTrialLimitActive()
+                && canCreateOrderDuringTrial(uid)
+                && getAfter(/databases/$(database)/documents/users/$(uid)).data.ordersCreated == userDoc(uid).ordersCreated + 1
+                && getAfter(/databases/$(database)/documents/users/$(uid)).data.trialOrders == getTrialOrders(userDoc(uid)) + 1
               )
             );
           allow update: if isOwner(uid)
