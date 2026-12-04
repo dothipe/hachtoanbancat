@@ -152,13 +152,27 @@ export async function deleteCustomer(customerId) {
   }
 }
 
+const toMs = ts => {
+  if (!ts) return 0;
+  try {
+    if (typeof ts.toMillis === 'function') return ts.toMillis() || 0;
+    if (typeof ts.toDate === 'function') return ts.toDate().getTime() || 0;
+    if (ts.seconds) return ts.seconds * 1000;
+    const t = new Date(ts).getTime();
+    return isNaN(t) ? 0 : t;
+  } catch {
+    return 0;
+  }
+};
+
 export async function listOrders(customerId) {
   const uid = requireUid();
   const colPath = `users/${uid}/customers/${customerId}/orders`;
   try {
-    const q = query(collection(db, colPath), orderBy('updatedAt', 'desc'));
-    const snap = await getDocs(q);
-    return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const snap = await getDocs(collection(db, colPath));
+    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    items.sort((a, b) => Math.max(toMs(b.lastOpenedAt), toMs(b.updatedAt)) - Math.max(toMs(a.lastOpenedAt), toMs(a.updatedAt)));
+    return items;
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, colPath);
   }
@@ -181,12 +195,14 @@ function buildOrderPayload(meta, stateStr) {
   if (state.length < 2 || state.length > 900000) {
     throw new Error('Dữ liệu mã hàng vượt quá giới hạn dung lượng (900KB).');
   }
+  const ts = serverTimestamp();
   return {
     code: clipStr(meta?.code, 120),
     buyer: clipStr(meta?.buyer, 120),
     by: clipStr(meta?.by, 120),
     state,
-    updatedAt: serverTimestamp()
+    updatedAt: ts,
+    lastOpenedAt: ts
   };
 }
 
@@ -210,6 +226,19 @@ export async function saveOrder(customerId, orderId, meta, stateStr) {
     const payload = buildOrderPayload(meta, stateStr);
     await updateDoc(doc(db, docPath), payload);
     return payload;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, docPath);
+  }
+}
+
+export async function touchOrderOpened(customerId, orderId, hasUpdatedAt = true) {
+  const uid = requireUid();
+  const docPath = `users/${uid}/customers/${customerId}/orders/${orderId}`;
+  try {
+    const ts = serverTimestamp();
+    const patch = hasUpdatedAt ? { lastOpenedAt: ts } : { lastOpenedAt: ts, updatedAt: ts };
+    await updateDoc(doc(db, docPath), patch);
+    return patch;
   } catch (error) {
     handleFirestoreError(error, OperationType.UPDATE, docPath);
   }
@@ -239,6 +268,7 @@ window.HTBC_FB = {
   getOrder,
   createOrder,
   saveOrder,
+  touchOrderOpened,
   deleteOrder
 };
 

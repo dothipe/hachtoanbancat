@@ -49,6 +49,11 @@
           "type": "string",
           "format": "date-time",
           "description": "Thời gian cập nhật gần nhất (Firestore server timestamp)"
+        },
+        "lastOpenedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời gian mở mã hàng gần nhất (Firestore server timestamp)"
         }
       },
       "required": ["code", "buyer", "by", "state", "updatedAt"]

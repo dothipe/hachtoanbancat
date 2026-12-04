@@ -42,7 +42,7 @@ service cloud.firestore {
 
     function isValidOrder(data) {
       return data.keys().hasAll(['code', 'buyer', 'by', 'state', 'updatedAt'])
-        && data.keys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt'])
+        && data.keys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt', 'lastOpenedAt'])
         && data.code is string
         && data.code.size() <= 120
         && data.buyer is string
@@ -52,7 +52,8 @@ service cloud.firestore {
         && data.state is string
         && data.state.size() >= 2
         && data.state.size() <= 900000
-        && data.updatedAt is timestamp;
+        && data.updatedAt is timestamp
+        && (!('lastOpenedAt' in data) || data.lastOpenedAt is timestamp);
     }
 
     match /users/{uid}/customers/{customerId} {
@@ -82,14 +83,23 @@ service cloud.firestore {
           && isValidId(orderId)
           && isValidOrder(incoming())
           && incoming().updatedAt == request.time
+          && (!('lastOpenedAt' in incoming()) || incoming().lastOpenedAt == request.time)
           && exists(/databases/$(database)/documents/users/$(uid)/customers/$(customerId));
         allow update: if isOwner(uid)
           && isVerifiedUser()
           && isValidId(customerId)
           && isValidId(orderId)
           && isValidOrder(incoming())
-          && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt']);
+          && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt', 'lastOpenedAt'])
+          && (
+            incoming().updatedAt == request.time
+            || (('updatedAt' in existing()) && incoming().updatedAt == existing().updatedAt && incoming().diff(existing()).affectedKeys().hasOnly(['lastOpenedAt']))
+          )
+          && (
+            !('lastOpenedAt' in incoming())
+            || incoming().lastOpenedAt == request.time
+            || (('lastOpenedAt' in existing()) && incoming().lastOpenedAt == existing().lastOpenedAt)
+          );
         allow delete: if isOwner(uid)
           && isVerifiedUser()
           && isValidId(customerId)
