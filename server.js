@@ -9,7 +9,12 @@ const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
 app.use('/images', express.static(path.join(__dirname, 'images')));
+app.use('/src', express.static(path.join(__dirname, 'src')));
 app.use('/dist', express.static(path.join(__dirname, 'dist')));
+
+app.get('/firebase-applet-config.json', (req, res) => {
+  res.sendFile(path.join(__dirname, 'firebase-applet-config.json'));
+});
 
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));

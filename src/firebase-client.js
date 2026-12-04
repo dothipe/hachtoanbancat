@@ -1,11 +1,11 @@
-import { initializeApp } from 'firebase/app';
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
   signOut,
   onAuthStateChanged
-} from 'firebase/auth';
+} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import {
   getFirestore,
   collection,
@@ -20,11 +20,40 @@ import {
   orderBy,
   serverTimestamp,
   writeBatch
-} from 'firebase/firestore';
-import firebaseConfig from '../firebase-applet-config.json';
+} from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
+const EMBEDDED_FIREBASE_CONFIG = {
+  projectId: 'ncs-vscs-asia',
+  appId: '1:943194734991:web:34323897509e784f4c4bfa',
+  apiKey: 'AIzaSyCKiMEzohowJ3UbWTliL6cibRpzrJrwdF0',
+  authDomain: 'ncs-vscs-asia.firebaseapp.com',
+  firestoreDatabaseId: 'ai-studio-hachtoanbancat-8b92f0ad-c274-4907-ae8a-16f6a3ab1d30',
+  storageBucket: 'ncs-vscs-asia.firebasestorage.app',
+  messagingSenderId: '943194734991',
+  measurementId: '',
+  oAuthClientId: '943194734991-7v9se9ats7api7j1h8nghicb3nvkl0p0.apps.googleusercontent.com',
+  recaptchaSiteKey: ''
+};
+
+async function loadFirebaseConfig() {
+  try {
+    const configUrl = new URL('../firebase-applet-config.json', import.meta.url);
+    const res = await fetch(configUrl, { cache: 'no-store' });
+    if (res.ok) {
+      const json = await res.json();
+      if (json && json.apiKey && json.projectId) return json;
+    }
+  } catch (err) {
+    console.warn('Không đọc được firebase-applet-config.json, dùng cấu hình mặc định:', err);
+  }
+  return EMBEDDED_FIREBASE_CONFIG;
+}
+
+const firebaseConfig = await loadFirebaseConfig();
 const app = initializeApp(firebaseConfig);
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+export const db = firebaseConfig.firestoreDatabaseId
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : getFirestore(app);
 export const auth = getAuth(app);
 
 export const OperationType = {

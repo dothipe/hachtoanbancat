@@ -42,7 +42,7 @@ input[type=checkbox]{width:auto;min-width:0;accent-color:var(--ac)}label.ck{disp
 .chip{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--ac);border-radius:10px;color:var(--ac)}
 .gt{font-weight:700;margin:16px 0 6px;color:var(--ac)}
 .mdl{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.mdl[hidden]{display:none}
-.mbox{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:20px;max-width:420px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}.mbox h3{margin:0 0 8px;font-size:17px}.mbox p{margin:0 0 16px;color:var(--mut)}.mbt{display:flex;gap:8px;justify-content:flex-end}button.dg{background:var(--bad);border-color:var(--bad);color:#fff}
+.mbox{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:20px;max-width:440px;width:100%;box-shadow:0 10px 30px rgba(0,0,0,.35)}.mbox h3{margin:0 0 8px;font-size:17px}.mbox p{margin:0 0 16px;color:var(--mut);white-space:pre-line;line-height:1.5}.mbt{display:flex;gap:8px;justify-content:flex-end}button.dg{background:var(--bad);border-color:var(--bad);color:#fff}
 .tot td{font-weight:700;background:var(--acs)}
 select{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:4px;padding:5px 6px}
 .nw{white-space:nowrap}.nw button{padding:2px 7px}.nw button:disabled{opacity:.35;cursor:default}
@@ -443,7 +443,8 @@ const mkS=()=>({meta:{code:'',buyer:'',by:''},sizes:['XS','S','M','L','XL','2XL'
 let S=mkS(),SEL={},MSG='';
 const save=()=>{if(typeof onAppStateSaved==='function'&&onAppStateSaved())return};
 let PEND=null,INPEND=null;
-function ask(title,text,okL,noL,fn,safeOk){PEND=fn;$('#mt').textContent=title;$('#mp').textContent=text;const okBtn=$('#mok');okBtn.textContent=okL;okBtn.className=safeOk?'p':'p dg';$('#mno').textContent=noL;$('#modal').hidden=false;setTimeout(()=>{try{$('#mno').focus()}catch(e){}},0)}
+function ask(title,text,okL,noL,fn,safeOk){PEND=fn;$('#mt').textContent=title;$('#mp').textContent=text;const okBtn=$('#mok');okBtn.textContent=okL;okBtn.className=safeOk?'p':'p dg';const noBtn=$('#mno');noBtn.textContent=noL||'';noBtn.hidden=!noL;$('#modal').hidden=false;setTimeout(()=>{try{(noL?noBtn:okBtn).focus()}catch(e){}},0)}
+function showNotice(title,text){ask(title,text,'Đã hiểu','',null,true)}
 function closeAsk(){PEND=null;$('#modal').hidden=true}
 function askInput(title,text,defVal,okL,fn){INPEND=fn;$('#imt').textContent=title;$('#imp').textContent=text;$('#inval').value=defVal||'';$('#inok').textContent=okL||'Lưu';$('#inmodal').hidden=false;setTimeout(()=>{try{$('#inval').focus();$('#inval').select()}catch(e){}},0)}
 function closeAskInput(){INPEND=null;$('#inmodal').hidden=true}
@@ -986,8 +987,7 @@ function checkGuestOrderLimit(){
   'Đăng nhập Google',
   'Để sau',
   async()=>{
-   if(!window.HTBC_FB)return;
-   try{await window.HTBC_FB.signInGoogle()}catch(err){console.error(err)}
+   await doGoogleSignIn();
   },
   true
  );
@@ -1588,8 +1588,7 @@ document.addEventListener('click',async e=>{
  if(id==='btnHomeCreate'||id==='btnHomeCreateEmpty'){openCreateOrderModal();return}
  if(id==='btnBackHome'){await goHomeView();return}
  if(id==='btnLoginHdr'||id==='btnLoginGuestBar'||id==='btnLoginCP'){
-  if(!window.HTBC_FB)return;
-  try{await window.HTBC_FB.signInGoogle()}catch(err){console.error(err);MSG='Đăng nhập không thành công: '+(err&&err.message?err.message:'đã hủy');$('#gmsg').textContent=MSG}
+  await doGoogleSignIn();
   return;
  }
  if(id==='btnLogout'){
@@ -1777,8 +1776,72 @@ function initFirebaseBinding(){
   await migrateGuestOrdersToCloud();
  });
 }
+function formatAuthError(err){
+ const code=err&&err.code?String(err.code):'';
+ const host=window.location.hostname||window.location.host||'(không xác định)';
+ if(code==='auth/unauthorized-domain'){
+  return{
+   title:'Tên miền chưa được phép đăng nhập',
+   text:`Tên miền hiện tại (${host}) chưa có trong danh sách Authorized domains của Firebase Authentication.\n\nCách xử lý: vào Firebase Console → Authentication → Settings → Authorized domains → Add domain và thêm "${host}".`
+  };
+ }
+ if(code==='auth/popup-blocked'){
+  return{
+   title:'Trình duyệt đã chặn cửa sổ đăng nhập',
+   text:'Trình duyệt đang chặn popup đăng nhập Google. Vui lòng cho phép mở cửa sổ bật lên (pop-up) cho trang này rồi bấm Đăng nhập Google lại.'
+  };
+ }
+ if(code==='auth/popup-closed-by-user'||code==='auth/cancelled-popup-request'){
+  return{
+   title:'Đăng nhập Google chưa hoàn tất',
+   text:'Bạn đã đóng cửa sổ đăng nhập Google trước khi hoàn tất. Hãy bấm Đăng nhập Google để thử lại.'
+  };
+ }
+ if(code==='auth/network-request-failed'){
+  return{
+   title:'Lỗi kết nối mạng',
+   text:'Không thể kết nối đến Google/Firebase. Vui lòng kiểm tra kết nối mạng rồi thử lại.'
+  };
+ }
+ if(code==='auth/operation-not-allowed'){
+  return{
+   title:'Chưa bật đăng nhập Google',
+   text:'Phương thức đăng nhập bằng Google chưa được bật trong Firebase Authentication.'
+  };
+ }
+ const detail=err&&err.message?err.message:'lỗi không xác định';
+ return{
+  title:'Đăng nhập Google thất bại',
+  text:`Không thể đăng nhập bằng Google${code?' ('+code+')':''}: ${detail}.\n\nNếu bạn đang dùng tên miền "${host}", hãy kiểm tra đã thêm tên miền này vào Firebase Authentication → Settings → Authorized domains chưa.`
+ };
+}
+async function waitForFirebaseClient(timeoutMs=2500){
+ if(window.HTBC_FB)return window.HTBC_FB;
+ if(window.HTBC_FB_LOAD_ERROR)return null;
+ return new Promise(resolve=>{
+  let done=false;
+  const finish=fb=>{if(done)return;done=true;clearTimeout(t);resolve(fb||null)};
+  const t=setTimeout(()=>finish(window.HTBC_FB),timeoutMs);
+  window.addEventListener('htbc-fb-ready',()=>finish(window.HTBC_FB),{once:true});
+ });
+}
+async function doGoogleSignIn(){
+ const fb=await waitForFirebaseClient();
+ if(!fb){
+  const host=window.location.hostname||window.location.host||'(nội bộ)';
+  showNotice('Không tải được dịch vụ đăng nhập',`Không thể tải module Firebase (src/firebase-client.js) trên tên miền "${host}". Vui lòng kiểm tra kết nối mạng hoặc tải lại trang.`);
+  return;
+ }
+ try{
+  await fb.signInGoogle();
+ }catch(err){
+  console.error(err);
+  const info=formatAuthError(err);
+  showNotice(info.title,info.text);
+ }
+}
 loadGuestDataIntoApp();
 renderCloudUI();
 if(window.HTBC_FB)initFirebaseBinding();
 else window.addEventListener('htbc-fb-ready',initFirebaseBinding,{once:true});
-</script><script type="module" src="/dist/firebase-client.js"></script></body></html>
+</script><script type="module" src="src/firebase-client.js" onerror="window.HTBC_FB_LOAD_ERROR=true"></script></body></html>
