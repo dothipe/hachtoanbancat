@@ -14,12 +14,15 @@ import {
   getDocFromServer,
   getDocs,
   addDoc,
+  setDoc,
   updateDoc,
   deleteDoc,
   query,
   orderBy,
   serverTimestamp,
-  writeBatch
+  writeBatch,
+  runTransaction,
+  Timestamp
 } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 const EMBEDDED_FIREBASE_CONFIG = {
@@ -34,6 +37,9 @@ const EMBEDDED_FIREBASE_CONFIG = {
   oAuthClientId: '943194734991-7v9se9ats7api7j1h8nghicb3nvkl0p0.apps.googleusercontent.com',
   recaptchaSiteKey: ''
 };
+
+export const ADMIN_EMAIL = 'aosomi@gmail.com';
+export const TRIAL_ORDER_LIMIT = 30;
 
 async function loadFirebaseConfig() {
   try {
@@ -105,6 +111,12 @@ function requireUid() {
   return user.uid;
 }
 
+export function isCurrentUserAdmin() {
+  const user = auth.currentUser;
+  if (!user || !user.email) return false;
+  return String(user.email).trim().toLowerCase() === ADMIN_EMAIL && user.emailVerified !== false;
+}
+
 const provider = new GoogleAuthProvider();
 provider.setCustomParameters({ prompt: 'select_account' });
 
@@ -119,6 +131,84 @@ export async function signOutUser() {
 
 export function onAuthChange(cb) {
   return onAuthStateChanged(auth, cb);
+}
+
+const toMs = ts => {
+  if (!ts) return 0;
+  try {
+    if (typeof ts.toMillis === 'function') return ts.toMillis() || 0;
+    if (typeof ts.toDate === 'function') return ts.toDate().getTime() || 0;
+    if (ts.seconds) return ts.seconds * 1000;
+    const t = new Date(ts).getTime();
+    return isNaN(t) ? 0 : t;
+  } catch {
+    return 0;
+  }
+};
+
+function makeCodedError(code, message) {
+  const err = new Error(message);
+  err.code = code;
+  return err;
+}
+
+export async function getUserProfile() {
+  const uid = requireUid();
+  const docPath = `users/${uid}`;
+  try {
+    const snap = await getDoc(doc(db, docPath));
+    if (!snap.exists()) return null;
+    return { uid: snap.id, ...snap.data() };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, docPath);
+  }
+}
+
+export async function ensureUserProfile(existingOrderCountHint = null) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Bạn chưa đăng nhập.');
+  const uid = user.uid;
+  const docPath = `users/${uid}`;
+  const userRef = doc(db, docPath);
+  const email = clipStr(user.email || '', 200);
+  const displayName = clipStr(user.displayName || '', 120);
+  try {
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      await updateDoc(userRef, {
+        lastLoginAt: serverTimestamp(),
+        email,
+        displayName
+      });
+      const fresh = await getDoc(userRef);
+      return { uid, ...(fresh.exists() ? fresh.data() : snap.data()) };
+    }
+    let initialOrders = 0;
+    if (typeof existingOrderCountHint === 'number' && Number.isFinite(existingOrderCountHint)) {
+      initialOrders = Math.max(0, Math.floor(existingOrderCountHint));
+    } else {
+      const custSnap = await getDocs(collection(db, `users/${uid}/customers`));
+      const counts = await Promise.all(
+        custSnap.docs.map(async c => (await getDocs(collection(db, `users/${uid}/customers/${c.id}/orders`))).size)
+      );
+      initialOrders = counts.reduce((a, b) => a + b, 0);
+    }
+    const payload = {
+      email,
+      displayName,
+      createdAt: serverTimestamp(),
+      lastLoginAt: serverTimestamp(),
+      plan: 'trial',
+      ordersCreated: initialOrders,
+      paidUntil: null,
+      adminNote: ''
+    };
+    await setDoc(userRef, payload);
+    const fresh = await getDoc(userRef);
+    return { uid, ...(fresh.exists() ? fresh.data() : payload) };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, docPath);
+  }
 }
 
 export async function listCustomers() {
@@ -181,19 +271,6 @@ export async function deleteCustomer(customerId) {
   }
 }
 
-const toMs = ts => {
-  if (!ts) return 0;
-  try {
-    if (typeof ts.toMillis === 'function') return ts.toMillis() || 0;
-    if (typeof ts.toDate === 'function') return ts.toDate().getTime() || 0;
-    if (ts.seconds) return ts.seconds * 1000;
-    const t = new Date(ts).getTime();
-    return isNaN(t) ? 0 : t;
-  } catch {
-    return 0;
-  }
-};
-
 export async function listOrders(customerId) {
   const uid = requireUid();
   const colPath = `users/${uid}/customers/${customerId}/orders`;
@@ -238,12 +315,48 @@ function buildOrderPayload(meta, stateStr) {
 export async function createOrder(customerId, meta, stateStr) {
   const uid = requireUid();
   const colPath = `users/${uid}/customers/${customerId}/orders`;
+  const userPath = `users/${uid}`;
+  const admin = isCurrentUserAdmin();
   try {
     const payload = buildOrderPayload(meta, stateStr);
-    const ref = await addDoc(collection(db, colPath), payload);
-    const snap = await getDoc(ref);
-    return { id: ref.id, ...(snap.data() || payload) };
+    const txRes = await runTransaction(db, async tx => {
+      const userRef = doc(db, userPath);
+      const userSnap = await tx.get(userRef);
+      const profile = userSnap.exists() ? userSnap.data() : null;
+      if (!admin) {
+        if (!profile) {
+          throw makeCodedError('NO_PROFILE', 'Không tìm thấy hồ sơ người dùng. Vui lòng tải lại trang.');
+        }
+        if (profile.plan === 'locked') {
+          throw makeCodedError('ACCOUNT_LOCKED', 'Tài khoản của bạn đang bị khóa, không thể tạo mã hàng mới.');
+        }
+        if (profile.plan === 'paid') {
+          const untilMs = toMs(profile.paidUntil);
+          if (!untilMs || untilMs <= Date.now()) {
+            throw makeCodedError('PAID_EXPIRED', 'Gói trả phí đã hết hạn, vui lòng liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để gia hạn.');
+          }
+        } else if (Number(profile.ordersCreated || 0) >= TRIAL_ORDER_LIMIT) {
+          throw makeCodedError('TRIAL_LIMIT', 'Bạn đã dùng hết 30 đơn dùng thử, liên hệ Hiệp Hữu Nguyễn (Zalo 0968210586, aosomi@gmail.com) để nâng cấp.');
+        }
+      }
+      const orderRef = doc(collection(db, colPath));
+      tx.set(orderRef, payload);
+      let nextOrdersCreated = profile ? Math.max(0, Number(profile.ordersCreated || 0)) + 1 : null;
+      if (profile) {
+        tx.update(userRef, { ordersCreated: nextOrdersCreated });
+      }
+      return { id: orderRef.id, nextOrdersCreated };
+    });
+    const createdSnap = await getDoc(doc(db, `${colPath}/${txRes.id}`));
+    return {
+      id: txRes.id,
+      ...(createdSnap.exists() ? createdSnap.data() : payload),
+      _ordersCreated: txRes.nextOrdersCreated
+    };
   } catch (error) {
+    if (error && (error.code === 'TRIAL_LIMIT' || error.code === 'PAID_EXPIRED' || error.code === 'ACCOUNT_LOCKED' || error.code === 'NO_PROFILE')) {
+      throw error;
+    }
     handleFirestoreError(error, OperationType.CREATE, colPath);
   }
 }
@@ -283,12 +396,71 @@ export async function deleteOrder(customerId, orderId) {
   }
 }
 
+export async function listAllUsers() {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền xem danh sách người dùng.');
+  }
+  const colPath = 'users';
+  try {
+    const q = query(collection(db, colPath), orderBy('lastLoginAt', 'desc'));
+    const snap = await getDocs(q);
+    return snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, colPath);
+  }
+}
+
+export async function adminUpdateUser(targetUid, patch) {
+  if (!isCurrentUserAdmin()) {
+    throw new Error('Chỉ tài khoản quản trị mới có quyền cập nhật người dùng.');
+  }
+  const docPath = `users/${targetUid}`;
+  const clean = {};
+  if (patch && 'plan' in patch) {
+    if (!['trial', 'paid', 'locked'].includes(patch.plan)) {
+      throw new Error('Gói tài khoản không hợp lệ.');
+    }
+    clean.plan = patch.plan;
+  }
+  if (patch && 'paidUntil' in patch) {
+    if (patch.paidUntil == null) {
+      clean.paidUntil = null;
+    } else if (patch.paidUntil instanceof Date) {
+      clean.paidUntil = Timestamp.fromDate(patch.paidUntil);
+    } else if (typeof patch.paidUntil === 'number' && Number.isFinite(patch.paidUntil)) {
+      clean.paidUntil = Timestamp.fromMillis(patch.paidUntil);
+    } else {
+      clean.paidUntil = patch.paidUntil;
+    }
+  }
+  if (patch && 'ordersCreated' in patch) {
+    const n = Math.floor(Number(patch.ordersCreated));
+    clean.ordersCreated = Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+  if (patch && 'adminNote' in patch) {
+    clean.adminNote = String(patch.adminNote ?? '').slice(0, 1000);
+  }
+  try {
+    await updateDoc(doc(db, docPath), clean);
+    const snap = await getDoc(doc(db, docPath));
+    return snap.exists() ? { uid: snap.id, ...snap.data() } : null;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.UPDATE, docPath);
+  }
+}
+
 window.HTBC_FB = {
+  ADMIN_EMAIL,
+  TRIAL_ORDER_LIMIT,
   auth,
   db,
+  Timestamp,
   onAuthChange,
   signInGoogle,
   signOutUser,
+  isCurrentUserAdmin,
+  getUserProfile,
+  ensureUserProfile,
   listCustomers,
   createCustomer,
   renameCustomer,
@@ -298,7 +470,9 @@ window.HTBC_FB = {
   createOrder,
   saveOrder,
   touchOrderOpened,
-  deleteOrder
+  deleteOrder,
+  listAllUsers,
+  adminUpdateUser
 };
 
 window.dispatchEvent(new CustomEvent('htbc-fb-ready'));

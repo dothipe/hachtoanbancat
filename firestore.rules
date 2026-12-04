@@ -27,8 +27,48 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    function isAdmin() {
+      return isVerifiedUser()
+        && request.auth.token.email is string
+        && request.auth.token.email == 'aosomi@gmail.com';
+    }
+
     function isOwner(uid) {
       return isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['email', 'displayName', 'createdAt', 'lastLoginAt', 'plan', 'ordersCreated', 'paidUntil', 'adminNote'])
+        && data.keys().hasOnly(['email', 'displayName', 'createdAt', 'lastLoginAt', 'plan', 'ordersCreated', 'paidUntil', 'adminNote'])
+        && data.email is string && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.createdAt is timestamp
+        && data.lastLoginAt is timestamp
+        && data.plan in ['trial', 'paid', 'locked']
+        && data.ordersCreated is int && data.ordersCreated >= 0 && data.ordersCreated <= 1000000
+        && (data.paidUntil == null || data.paidUntil is timestamp)
+        && data.adminNote is string && data.adminNote.size() <= 1000;
+    }
+
+    function userDocExists(uid) {
+      return exists(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function userDoc(uid) {
+      return get(/databases/$(database)/documents/users/$(uid)).data;
+    }
+
+    function isNotLocked(uid) {
+      return !userDocExists(uid) || userDoc(uid).plan != 'locked';
+    }
+
+    function canCreateOrderFor(uid) {
+      return userDocExists(uid)
+        && userDoc(uid).plan != 'locked'
+        && (
+          (userDoc(uid).plan == 'trial' && userDoc(uid).ordersCreated < 30)
+          || (userDoc(uid).plan == 'paid' && userDoc(uid).paidUntil is timestamp && userDoc(uid).paidUntil > request.time)
+        );
     }
 
     function isValidCustomer(data) {
@@ -56,54 +96,107 @@ service cloud.firestore {
         && (!('lastOpenedAt' in data) || data.lastOpenedAt is timestamp);
     }
 
-    match /users/{uid}/customers/{customerId} {
-      allow get: if isOwner(uid) && isValidId(customerId);
-      allow list: if isOwner(uid);
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
       allow create: if isOwner(uid)
         && isVerifiedUser()
-        && isValidId(customerId)
-        && isValidCustomer(incoming())
-        && incoming().createdAt == request.time;
-      allow update: if isOwner(uid)
-        && isVerifiedUser()
-        && isValidId(customerId)
-        && isValidCustomer(incoming())
+        && isValidUserProfile(incoming())
+        && incoming().plan == 'trial'
+        && incoming().paidUntil == null
+        && incoming().adminNote == ''
+        && incoming().createdAt == request.time
+        && incoming().lastLoginAt == request.time
+        && (!('email' in request.auth.token) || incoming().email == request.auth.token.email);
+      allow update: if isVerifiedUser()
+        && isValidId(uid)
+        && isValidUserProfile(incoming())
         && incoming().createdAt == existing().createdAt
-        && incoming().diff(existing()).affectedKeys().hasOnly(['name']);
-      allow delete: if isOwner(uid)
-        && isVerifiedUser()
-        && isValidId(customerId);
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly(['plan', 'paidUntil', 'adminNote', 'ordersCreated', 'lastLoginAt', 'displayName', 'email'])
+          )
+          || (
+            isOwner(uid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['lastLoginAt', 'displayName', 'email'])
+            && incoming().lastLoginAt == request.time
+            && (!('email' in request.auth.token) || incoming().email == request.auth.token.email)
+          )
+          || (
+            isOwner(uid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['ordersCreated'])
+            && incoming().ordersCreated == existing().ordersCreated + 1
+            && existing().plan != 'locked'
+            && (
+              (existing().plan == 'trial' && existing().ordersCreated < 30)
+              || (existing().plan == 'paid' && existing().paidUntil is timestamp && existing().paidUntil > request.time)
+            )
+          )
+        );
+      allow delete: if false;
 
-      match /orders/{orderId} {
-        allow get: if isOwner(uid) && isValidId(customerId) && isValidId(orderId);
-        allow list: if isOwner(uid) && isValidId(customerId);
+      match /customers/{customerId} {
+        allow get: if isValidId(uid) && isValidId(customerId) && (isOwner(uid) || isAdmin());
+        allow list: if isValidId(uid) && (isOwner(uid) || isAdmin());
         allow create: if isOwner(uid)
           && isVerifiedUser()
           && isValidId(customerId)
-          && isValidId(orderId)
-          && isValidOrder(incoming())
-          && incoming().updatedAt == request.time
-          && (!('lastOpenedAt' in incoming()) || incoming().lastOpenedAt == request.time)
-          && exists(/databases/$(database)/documents/users/$(uid)/customers/$(customerId));
+          && isValidCustomer(incoming())
+          && incoming().createdAt == request.time
+          && (isAdmin() || isNotLocked(uid));
         allow update: if isOwner(uid)
           && isVerifiedUser()
           && isValidId(customerId)
-          && isValidId(orderId)
-          && isValidOrder(incoming())
-          && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt', 'lastOpenedAt'])
-          && (
-            incoming().updatedAt == request.time
-            || (('updatedAt' in existing()) && incoming().updatedAt == existing().updatedAt && incoming().diff(existing()).affectedKeys().hasOnly(['lastOpenedAt']))
-          )
-          && (
-            !('lastOpenedAt' in incoming())
-            || incoming().lastOpenedAt == request.time
-            || (('lastOpenedAt' in existing()) && incoming().lastOpenedAt == existing().lastOpenedAt)
-          );
+          && isValidCustomer(incoming())
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['name'])
+          && (isAdmin() || isNotLocked(uid));
         allow delete: if isOwner(uid)
           && isVerifiedUser()
           && isValidId(customerId)
-          && isValidId(orderId);
+          && (isAdmin() || isNotLocked(uid));
+
+        match /orders/{orderId} {
+          allow get: if isValidId(uid) && isValidId(customerId) && isValidId(orderId) && (isOwner(uid) || isAdmin());
+          allow list: if isValidId(uid) && isValidId(customerId) && (isOwner(uid) || isAdmin());
+          allow create: if isOwner(uid)
+            && isVerifiedUser()
+            && isValidId(customerId)
+            && isValidId(orderId)
+            && isValidOrder(incoming())
+            && incoming().updatedAt == request.time
+            && (!('lastOpenedAt' in incoming()) || incoming().lastOpenedAt == request.time)
+            && exists(/databases/$(database)/documents/users/$(uid)/customers/$(customerId))
+            && (
+              isAdmin()
+              || (
+                canCreateOrderFor(uid)
+                && getAfter(/databases/$(database)/documents/users/$(uid)).data.ordersCreated == userDoc(uid).ordersCreated + 1
+              )
+            );
+          allow update: if isOwner(uid)
+            && isVerifiedUser()
+            && isValidId(customerId)
+            && isValidId(orderId)
+            && isValidOrder(incoming())
+            && (isAdmin() || isNotLocked(uid))
+            && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'buyer', 'by', 'state', 'updatedAt', 'lastOpenedAt'])
+            && (
+              incoming().updatedAt == request.time
+              || (('updatedAt' in existing()) && incoming().updatedAt == existing().updatedAt && incoming().diff(existing()).affectedKeys().hasOnly(['lastOpenedAt']))
+            )
+            && (
+              !('lastOpenedAt' in incoming())
+              || incoming().lastOpenedAt == request.time
+              || (('lastOpenedAt' in existing()) && incoming().lastOpenedAt == existing().lastOpenedAt)
+            );
+          allow delete: if isOwner(uid)
+            && isVerifiedUser()
+            && isValidId(customerId)
+            && isValidId(orderId)
+            && (isAdmin() || isNotLocked(uid));
+        }
       }
     }
   }
