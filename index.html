@@ -168,6 +168,23 @@ select{border-radius:8px;padding:7px 8px}
 .save-st{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--bg)}
 .save-st.ok{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--sf))}
 .save-st.bad{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sf))}
+.st-tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}
+.st-bad{background:color-mix(in srgb,var(--bad) 14%,var(--sf));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+.st-ok{background:color-mix(in srgb,var(--ok) 14%,var(--sf));color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.st-warn{background:var(--hl);color:#7a5600;border:1px solid #d4a72c}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .st-warn{color:#ffe082;border-color:#9e7d1a}}
+:root[data-theme="dark"] .st-warn{color:#ffe082;border-color:#9e7d1a}
+.alert-bad{padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,var(--sf));color:var(--bad);font-size:13px;font-weight:500}
+.custdm-in{min-width:84px;background:var(--sf);border-color:var(--ln);font-weight:500}
+.norm-det td{background:color-mix(in srgb,var(--acs) 34%,var(--bg));text-align:left;white-space:normal;padding:7px 10px;font-size:12px}
+.norm-det.tot td{background:color-mix(in srgb,var(--acs) 62%,var(--bg))}
+.norm-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;max-width:1100px}
+.norm-kv{display:inline-flex;align-items:baseline;gap:4px}
+.norm-kv span{color:var(--mut)}
+.mode-pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:var(--sf);border:1px solid var(--ln);color:var(--ac)}
+.norm-subwarn{margin-top:5px;padding:4px 8px;border-radius:6px;border:1px solid #d4a72c;background:var(--hl);color:#7a5600;font-size:12px;font-weight:500;max-width:1100px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .norm-subwarn{color:#ffe082;border-color:#9e7d1a}}
+:root[data-theme="dark"] .norm-subwarn{color:#ffe082;border-color:#9e7d1a}
 </style></head><body><header class="top"><div class="in"><img class="logo" alt="Logo H:N Official" src="images/logo-hn.jpg"><div class="brand"><b>Hạch toán bàn cắt</b><span>Sơ đồ · lớp · bàn · định mức vải</span></div><span class="sp"></span><span class="auth-slot" id="authSlot"></span><button class="pill gbtn" data-gopen="1" type="button">Hướng dẫn</button></div></header>
 <main>
 <div id="cloudArea"></div>
@@ -210,7 +227,7 @@ select{border-radius:8px;padding:7px 8px}
 </div></section>
 <footer class="foot"><div class="in"><img class="logo" alt="H:N Official" src="images/logo-hn.jpg"><div class="tx"><b>Phần mềm được phát triển bởi Hiệp Hữu Nguyễn</b><span>Liên hệ để tạo phần mềm riêng cho bạn, bất cứ phần mềm nào, trong bất cứ lĩnh vực nào. Bạn chỉ việc lên ý tưởng, tôi sẽ làm cho bạn!</span></div><div class="ct"><a class="pill" href="https://zalo.me/0968210586" target="_blank" rel="noopener">Zalo: 0968 210 586</a><a class="pill" href="mailto:aosomi@gmail.com">Email: aosomi@gmail.com</a><a class="pill" href="https://fb.me/dothipe" target="_blank" rel="noopener">Facebook: fb.me/dothipe</a></div><div class="cp">Contact at: Hiệp Hữu Nguyễn · H:N Official · Dữ liệu được lưu ngay trên trình duyệt của bạn.</div></div></footer>
 
-<div class="mdl" id="guide" hidden><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gtl"><div class="gh"><b id="gtl">Hướng dẫn sử dụng</b><button data-gclose="1">Đóng</button></div><div class="gb"><nav class="gn"><a href="#" data-ggo="g0">Bắt đầu từ đâu?</a><a href="#" data-ggo="gstart">Bước 0: Đăng nhập, Trang chủ và tạo mã hàng</a><a href="#" data-ggo="g1">Bước 1: Chọn nguyên liệu và nhập thông số</a><a href="#" data-ggo="g2">Bước 2: Nhập kế hoạch sản xuất (KHSX)</a><a href="#" data-ggo="g3">Bước 3: Bấm Auto và đọc kết quả</a><a href="#" data-ggo="g4">Bước 4: Một màu có nhiều đợt xuất (dự phòng và trừ bù)</a><a href="#" data-ggo="g5">Bước 5: Gộp cắt nhiều PO hoặc nhiều màu</a><a href="#" data-ggo="gm">Nhiều loại nguyên liệu</a><a href="#" data-ggo="g6">Bước 6: Xem tổng hợp và xuất Excel</a><a href="#" data-ggo="gprofile">Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</a><a href="#" data-ggo="gq">Mẹo và câu hỏi thường gặp</a></nav><article class="gc" id="gcont"><section id="g0"><h3>Bắt đầu từ đâu?</h3><p>Phần mềm giúp bạn <b>tính cách cắt vải</b> cho một mã hàng: mỗi sơ đồ gồm những size nào, cắt bao nhiêu lớp, bao nhiêu bàn, cần bao nhiêu mét vải. Bạn chỉ cần nhập số lượng đơn hàng, bấm <b>Auto</b>, phần mềm tự tính. Muốn sửa gì thì sửa tay, phần còn lại tự tính tiếp.</p>
+<div class="mdl" id="guide" hidden><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gtl"><div class="gh"><b id="gtl">Hướng dẫn sử dụng</b><button data-gclose="1">Đóng</button></div><div class="gb"><nav class="gn"><a href="#" data-ggo="g0">Bắt đầu từ đâu?</a><a href="#" data-ggo="gstart">Bước 0: Đăng nhập, Trang chủ và tạo mã hàng</a><a href="#" data-ggo="g1">Bước 1: Chọn nguyên liệu và nhập thông số</a><a href="#" data-ggo="g2">Bước 2: Nhập kế hoạch sản xuất (KHSX)</a><a href="#" data-ggo="g3">Bước 3: Bấm Auto và đọc kết quả</a><a href="#" data-ggo="g4">Bước 4: Một màu có nhiều đợt xuất (dự phòng và trừ bù)</a><a href="#" data-ggo="g5">Bước 5: Gộp cắt nhiều PO hoặc nhiều màu</a><a href="#" data-ggo="gm">Nhiều loại nguyên liệu</a><a href="#" data-ggo="g6">Bước 6: Xem tổng hợp và xuất Excel</a><a href="#" data-ggo="gnorm">Định mức khách hàng và định mức ngoài</a><a href="#" data-ggo="gprofile">Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</a><a href="#" data-ggo="gq">Mẹo và câu hỏi thường gặp</a></nav><article class="gc" id="gcont"><section id="g0"><h3>Bắt đầu từ đâu?</h3><p>Phần mềm giúp bạn <b>tính cách cắt vải</b> cho một mã hàng: mỗi sơ đồ gồm những size nào, cắt bao nhiêu lớp, bao nhiêu bàn, cần bao nhiêu mét vải. Bạn chỉ cần nhập số lượng đơn hàng, bấm <b>Auto</b>, phần mềm tự tính. Muốn sửa gì thì sửa tay, phần còn lại tự tính tiếp.</p>
 <div class="gt3"><div><b>Chỉ 6 bước</b><ol><li>Vào Trang chủ (dùng thử ở <b>Chế độ khách (Demo)</b> hoặc <b>Đăng nhập Google</b>), bấm <b>+ Tạo mã hàng mới</b>.</li><li>Chọn nguyên liệu và nhập thông số (thường để mặc định).</li><li>Nhập kế hoạch sản xuất (KHSX): PO, màu, số lượng từng size.</li><li>Bấm <b>Auto tất cả</b>.</li><li>Nhập <b>Dài sơ đồ (m)</b> do phòng giác sơ đồ cung cấp để ra mét vải.</li><li>Xuất Excel gửi tổ cắt.</li></ol></div>
 <div><b>Từ cần biết</b><dl><dt>PO / đợt xuất</dt><dd>Một đơn hàng hoặc một lần giao hàng.</dd><dt>KHSX</dt><dd>Kế hoạch sản xuất: bảng số lượng từng size theo PO và màu.</dd><dt>Sơ đồ</dt><dd>Một kiểu xếp các size lên vải, ví dụ <i>S/1; M/2; L/2</i> nghĩa là 1 áo S, 2 áo M, 2 áo L trong một sơ đồ.</dd><dt>Tỉ lệ</dt><dd>Số con của từng size trong một sơ đồ.</dd><dt>Lớp</dt><dd>Số lớp vải trải chồng lên nhau cho sơ đồ đó. Số con cắt ra = tỉ lệ × số lớp.</dd><dt>Bàn</dt><dd>Một bàn cắt chứa tối đa một số lớp nhất định (mặc định 100).</dd><dt>Dự phòng</dt><dd>Số con cắt thêm cho đợt đầu để bù hao hụt, sẽ trừ lại ở đợt cuối.</dd></dl></div></div></section><section id="gstart"><h3>Bước 0: Đăng nhập, Trang chủ và tạo mã hàng</h3><ol><li><b>Chế độ khách (Demo, chưa đăng nhập)</b>: bạn có thể dùng thử ngay trên <b>Trang chủ</b> với tối đa <b>1 mã hàng demo</b>, dữ liệu chỉ lưu cục bộ trên trình duyệt hiện tại (có thể xóa mã hàng demo để tạo lại). Bấm <b>Đăng nhập Google</b> ở góc trên phải hoặc trên Trang chủ để tạo và quản lý <b>không giới hạn</b> mã hàng, đồng bộ trên mọi thiết bị và bảo mật riêng tư theo tài khoản. Khi đăng nhập, nếu trình duyệt đang có mã hàng demo, hệ thống sẽ hỏi bạn có muốn chuyển vào tài khoản hay giữ riêng.</li>
 <li><b>Trang chủ</b>: có ô tìm kiếm theo mã hàng hoặc tên khách hàng, cùng danh sách các mã hàng đã mở hoặc tạo gần đây nhất. Mỗi dòng có các nút <b>Mở</b>, <b>Nhân bản</b>, <b>Đổi tên</b> và <b>Xóa</b> (bấm Xóa luôn hỏi xác nhận lại).</li>
@@ -267,7 +284,19 @@ select{border-radius:8px;padding:7px 8px}
 <li><b>Phạm vi</b> (2): xuất nguyên liệu đang xem hoặc tất cả nguyên liệu.</li>
 <li><b>Xuất báo cáo hạch toán</b> (3): file Excel có sheet Tổng hợp và sheet chi tiết từng lần cắt, dùng để báo cáo và lưu trữ.</li>
 <li><b>Xuất phiếu cắt để in</b> (4): mỗi lần cắt một trang A4 ngang, có các cột lớp đã cắt, ngày, người cắt, ghi chú và chữ ký để tổ cắt theo dõi.</li></ul>
-<p class="tip">Trình duyệt sẽ hỏi xác nhận trước khi lưu file. Hãy bấm đồng ý.</p></section><section id="gprofile"><h3>Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</h3><ul><li><b>Bảng điều khiển hồ sơ</b>: bấm nút <b>Hồ sơ &amp; JSON</b> trên Trang chủ (hoặc bấm vào tên tài khoản ở góc trên phải / nút <b>Hồ sơ</b> trong màn hình hạch toán) để mở cửa sổ quản lý dạng cây <b>Khách hàng &rsaquo; Mã hàng</b>.</li>
+<p class="tip">Trình duyệt sẽ hỏi xác nhận trước khi lưu file. Hãy bấm đồng ý.</p></section><section id="gnorm"><h3>Định mức khách hàng và định mức ngoài</h3><p>Tính năng này giúp bạn đối chiếu định mức xưởng phải cắt (<b>ĐMsx = ĐM hạch toán + ĐM ngoài</b>) với <b>Định mức khách hàng</b> hoặc <b>Mét vải khách về thực tế</b> (hoặc cả hai) ngay trong bảng <b>Tổng hợp</b> và file Excel.</p>
+<ul><li><b>Định mức cắt ngoài - viền (m/con)</b>: nhập ở phần thông số nguyên liệu (sau ô <i>Dự phòng tối đa</i>), mặc định <b>0</b>, dùng chung cho cả nguyên liệu đó.</li>
+<li><b>Định mức khách hàng (ĐMkh, m/con)</b> và <b>Mét vải khách về (V, m)</b>: nhập cho từng màu trong bảng Tổng hợp (ô trống = chưa nhập). Bạn có thể nhập <b>một trong hai</b> hoặc <b>cả hai</b>, phần mềm tự chọn cách phân tích phù hợp. Nút <b>Áp cho tất cả màu</b> áp dụng riêng cho cột ĐM khách hàng.</li>
+<li><b>Ngưỡng dư nhiều (%)</b>: ô nhỏ phía trên bảng Tổng hợp, mặc định <b>3%</b>, sửa được theo quy định xưởng.</li></ul>
+<h4>3 trường hợp phân tích (ví dụ: Q = 1.000 con, ĐMsx = 1,50 m/con → Fsx = 1.500 m)</h4>
+<ul><li><b>Trường hợp A — Chỉ nhập ĐM khách (ĐMkh)</b>: ví dụ nhập ĐMkh = <b>1,53</b>. Vải theo ĐM = 1,53 × 1.000 = <b>1.530 m</b>; Chênh ĐM = 1,53 − 1,50 = <b>+0,03</b>; Dư = 1.530 − 1.500 = <b>+30 m (+1,96%)</b> → Kết luận <b>ĐỦ</b> (trong ngưỡng 3%).</li>
+<li><b>Trường hợp B — Chỉ nhập Mét vải khách về (V)</b>: ví dụ nhập V = <b>1.470 m</b>. ĐM khách tương đương = 1.470 ÷ 1.000 = <b>1,47 m/con</b>; Dư/thiếu = 1.470 − 1.500 = <b>−30 m (−2,04%)</b>; Số con tối đa cắt được = 1.470 ÷ 1,50 = <b>980 con</b> (thiếu 20 con so với 1.000) → Kết luận <b>THIẾU VẢI</b>.</li>
+<li><b>Trường hợp C — Nhập cả hai (ĐMkh và V)</b>: ví dụ ĐMkh = <b>1,53</b> (Vải theo ĐM = 1.530 m) và V = <b>1.485 m</b>. Kết luận chính luôn tính theo <b>vải thực về V</b> (1.485 − 1.500 = −15 m → <b>THIẾU VẢI</b>, cắt tối đa 990 con). Đồng thời phần mềm đối chiếu 2 nguồn: khách giao so với ĐM = 1.485 − 1.530 = <b>−45 m (−2,94%)</b>, ĐM thực nhận 1,485 so với ĐMkh 1,53, và hiện cảnh báo phụ vì kết luận theo vải về (THIẾU VẢI) khác theo ĐM (ĐỦ).</li></ul>
+<h4>Cách đọc nhãn kết luận</h4>
+<ul><li><span class="st-tag st-bad">THIẾU VẢI</span> (đỏ): khi vải dùng để kết luận nhỏ hơn Fsx (hoặc ĐMsx &gt; ĐM đối chiếu).</li>
+<li><span class="st-tag st-ok">ĐỦ</span> (xanh): khi lượng vải dư từ <b>0% đến ngưỡng dư nhiều</b> (mặc định 0%–3%).</li>
+<li><span class="st-tag st-warn">DƯ NHIỀU</span> (vàng): khi lượng vải dư vượt trên ngưỡng cho phép (mặc định &gt; 3%).</li>
+<li><b>-</b>: khi chưa nhập cả ĐM khách và Mét vải về, hoặc còn sơ đồ chưa nhập <b>Dài sơ đồ (m)</b>.</li></ul></section><section id="gprofile"><h3>Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</h3><ul><li><b>Bảng điều khiển hồ sơ</b>: bấm nút <b>Hồ sơ &amp; JSON</b> trên Trang chủ (hoặc bấm vào tên tài khoản ở góc trên phải / nút <b>Hồ sơ</b> trong màn hình hạch toán) để mở cửa sổ quản lý dạng cây <b>Khách hàng &rsaquo; Mã hàng</b>.</li>
 <li>Trong bảng điều khiển này bạn có thể: tìm kiếm nhanh theo khách hàng hoặc mã hàng, sắp xếp theo mới cập nhật hoặc theo tên, thêm/đổi tên/xóa khách hàng và mã hàng, <b>Nhân bản</b> mã hàng, <b>Xuất JSON</b> / <b>Nhập JSON</b> để sao lưu (ở chế độ khách Demo vẫn tuân theo giới hạn tối đa 1 mã hàng), và <b>Đăng xuất</b> khi đang đăng nhập.</li>
 <li><b>Sao chép nguyên liệu</b>: ngay cạnh tab nguyên liệu đang xem có nút <b>Sao chép</b>. Bấm vào sẽ tạo một bản sao độc lập (có gắn ngày giờ) chứa toàn bộ thông số, sơ đồ, số lớp, dự phòng và màu của nguyên liệu đó để bạn thử phương án khác mà vẫn giữ nguyên bản gốc để đối chiếu như một bản backup. Bản sao có thể đổi tên hoặc xóa bình thường; riêng tab <b>Vải chính</b> gốc không xóa được.</li></ul></section><section id="gq"><h3>Mẹo và câu hỏi thường gặp</h3><dl class="faq"><dt>Dữ liệu của tôi được lưu ở đâu?</dt><dd>Ở <b>Chế độ khách (Demo)</b> (chưa đăng nhập), bạn dùng thử tối đa <b>1 mã hàng demo</b> và dữ liệu chỉ lưu trên trình duyệt của máy đang dùng. Khi <b>Đăng nhập Google</b>, bạn được tạo và quản lý không giới hạn, dữ liệu tự lưu trên tài khoản Google (Firebase) để dùng trên mọi thiết bị. Bạn vẫn nên xuất Excel hoặc xuất JSON để lưu thêm bản dự phòng.</dd>
 <dt>Tôi có thể thử thay đổi mà không mất bản cũ không?</dt><dd>Có. Bạn có thể dùng nút <b>Nhân bản</b> mã hàng (ở Trang chủ hoặc Bảng điều khiển hồ sơ) để tạo mã hàng bản sao, hoặc bấm nút <b>Sao chép</b> cạnh tab nguyên liệu để tạo bản sao độc lập cho nguyên liệu đang xem và giữ nguyên bản gốc để đối chiếu.</dd>
@@ -408,9 +437,9 @@ const descAlt=(x,r0)=>`${x.k} sơ đồ · ${x.tab} bàn · dư ${x.ov} con · t
 /* ---------- Dữ liệu ---------- */
 const $=s=>document.querySelector(s),fmt=(x,d=2)=>(+x).toLocaleString('vi-VN',{maximumFractionDigits:d});
 const uid=()=>Math.random().toString(36).slice(2,8);
-const DP={maxR:5,maxL:100,extra:0,waste:0,end:0.02,tol:5,bufPct:5,bufMin:50,bufMax:100};
-const PL=[['maxR','Tỷ lệ lớn nhất (con/sơ đồ)'],['maxL','Tối đa lớp/bàn'],['extra','Cắt thêm (%)'],['waste','Hao hụt vải (%)'],['end','Đầu bàn (m)'],['tol','Dư tối đa (con/size)'],['bufPct','Dự phòng đợt đầu (% mỗi size)'],['bufMin','Dự phòng tối thiểu (con)'],['bufMax','Dự phòng tối đa (con)']];
-const mkS=()=>({meta:{code:'',buyer:'',by:''},sizes:['XS','S','M','L','XL','2XL'],plan:[{id:uid(),po:'',color:'',q:[]}],mats:[{id:uid(),name:'Vải chính',p:{...DP},mc:{},blocks:[]}],cur:0});
+const DP={maxR:5,maxL:100,extra:0,waste:0,end:0.02,tol:5,bufPct:5,bufMin:50,bufMax:100,extDm:0};
+const PL=[['maxR','Tỷ lệ lớn nhất (con/sơ đồ)'],['maxL','Tối đa lớp/bàn'],['extra','Cắt thêm (%)'],['waste','Hao hụt vải (%)'],['end','Đầu bàn (m)'],['tol','Dư tối đa (con/size)'],['bufPct','Dự phòng đợt đầu (% mỗi size)'],['bufMin','Dự phòng tối thiểu (con)'],['bufMax','Dự phòng tối đa (con)'],['extDm','Định mức cắt ngoài - viền (m/con)']];
+const mkS=()=>({meta:{code:'',buyer:'',by:''},sizes:['XS','S','M','L','XL','2XL'],plan:[{id:uid(),po:'',color:'',q:[]}],mats:[{id:uid(),name:'Vải chính',p:{...DP},mc:{},custDm:{},custFab:{},blocks:[]}],cur:0});
 let S=mkS(),SEL={},MSG='';
 const save=()=>{if(typeof onAppStateSaved==='function'&&onAppStateSaved())return};
 let PEND=null,INPEND=null;
@@ -498,7 +527,7 @@ function rowAuto(mat,b,k){const c=calc(mat,b,b.m.slice(0,k)),s=step(c.rem,mat.p)
 /* ---------- Tổng hợp theo màu vải (cộng cả PO và các lần cắt) ---------- */
 function sumData(mat){const n=S.sizes.length,g=new Map();
  mat.blocks.forEach(b=>{const c=calc(mat,b),k=ckey(mat,c.l);
-  if(!g.has(k))g.set(k,{name:mcOf(mat,c.l),lines:[],cuts:0,rows:0,pat:new Set(),lay:0,tab:0,fab:0,noLen:0,need0:Array(n).fill(0),cut:Array(n).fill(0),rem:0});
+  if(!g.has(k))g.set(k,{key:k,name:mcOf(mat,c.l),lines:[],cuts:0,rows:0,pat:new Set(),patKeys:new Set(),lay:0,tab:0,fab:0,noLen:0,need0:Array(n).fill(0),cut:Array(n).fill(0),rem:0});
   const o=g.get(k);c.lines.forEach(l=>o.lines.push(l));o.cuts++;
   c.rows.forEach(R=>{if(R.L>0){o.rows++;o.pat.add(R.r.join(','));o.lay+=R.L;o.tab+=R.tab;o.fab+=R.fab;if(!R.fab)o.noLen++}});
   c.need0.forEach((x,i)=>o.need0[i]+=x);c.cut.forEach((x,i)=>o.cut[i]+=x);o.rem+=c.rem.reduce((a,b)=>a+b,0)});
@@ -506,16 +535,108 @@ function sumData(mat){const n=S.sizes.length,g=new Map();
   const T={lines:[],cuts:0,rows:0,pat:0,lay:0,tab:0,fab:0,noLen:0,need0:Array(n).fill(0),cut:Array(n).fill(0),rem:0};
  L.forEach(o=>{T.lines.push(...o.lines);T.cuts+=o.cuts;T.rows+=o.rows;T.pat+=o.pat.size;T.lay+=o.lay;T.tab+=o.tab;T.fab+=o.fab;T.noLen+=o.noLen;T.rem+=o.rem;o.need0.forEach((x,i)=>T.need0[i]+=x);o.cut.forEach((x,i)=>T.cut[i]+=x)});
  return{n,L,T,sm}}
-function summary(mat){const esc=s=>String(s??'').replace(/</g,'&lt;'),{n,L,T,sm}=sumData(mat);
+function calcMatNormSummary(mat){
+ const {n,L,T,sm}=sumData(mat);
+ const extDm=Math.max(0,+(mat.p&&mat.p.extDm)||0);
+ const ovrPct=(mat.ovrPct!=null&&mat.ovrPct!==''&&Number.isFinite(+mat.ovrPct))?Math.max(0,+mat.ovrPct):3;
+ const custMap=(mat.custDm&&typeof mat.custDm==='object')?mat.custDm:{};
+ const fabMap=(mat.custFab&&typeof mat.custFab==='object')?mat.custFab:{};
+ const EPS=1e-9;
+ const judge=(dmSx,dmRef)=>{
+  if(dmSx>dmRef+EPS)return{code:'short',label:'THIẾU VẢI',cls:'st-bad',xcol:'FFB3261E'};
+  const pct=((dmRef-dmSx)/dmRef)*100;
+  if(pct<=ovrPct+EPS)return{code:'ok',label:'ĐỦ',cls:'st-ok',xcol:'FF1B7A43'};
+  return{code:'over',label:'DƯ NHIỀU',cls:'st-warn',xcol:'FF8A5A00',xfill:'FFFFF3B0'};
+ };
+ const buildMetrics=(o,nd,ct,d,dmHt,hasLen,hasCust,custDm,hasFab,custFabIn)=>{
+  const mode=(hasCust&&hasFab)?'C':(hasCust?'A':(hasFab?'B':'NONE'));
+  const dmSx=hasLen?(dmHt+extDm):null;
+  const sxFab=hasLen?dmSx*nd:null;
+  const normFab=hasCust&&nd>0?custDm*nd:null;
+  const eqDm=hasFab&&nd>0?custFabIn/nd:null;
+  const ready=hasLen&&(hasCust||hasFab);
+  const availFab=ready?(hasFab?custFabIn:normFab):null;
+  const refDm=ready?(hasFab?eqDm:custDm):null;
+  const diffDm=ready?(refDm-dmSx):null;
+  const diffFab=ready?(availFab-sxFab):null;
+  const diffPct=ready&&availFab>0?((diffFab/availFab)*100):null;
+  const maxPcs=hasLen&&hasFab&&dmSx>0?Math.floor(custFabIn/dmSx+EPS):null;
+  const pcsDiff=maxPcs!=null?(maxPcs-nd):null;
+  const reconcileFab=(hasCust&&hasFab&&nd>0)?(custFabIn-normFab):null;
+  const reconcilePct=(reconcileFab!=null&&normFab>0)?((reconcileFab/normFab)*100):null;
+  const reconcileDmDiff=(hasCust&&hasFab&&nd>0)?(eqDm-custDm):null;
+  const st=ready?judge(dmSx,refDm):null;
+  const stNorm=(ready&&mode==='C')?judge(dmSx,custDm):null;
+  let subWarn='';
+  if(st&&stNorm&&st.code!==stNorm.code&&reconcileFab!=null){
+   if(reconcileFab<-EPS)subWarn=`Khách giao thiếu so với định mức: ${fmt(Math.abs(reconcileFab),2)} m (${fmt(Math.abs(reconcilePct),2)}%) — theo ĐM là ${stNorm.label} nhưng theo vải thực về là ${st.label}`;
+   else if(reconcileFab>EPS)subWarn=`Khách giao dư so với định mức: +${fmt(reconcileFab,2)} m (+${fmt(reconcilePct,2)}%) — theo ĐM là ${stNorm.label} nhưng theo vải thực về là ${st.label}`;
+  }
+  return{o,nd,ct,d,dmHt,hasLen,hasCust,custDm,hasFab,custFabIn,mode,dmSx,sxFab,normFab,eqDm,availFab,refDm,ready,diffDm,diffFab,diffPct,maxPcs,pcsDiff,reconcileFab,reconcilePct,reconcileDmDiff,st,stNorm,subWarn};
+ };
+ const rows=L.map(o=>{
+  const nd=sm(o.need0),ct=sm(o.cut),d=ct-nd;
+  const dmHt=o.fab>0&&nd>0?o.fab/nd:0;
+  const hasLen=o.rows>0&&o.noLen===0&&o.fab>0&&nd>0;
+  const rawCust=custMap[o.key];
+  const hasCust=rawCust!=null&&rawCust!==''&&Number.isFinite(+rawCust)&&+rawCust>0;
+  const custDm=hasCust?+rawCust:null;
+  const rawFab=fabMap[o.key];
+  const hasFab=rawFab!=null&&rawFab!==''&&Number.isFinite(+rawFab)&&+rawFab>0;
+  const custFabIn=hasFab?+rawFab:null;
+  return buildMetrics(o,nd,ct,d,dmHt,hasLen,hasCust,custDm,hasFab,custFabIn);
+ });
+ const T_nd=sm(T.need0),T_ct=sm(T.cut),T_d=T_ct-T_nd;
+ const T_dmHt=T.fab>0&&T_nd>0?T.fab/T_nd:0;
+ const T_hasLen=rows.length>0&&rows.every(r=>r.nd===0||r.hasLen)&&T.fab>0&&T_nd>0;
+ const T_hasCust=rows.length>0&&rows.every(r=>r.nd===0||r.hasCust)&&T_nd>0;
+ const T_hasFab=rows.length>0&&rows.every(r=>r.nd===0||r.hasFab)&&T_nd>0;
+ const T_normFab=T_hasCust?rows.reduce((s,r)=>s+(r.normFab||0),0):null;
+ const T_custDm=T_hasCust&&T_nd>0?(T_normFab/T_nd):null;
+ const T_fabIn=T_hasFab?rows.reduce((s,r)=>s+(r.custFabIn||0),0):null;
+ const totalRow=buildMetrics(T,T_nd,T_ct,T_d,T_dmHt,T_hasLen,T_hasCust,T_custDm,T_hasFab,T_fabIn);
+ if(totalRow.maxPcs!=null&&rows.some(r=>r.nd>0)){
+  totalRow.maxPcs=rows.reduce((s,r)=>s+(r.maxPcs||0),0);
+  totalRow.pcsDiff=totalRow.maxPcs-T_nd;
+ }
+ const shortages=rows.filter(r=>r.st&&r.st.code==='short');
+ const subWarns=rows.filter(r=>!!r.subWarn);
+ return{n,L,T,sm,extDm,ovrPct,rows,totalRow,shortages,subWarns};
+}
+function summary(mat){const esc=s=>String(s??'').replace(/</g,'&lt;'),esca=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+ const{L,T,extDm,ovrPct,rows,totalRow,shortages}=calcMatNormSummary(mat);
  if(!L.length)return'<p class="mut">Chưa có dữ liệu.</p>';
- const row=(o,tot)=>{const nd=sm(o.need0),ct=sm(o.cut),d=ct-nd,dm=o.fab>0&&nd>0?o.fab/nd:0;
-  const w=[];if(!o.rows)w.push('chưa hạch toán');if(o.noLen)w.push(o.noLen+' sơ đồ chưa nhập dài');if(o.rem>0)w.push('còn thiếu hàng');
+ const snum=(v,dec=2,sign=false)=>v==null?'-':(sign&&v>0?'+':'')+fmt(v,dec);
+ const scls=v=>v==null?'mut':(v<0?'bad':'ok');
+ const alertHtml=shortages.length?`<div class="alert-bad" role="alert"><b>⚠ Cảnh báo THIẾU VẢI (${esc(mat.name)}):</b> ${shortages.map(r=>`<b>${esc(r.o.name||'(Chưa đặt màu)')}</b> (thiếu ${fmt(Math.abs(r.diffFab),2)} m / ${fmt(Math.abs(r.diffPct),2)}%${r.hasFab?' theo vải về':' theo ĐM khách'})`).join(', ')} — Không đủ vải để cắt theo kế hoạch!</div>`:'';
+ const toolsHtml=`<div class="hd" style="margin:0 0 10px"><span class="mut">ĐM cắt ngoài - viền: <b>${fmt(extDm,4)} m/con</b></span><span class="sp"></span><label class="ck">Ngưỡng dư nhiều (%) <input type="number" min="0" step="any" data-ovrpct="1" value="${ovrPct}" style="width:68px;background:var(--sf);border-color:var(--ln)"></label><button type="button" data-applycustdm="1">Áp ĐM khách cho tất cả màu</button></div>`;
+ const modeText={A:'TH A · Theo ĐM khách',B:'TH B · Theo vải về',C:'TH C · Đối chiếu ĐM &amp; Vải về',NONE:'Chưa nhập ĐM / vải về'};
+ const row=(r,tot)=>{const o=r.o,w=[];if(!o.rows)w.push('chưa hạch toán');if(o.noLen)w.push(o.noLen+' sơ đồ chưa nhập dài');if(o.rem>0)w.push('còn thiếu hàng');
   const who=tot?`${new Set(o.lines.map(l=>l.po)).size} PO`:`${[...new Set(o.lines.map(l=>l.po))].map(esc).join(', ')}<br><span class="mut">màu SP: ${[...new Set(o.lines.map(l=>l.color))].map(esc).join(', ')}</span>`;
-  return`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng '+esc(mat.name):esc(o.name)}</td><td class="tx" style="white-space:normal;min-width:150px">${who}</td><td>${o.cuts}</td><td>${o.rows}</td><td>${tot?o.pat:o.pat.size}</td><td>${fmt(o.lay,0)}</td><td>${o.tab}</td><td>${fmt(nd,0)}</td><td>${fmt(ct,0)}</td><td class="${d<0?'bad':''}">${d>0?'+':''}${fmt(d,0)}</td><td>${o.fab?fmt(o.fab)+(o.noLen?'*':''):''}</td><td><b>${dm?fmt(dm,4):''}</b></td><td class="${w.length?'bad':'ok'}" style="white-space:normal">${w.length?w.join('; '):'Đủ'}</td></tr>`};
+  const custDmCell=tot?(r.custDm!=null?`<b>${fmt(r.custDm,4)}</b>`:'-'):`<input class="custdm-in" type="number" min="0" step="any" data-custdm="${esca(o.key)}" value="${r.custDm!=null?r.custDm:''}" placeholder="Chưa nhập">`;
+  const custFabCell=tot?(r.custFabIn!=null?`<b>${fmt(r.custFabIn,2)}</b>`:'-'):`<input class="custdm-in" type="number" min="0" step="any" data-custfab="${esca(o.key)}" value="${r.custFabIn!=null?r.custFabIn:''}" placeholder="Chưa nhập">`;
+  const stCell=r.st?`<span class="st-tag ${r.st.cls}">${r.st.label}</span>`:'<span class="mut">-</span>';
+  const mainTr=`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng '+esc(mat.name):esc(o.name)}</td><td class="tx" style="white-space:normal;min-width:140px">${who}</td><td>${o.cuts}</td><td>${o.rows}</td><td>${tot?o.pat:o.pat.size}</td><td>${fmt(o.lay,0)}</td><td>${o.tab}</td><td>${fmt(r.nd,0)}</td><td>${fmt(r.ct,0)}</td><td class="${r.d<0?'bad':''}">${r.d>0?'+':''}${fmt(r.d,0)}</td><td>${o.fab?fmt(o.fab)+(o.noLen?'*':''):'-'}</td><td><b>${r.dmHt?fmt(r.dmHt,4)+(o.noLen?'*':''):'-'}</b></td><td>${fmt(extDm,4)}</td><td><b>${snum(r.dmSx,4)}</b></td><td>${custDmCell}</td><td>${custFabCell}</td><td>${stCell}</td><td class="${w.length?'bad':'ok'}" style="white-space:normal">${w.length?w.join('; '):'Đủ'}</td></tr>`;
+  const pcsStr=r.maxPcs!=null?`${fmt(r.maxPcs,0)} con (${r.pcsDiff===0?'đủ Q':(r.pcsDiff>0?'+'+fmt(r.pcsDiff,0):'thiếu '+fmt(Math.abs(r.pcsDiff),0)+' con')})`:'-';
+  const diffStr=r.diffFab!=null?`${snum(r.diffFab,2,true)} m (${snum(r.diffPct,2,true)}%)`:'-';
+  const recStr=r.reconcileFab!=null?`${snum(r.reconcileFab,2,true)} m (${snum(r.reconcilePct,2,true)}%) · ĐM thực ${fmt(r.eqDm,4)} vs ${fmt(r.custDm,4)}`:'-';
+  const detItems=[
+   `<span class="mode-pill">${tot?'Tổng · ':''}${modeText[r.mode]}</span>`,
+   `<span class="norm-kv"><span>Vải SX cần (Fsx):</span> <b>${r.sxFab!=null?fmt(r.sxFab,2)+' m':'-'}</b></span>`,
+   `<span class="norm-kv"><span>Vải theo ĐM:</span> <b>${r.normFab!=null?fmt(r.normFab,2)+' m':'-'}</b></span>`,
+   `<span class="norm-kv"><span>ĐM tương đương (V/Q):</span> <b>${r.eqDm!=null?fmt(r.eqDm,4)+' m/con':'-'}</b></span>`,
+   `<span class="norm-kv"><span>Chênh ĐM:</span> <b class="${scls(r.diffDm)}">${r.diffDm!=null?snum(r.diffDm,4,true)+' m/con':'-'}</b></span>`,
+   `<span class="norm-kv"><span>Dư/thiếu vải:</span> <b class="${scls(r.diffFab)}">${diffStr}</b></span>`,
+   `<span class="norm-kv"><span>Cắt tối đa (vải về):</span> <b class="${scls(r.pcsDiff)}">${pcsStr}</b></span>`,
+   `<span class="norm-kv"><span>Khách giao vs ĐM:</span> <b class="${scls(r.reconcileFab)}">${recStr}</b></span>`
+  ].join('');
+  const subHtml=r.subWarn?`<div class="norm-subwarn">⚠ ${esc(r.subWarn)}</div>`:'';
+  const detTr=`<tr class="norm-det${tot?' tot':''}"><td colspan="18"><div class="norm-wrap">${detItems}</div>${subHtml}</td></tr>`;
+  return mainTr+detTr};
  const sz=(o,tot)=>`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng':esc(o.name)}</td>${o.cut.map((x,i)=>{const d=x-o.need0[i];return`<td class="${d<0?'bad':''}">${o.need0[i]||x?fmt(x,0)+(d?` <span class="${d<0?'bad':'mut'}">(${d>0?'+':''}${d})</span>`:''):''}</td>`}).join('')}</tr>`;
- return`<table><thead><tr><th>Màu vải</th><th>Dùng cho</th><th>Lần cắt</th><th>Dòng sơ đồ</th><th>Sơ đồ phải giác (khác nhau)</th><th>Tổng lớp</th><th>Số bàn</th><th>Đơn hàng (con)</th><th>Đã cắt (con)</th><th>Chênh</th><th>Vải cần (m)</th><th>Định mức (m/con)</th><th>Tình trạng</th></tr></thead><tbody>${L.map(o=>row(o,false)).join('')}${L.length>1?row(T,true):''}</tbody></table>
- <table style="margin-top:10px"><thead><tr><th>Đã cắt theo size (so với đơn hàng)</th>${S.sizes.map(s=>`<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${L.map(o=>sz(o,false)).join('')}${L.length>1?sz(T,true):''}</tbody></table>
- <div class="note">Tổng hợp theo màu vải, cộng tất cả PO và các lần cắt của màu đó. Định mức = vải cần ÷ đơn hàng (đã gồm cắt thêm %, không gồm dự phòng đã trừ bù). Sơ đồ phải giác chỉ đếm mỗi tỷ lệ một lần dù được dùng lại ở nhiều lần cắt. Dấu * nghĩa là còn sơ đồ chưa nhập dài nên vải chưa đủ.</div>`}
+ return`${alertHtml}${toolsHtml}<div class="sc"><table><thead><tr><th>Màu vải</th><th>Dùng cho</th><th>Lần cắt</th><th>Dòng sơ đồ</th><th>Sơ đồ phải giác</th><th>Tổng lớp</th><th>Số bàn</th><th>Đơn hàng (Q)</th><th>Đã cắt</th><th>Chênh</th><th>Vải bàn cắt (m)</th><th>ĐM hạch toán</th><th>ĐM ngoài</th><th>ĐM SX</th><th>ĐM khách hàng (m/con)</th><th>Mét vải khách về (m)</th><th>Kết luận</th><th>Tình trạng</th></tr></thead><tbody>${rows.map(r=>row(r,false)).join('')}${row(totalRow,true)}</tbody></table></div>
+ <div class="sc"><table style="margin-top:10px"><thead><tr><th>Đã cắt theo size (so với đơn hàng)</th>${S.sizes.map(s=>`<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${L.map(o=>sz(o,false)).join('')}${L.length>1?sz(T,true):''}</tbody></table></div>
+ <div class="note">Tổng hợp theo màu vải, cộng tất cả PO và các lần cắt của màu đó. ĐM hạch toán = vải bàn cắt ÷ đơn hàng Q (đã gồm cắt thêm %, không gồm dự phòng đã trừ bù). ĐMsx = ĐM hạch toán + ĐM ngoài; Fsx = ĐMsx × Q. Kết luận chính dựa trên vải thực về (V) nếu có nhập, hoặc theo ĐM khách × Q nếu chỉ có ĐM khách: THIẾU VẢI khi vượt nguồn vải; ĐỦ khi dư 0%–${fmt(ovrPct,2)}%; DƯ NHIỀU khi dư &gt; ${fmt(ovrPct,2)}% (ô trống là chưa nhập; dấu - là không áp dụng hoặc chưa đủ dữ liệu). Dấu * nghĩa là còn sơ đồ chưa nhập dài nên vải chưa đủ.</div>`}
 
 /* ---------- Xuất Excel ---------- */
 const XC={ac:'FF0D6A69',acs:'FFDFF0EF',hl:'FFFFF3B0',mut:'FF5D7076',bad:'FFB3261E',ok:'FF1B7A43',ln:'FF9FB1B0',gr:'FFF2F5F4',wh:'FFFFFFFF'};
@@ -533,30 +654,54 @@ const xtxt=r=>r.map((v,i)=>v?`${S.sizes[i]}/${v}`:'').filter(Boolean).join('; ')
 const xhead=(ws,r,vals,o={})=>vals.forEach((v,i)=>xp(ws,r,i+1,v,{b:1,fill:XC.acs,al:'center',wrap:1,...o}));
 const xban=(L,max)=>{const a=[];let x=L;while(x>0){a.push(Math.min(x,max));x-=max}return a.join(' + ')};
 
-function sheetSummary(wb,mats){const ws=wb.addWorksheet(xname(wb,'Tổng hợp')),n=S.sizes.length;
- ws.columns=[{width:22},{width:30},{width:9},{width:9},{width:13},{width:9},{width:9},{width:12},{width:12},{width:9},{width:13},{width:13},{width:34}];
+function sheetSummary(wb,mats){const ws=wb.addWorksheet(xname(wb,'Tổng hợp')),W=26;
+ ws.columns=[{width:20},{width:26},{width:8},{width:9},{width:13},{width:9},{width:8},{width:11},{width:11},{width:9},{width:13},{width:13},{width:12},{width:13},{width:13},{width:13},{width:13},{width:13},{width:13},{width:13},{width:13},{width:11},{width:14},{width:14},{width:13},{width:28}];
  let r=1;xp(ws,r,1,'TỔNG HỢP HẠCH TOÁN BÀN CẮT',{b:1,sz:14,nb:1});r++;xp(ws,r,1,xmeta(),{col:XC.mut,nb:1});r+=2;
- mats.forEach(mat=>{const {L,T}=sumData(mat);
-  ws.mergeCells(r,1,r,13);xp(ws,r,1,'NGUYÊN LIỆU: '+mat.name,{b:1,fill:XC.ac,col:XC.wh,nb:1});r++;
-  xhead(ws,r,['Màu vải','Dùng cho','Lần cắt','Dòng sơ đồ','Sơ đồ phải giác (khác nhau)','Tổng lớp','Số bàn','Đơn hàng (con)','Đã cắt (con)','Chênh','Vải cần (m)','Định mức (m/con)','Tình trạng']);ws.getRow(r).height=42;r++;
-  const wr=(o,tot)=>{const nd=o.need0.reduce((a,b)=>a+b,0),ct=o.cut.reduce((a,b)=>a+b,0),d=ct-nd,dm=o.fab>0&&nd>0?o.fab/nd:0,w=[];
+ mats.forEach(mat=>{const{L,T,extDm,ovrPct,rows,totalRow,shortages,subWarns}=calcMatNormSummary(mat);
+  ws.mergeCells(r,1,r,W);xp(ws,r,1,`NGUYÊN LIỆU: ${mat.name} (ĐM ngoài: ${extDm.toFixed(4)} m/con · Ngưỡng dư nhiều: ${ovrPct}%)`,{b:1,fill:XC.ac,col:XC.wh,nb:1});r++;
+  xhead(ws,r,['Màu vải','Dùng cho','Lần cắt','Dòng sơ đồ','Sơ đồ phải giác (khác nhau)','Tổng lớp','Số bàn','Đơn hàng (con)','Đã cắt (con)','Chênh','Vải bàn cắt (m)','ĐM hạch toán (m/con)','ĐM ngoài (m/con)','ĐM sản xuất (m/con)','ĐM khách hàng (m/con)','Mét vải khách về (m)','ĐM khách tương đương (m/con)','Vải theo ĐM (m)','Vải SX cần (m)','Chênh lệch ĐM (m/con)','Vải dư/thiếu (m)','% dư/thiếu','Số con tối đa cắt được','Vải khách giao so với ĐM (m)','Kết luận','Tình trạng']);ws.getRow(r).height=44;r++;
+  const wr=(item,tot)=>{const o=item.o,w=[];
    if(!o.rows)w.push('chưa hạch toán');if(o.noLen)w.push(o.noLen+' sơ đồ chưa nhập dài');if(o.rem>0)w.push('còn thiếu hàng');
    const f=tot?XC.gr:null,b=!!tot;
    xp(ws,r,1,tot?'Tổng '+mat.name:o.name,{b:1,fill:f});
    xp(ws,r,2,tot?new Set(o.lines.map(l=>l.po)).size+' PO':[...new Set(o.lines.map(l=>l.po))].join(', ')+'\nmàu SP: '+[...new Set(o.lines.map(l=>l.color))].join(', '),{wrap:1,fill:f,b});
-   [o.cuts,o.rows,tot?o.pat:o.pat.size,o.lay,o.tab,nd,ct].forEach((v,i)=>xp(ws,r,3+i,v,{nf:NI,fill:f,b}));
-   xp(ws,r,10,d,{nf:'+#,##0;-#,##0;0',fill:f,b,col:d<0?XC.bad:undefined});
-   xp(ws,r,11,o.fab?+o.fab.toFixed(2):'',{nf:N2,fill:f,b});xp(ws,r,12,dm?+dm.toFixed(4):'',{nf:N4,fill:f,b:1});
-   xp(ws,r,13,w.length?w.join('; '):'Đủ',{wrap:1,fill:f,col:w.length?XC.bad:XC.ok});
-   ws.getRow(r).height=tot?18:32;r++};
-  L.forEach(o=>wr(o,false));if(L.length>1)wr(T,true);
+   [o.cuts,o.rows,tot?o.pat:o.pat.size,o.lay,o.tab,item.nd,item.ct].forEach((v,i)=>xp(ws,r,3+i,v,{nf:NI,fill:f,b}));
+   xp(ws,r,10,item.d,{nf:'+#,##0;-#,##0;0',fill:f,b,col:item.d<0?XC.bad:undefined});
+   xp(ws,r,11,o.fab?+o.fab.toFixed(2):'-',{nf:o.fab?N2:undefined,fill:f,b});
+   xp(ws,r,12,item.dmHt?+item.dmHt.toFixed(4):'-',{nf:item.dmHt?N4:undefined,fill:f,b:1});
+   xp(ws,r,13,+extDm.toFixed(4),{nf:N4,fill:f,b});
+   xp(ws,r,14,item.dmSx!=null?+item.dmSx.toFixed(4):'-',{nf:item.dmSx!=null?N4:undefined,fill:f,b:1});
+   xp(ws,r,15,item.custDm!=null?+item.custDm.toFixed(4):'-',{nf:item.custDm!=null?N4:undefined,fill:f,b});
+   xp(ws,r,16,item.custFabIn!=null?+item.custFabIn.toFixed(2):'-',{nf:item.custFabIn!=null?N2:undefined,fill:f,b});
+   xp(ws,r,17,item.eqDm!=null?+item.eqDm.toFixed(4):'-',{nf:item.eqDm!=null?N4:undefined,fill:f,b});
+   xp(ws,r,18,item.normFab!=null?+item.normFab.toFixed(2):'-',{nf:item.normFab!=null?N2:undefined,fill:f,b});
+   xp(ws,r,19,item.sxFab!=null?+item.sxFab.toFixed(2):'-',{nf:item.sxFab!=null?N2:undefined,fill:f,b});
+   xp(ws,r,20,item.diffDm!=null?+item.diffDm.toFixed(4):'-',{nf:item.diffDm!=null?'+0.0000;-0.0000;0.0000':undefined,fill:f,b,col:item.diffDm!=null?(item.diffDm<0?XC.bad:XC.ok):XC.mut});
+   xp(ws,r,21,item.diffFab!=null?+item.diffFab.toFixed(2):'-',{nf:item.diffFab!=null?'+#,##0.00;-#,##0.00;0.00':undefined,fill:f,b:1,col:item.diffFab!=null?(item.diffFab<0?XC.bad:XC.ok):XC.mut});
+   xp(ws,r,22,item.diffPct!=null?(item.diffPct>0?'+':'')+item.diffPct.toFixed(2)+'%':'-',{fill:f,b,al:'center',col:item.diffPct!=null?(item.diffPct<0?XC.bad:XC.ok):XC.mut});
+   xp(ws,r,23,item.maxPcs!=null?item.maxPcs:'-',{nf:item.maxPcs!=null?NI:undefined,fill:f,b,col:item.pcsDiff!=null?(item.pcsDiff<0?XC.bad:XC.ok):XC.mut});
+   xp(ws,r,24,item.reconcileFab!=null?+item.reconcileFab.toFixed(2):'-',{nf:item.reconcileFab!=null?'+#,##0.00;-#,##0.00;0.00':undefined,fill:f,b,col:item.reconcileFab!=null?(item.reconcileFab<0?XC.bad:XC.ok):XC.mut});
+   xp(ws,r,25,item.st?item.st.label:'-',{fill:item.st&&item.st.xfill?item.st.xfill:f,b:1,al:'center',col:item.st?item.st.xcol:XC.mut});
+   xp(ws,r,26,w.length?w.join('; '):'Đủ',{wrap:1,fill:f,col:w.length?XC.bad:XC.ok});
+   ws.getRow(r).height=tot?20:32;r++};
+  rows.forEach(item=>wr(item,false));wr(totalRow,true);
+  if(shortages.length){
+   r++;ws.mergeCells(r,1,r,W);
+   xp(ws,r,1,'CẢNH BÁO THIẾU VẢI: '+shortages.map(s=>`${s.o.name} (thiếu ${Math.abs(s.diffFab).toFixed(2)} m / ${Math.abs(s.diffPct).toFixed(2)}%)`).join('; '),{b:1,col:XC.bad,fill:XC.hl,wrap:1});
+   ws.getRow(r).height=24;
+  }
+  if(subWarns.length){
+   r++;ws.mergeCells(r,1,r,W);
+   xp(ws,r,1,'ĐỐI CHIẾU VẢI VỀ VS ĐỊNH MỨC: '+subWarns.map(s=>`${s.o.name}: ${s.subWarn}`).join('; '),{i:1,col:'FF8A5A00',fill:XC.hl,wrap:1});
+   ws.getRow(r).height=24;
+  }
   r++;xhead(ws,r,['Đã cắt theo size (so với đơn hàng)','',...S.sizes]);ws.getRow(r).height=30;r++;
   const sz=(o,tot)=>{const f=tot?XC.gr:null;xp(ws,r,1,tot?'Tổng':o.name,{b:1,fill:f});xp(ws,r,2,'',{fill:f});
    o.cut.forEach((x,i)=>xp(ws,r,3+i,x,{nf:NI,fill:f}));r++;
    xp(ws,r,1,'   chênh so với đơn hàng',{i:1,col:XC.mut});xp(ws,r,2,'');
    o.cut.forEach((x,i)=>{const d=x-o.need0[i];xp(ws,r,3+i,d,{nf:'+#,##0;-#,##0;0',i:1,col:d<0?XC.bad:XC.mut})});r++};
   L.forEach(o=>sz(o,false));if(L.length>1)sz(T,true);
-  r++;ws.mergeCells(r,1,r,13);xp(ws,r,1,'Định mức = vải cần ÷ đơn hàng (đã gồm cắt thêm %, không gồm dự phòng đã trừ bù). Dấu * (nếu có) nghĩa là còn sơ đồ chưa nhập dài nên vải chưa đủ.',{i:1,col:XC.mut,nb:1,wrap:1});ws.getRow(r).height=28;r+=3});
+  r++;ws.mergeCells(r,1,r,W);xp(ws,r,1,`ĐM hạch toán = vải bàn cắt ÷ đơn hàng (đã gồm cắt thêm %, không gồm dự phòng đã trừ bù). ĐM sản xuất = ĐM hạch toán + ĐM ngoài. Kết luận: THIẾU VẢI (ĐM SX > ĐM khách); ĐỦ (dư 0–${ovrPct}%); DƯ NHIỀU (dư > ${ovrPct}%). Dấu * nghĩa là còn sơ đồ chưa nhập dài nên vải chưa đủ.`,{i:1,col:XC.mut,nb:1,wrap:1});ws.getRow(r).height=32;r+=3});
  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};
  ws.headerFooter.oddFooter='&L'+(S.meta.code||'')+'&RTrang &P / &N'}
 
@@ -676,6 +821,9 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,mat=cm();
  else if(d.meta){S.meta[d.meta]=t.value;save();return}
  else if(d.sel){SEL[d.sel]=t.checked;return}
  else if(d.mc)mat.mc[d.mc]=t.value;
+ else if(d.custdm!==undefined){mat.custDm=mat.custDm||{};const raw=String(t.value??'').trim();if(raw==='')delete mat.custDm[d.custdm];else{const v=+raw;if(Number.isFinite(v)&&v>=0)mat.custDm[d.custdm]=v}}
+ else if(d.custfab!==undefined){mat.custFab=mat.custFab||{};const raw=String(t.value??'').trim();if(raw==='')delete mat.custFab[d.custfab];else{const v=+raw;if(Number.isFinite(v)&&v>=0)mat.custFab[d.custfab]=v}}
+ else if(d.ovrpct!==undefined){const raw=String(t.value??'').trim();mat.ovrPct=raw===''?3:Math.max(0,+raw||0)}
  else if(d.bufon){findB(d.bufon).buf=t.checked}
  else if(d.bo!==undefined){const b=findB(d.b);b.bufOv=b.bufOv||[];b.bufOv[+d.bo]=t.value===''?null:+t.value}
  else if(d.r!==undefined){const b=findB(d.b),m=b.m[+d.m];m.r[+d.r]=+t.value||0;m.lock=true;m.ru=false}
@@ -690,8 +838,22 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
  if(d.mno||t.id=='modal'){closeAsk();return}
  const mat=cm();MSG='';
  if(d.tab!==undefined){S.cur=+d.tab;SEL={}}
- else if(d.addmat){S.mats.push({id:uid(),name:'Nguyên liệu '+(S.mats.length+1),p:{...S.mats[0].p,waste:DP.waste,tol:DP.tol},mc:{},blocks:[]});S.cur=S.mats.length-1}
- else if(d.copymat){const src=S.mats[S.cur],d0=new Date(),p2=n=>String(n).padStart(2,'0'),stamp=`${p2(d0.getDate())}/${p2(d0.getMonth()+1)} ${p2(d0.getHours())}:${p2(d0.getMinutes())}`,clone=JSON.parse(JSON.stringify(src));clone.id=uid();clone.name=`${src.name} (bản sao ${stamp})`;clone.p={...DP,...(clone.p||{})};clone.mc=clone.mc||{};clone.blocks=(clone.blocks||[]).map(b=>({...b,id:uid()}));S.mats.splice(S.cur+1,0,clone);S.cur=S.cur+1;SEL={};MSG=`Đã sao chép "${src.name}" thành "${clone.name}".`}
+ else if(d.addmat){S.mats.push({id:uid(),name:'Nguyên liệu '+(S.mats.length+1),p:{...S.mats[0].p,waste:DP.waste,tol:DP.tol,extDm:DP.extDm},mc:{},custDm:{},custFab:{},blocks:[]});S.cur=S.mats.length-1}
+ else if(d.copymat){const src=S.mats[S.cur],d0=new Date(),p2=n=>String(n).padStart(2,'0'),stamp=`${p2(d0.getDate())}/${p2(d0.getMonth()+1)} ${p2(d0.getHours())}:${p2(d0.getMinutes())}`,clone=JSON.parse(JSON.stringify(src));clone.id=uid();clone.name=`${src.name} (bản sao ${stamp})`;clone.p={...DP,...(clone.p||{})};clone.mc=clone.mc||{};clone.custDm=clone.custDm||{};clone.custFab=clone.custFab||{};clone.blocks=(clone.blocks||[]).map(b=>({...b,id:uid()}));S.mats.splice(S.cur+1,0,clone);S.cur=S.cur+1;SEL={};MSG=`Đã sao chép "${src.name}" thành "${clone.name}".`}
+ else if(d.applycustdm){
+  const{L}=sumData(mat);
+  if(!L.length){MSG='Chưa có màu nào trong KHSX để áp định mức.';render();return}
+  const curVal=L.map(o=>mat.custDm&&mat.custDm[o.key]).find(v=>v!=null&&v!==''&&Number.isFinite(+v)&&+v>0);
+  askInput('Áp định mức khách hàng cho tất cả màu','Nhập định mức khách hàng (m/con) để áp cho toàn bộ '+L.length+' màu của "'+mat.name+'":',curVal!=null?String(curVal):'','Áp cho tất cả màu',val=>{
+   const num=+String(val).replace(',','.').trim();
+   if(!Number.isFinite(num)||num<=0){MSG='Định mức khách hàng phải là số lớn hơn 0.';render();return}
+   mat.custDm=mat.custDm||{};
+   L.forEach(o=>{mat.custDm[o.key]=num});
+   MSG=`Đã áp định mức khách hàng ${fmt(num,4)} m/con cho ${L.length} màu của ${mat.name}.`;
+   save();render();
+  });
+  return;
+ }
  else if(d.delmat){if(S.cur>0){const id=mat.id;ask('Xóa nguyên liệu "'+mat.name+'"?','Toàn bộ hạch toán của nguyên liệu này sẽ bị xóa và không khôi phục được.','Xóa','Giữ lại',()=>{const i=S.mats.findIndex(m=>m.id===id);if(i>0){S.mats.splice(i,1);S.cur=0;SEL={}}save();render()})}return}
  else if(d.auto){autoBlock(mat,findB(d.auto),'next')}
  else if(d.prev){autoBlock(mat,findB(d.prev),'prev')}
@@ -770,7 +932,7 @@ function normalizeS(raw){
  if(s.meta.buyer==null)s.meta.buyer='';
  if(s.meta.by==null)s.meta.by='';
  s.cur=typeof s.cur==='number'&&s.cur>=0&&s.cur<s.mats.length?s.cur:0;
- s.mats.forEach(m=>{m.p={...DP,...(m.p||{})};if(m.p.end===0.03)m.p.end=0.02;m.mc=m.mc||{};m.blocks=Array.isArray(m.blocks)?m.blocks:[]});
+ s.mats.forEach(m=>{m.p={...DP,...(m.p||{})};if(m.p.end===0.03)m.p.end=0.02;m.mc=m.mc||{};m.custDm=(m.custDm&&typeof m.custDm==='object'&&!Array.isArray(m.custDm))?m.custDm:{};m.custFab=(m.custFab&&typeof m.custFab==='object'&&!Array.isArray(m.custFab))?m.custFab:{};m.blocks=Array.isArray(m.blocks)?m.blocks:[]});
  return s;
 }
 
@@ -874,6 +1036,9 @@ function syncInputToState(t){
  if(d.f){const l=lineOf(d.l);if(l){l[d.f]=t.value;return true}}
  if(d.q!==undefined){const l=lineOf(d.l);if(l){l.q[+d.q]=t.value;return true}}
  if(d.mc){mat.mc[d.mc]=t.value;return true}
+ if(d.custdm!==undefined){mat.custDm=mat.custDm||{};const raw=String(t.value??'').trim();if(raw==='')delete mat.custDm[d.custdm];else{const v=+raw;if(Number.isFinite(v)&&v>=0)mat.custDm[d.custdm]=v}return true}
+ if(d.custfab!==undefined){mat.custFab=mat.custFab||{};const raw=String(t.value??'').trim();if(raw==='')delete mat.custFab[d.custfab];else{const v=+raw;if(Number.isFinite(v)&&v>=0)mat.custFab[d.custfab]=v}return true}
+ if(d.ovrpct!==undefined){const raw=String(t.value??'').trim();mat.ovrPct=raw===''?3:Math.max(0,+raw||0);return true}
  if(d.bo!==undefined){const b=findB(d.b);if(b){b.bufOv=b.bufOv||[];b.bufOv[+d.bo]=t.value===''?null:+t.value;return true}}
  if(d.r!==undefined){const b=findB(d.b),m=b&&b.m[+d.m];if(m){m.r[+d.r]=+t.value||0;m.lock=true;m.ru=false;return true}}
  if(d.lf!==undefined){const b=findB(d.b),m=b&&b.m[+d.m];if(m){m.lf=t.value===''?null:+t.value;if(m.lf!=null)m.lock=true;return true}}
