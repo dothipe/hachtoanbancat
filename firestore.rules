@@ -73,14 +73,39 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isAutoStatsBump() {
+      return isVerifiedUser()
+        && isValidPublicStats(incoming())
+        && incoming().updatedAt == request.time
+        && (
+          (
+            !exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.ordersCreated <= 500
+            && incoming().users == existing().users + 1
+            && incoming().orders == existing().orders + getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.ordersCreated
+          )
+          || (
+            exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/users/$(request.auth.uid))
+            && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.ordersCreated == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.ordersCreated + 1
+            && incoming().users == existing().users
+            && incoming().orders == existing().orders + 1
+          )
+        );
+    }
+
     function isValidTestimonial(data) {
       return data.keys().hasAll(['workshop', 'person', 'quote', 'createdAt', 'visible'])
-        && data.keys().hasOnly(['workshop', 'person', 'quote', 'createdAt', 'visible'])
+        && data.keys().hasOnly(['workshop', 'person', 'quote', 'createdAt', 'visible', 'uid', 'photoURL', 'logo'])
         && data.workshop is string && data.workshop.size() >= 1 && data.workshop.size() <= 120
         && data.person is string && data.person.size() <= 120
         && data.quote is string && data.quote.size() >= 1 && data.quote.size() <= 600
         && data.createdAt is timestamp
-        && data.visible is bool;
+        && data.visible is bool
+        && (!('uid' in data) || (data.uid is string && data.uid.size() <= 128))
+        && (!('photoURL' in data) || (data.photoURL is string && data.photoURL.size() <= 500 && data.photoURL.matches('^https://[^ ]+$')))
+        && (!('logo' in data) || (data.logo is string && data.logo.size() <= 60000 && data.logo.matches('^data:image/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$')));
     }
 
     function isValidUserProfile(data) {
@@ -155,22 +180,52 @@ service cloud.firestore {
       allow get: if true;
       allow list: if false;
       allow create: if isAdmin() && isValidPublicStats(incoming()) && incoming().updatedAt == request.time;
-      allow update: if isAdmin() && isValidPublicStats(incoming()) && incoming().updatedAt == request.time;
+      allow update: if (isAdmin() && isValidPublicStats(incoming()) && incoming().updatedAt == request.time) || isAutoStatsBump();
       allow delete: if false;
     }
 
     match /testimonials/{testimonialId} {
       allow get: if isValidId(testimonialId);
       allow list: if true;
-      allow create: if isAdmin()
-        && isValidId(testimonialId)
-        && isValidTestimonial(incoming())
-        && incoming().createdAt == request.time;
-      allow update: if isAdmin()
-        && isValidId(testimonialId)
-        && isValidTestimonial(incoming())
-        && incoming().createdAt == existing().createdAt;
-      allow delete: if isAdmin() && isValidId(testimonialId);
+      allow create: if (
+          isAdmin()
+          && isValidId(testimonialId)
+          && isValidTestimonial(incoming())
+          && incoming().createdAt == request.time
+        ) || (
+          isVerifiedUser()
+          && isValidId(testimonialId)
+          && testimonialId == request.auth.uid
+          && isNotLocked(request.auth.uid)
+          && isValidTestimonial(incoming())
+          && !('logo' in incoming())
+          && ('uid' in incoming())
+          && incoming().uid == request.auth.uid
+          && incoming().visible == true
+          && incoming().createdAt == request.time
+          && incoming().quote.size() >= 5
+        );
+      allow update: if (
+          isAdmin()
+          && isValidId(testimonialId)
+          && isValidTestimonial(incoming())
+          && incoming().createdAt == existing().createdAt
+        ) || (
+          isVerifiedUser()
+          && isValidId(testimonialId)
+          && testimonialId == request.auth.uid
+          && ('uid' in existing())
+          && existing().uid == request.auth.uid
+          && isValidTestimonial(incoming())
+          && !('logo' in incoming())
+          && !('logo' in existing())
+          && ('uid' in incoming())
+          && incoming().uid == existing().uid
+          && incoming().createdAt == existing().createdAt
+          && incoming().visible == existing().visible
+        );
+      allow delete: if (isAdmin() && isValidId(testimonialId))
+        || (isVerifiedUser() && isValidId(testimonialId) && testimonialId == request.auth.uid);
     }
 
     match /users/{uid} {

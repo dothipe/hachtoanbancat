@@ -1,3 +1,4 @@
+/* © Hiệp Hữu Nguyễn */
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import {
   getAuth,
@@ -17,9 +18,14 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  deleteField,
   query,
   orderBy,
+  limit,
+  startAfter,
   serverTimestamp,
+  increment,
+  onSnapshot,
   writeBatch,
   runTransaction,
   Timestamp
@@ -51,7 +57,7 @@ async function loadFirebaseConfig() {
       if (json && json.apiKey && json.projectId) return json;
     }
   } catch (err) {
-    console.warn('Không đọc được firebase-applet-config.json, dùng cấu hình mặc định:', err);
+    // Fallback to embedded Firebase configuration when local config file is unavailable
   }
   return EMBEDDED_FIREBASE_CONFIG;
 }
@@ -73,33 +79,21 @@ export const OperationType = {
 };
 
 export function handleFirestoreError(error, operationType, path) {
-  const errInfo = {
-    error: error instanceof Error ? error.message : String(error),
-    authInfo: {
-      userId: auth.currentUser?.uid || null,
-      email: auth.currentUser?.email || null,
-      emailVerified: auth.currentUser?.emailVerified ?? null,
-      isAnonymous: auth.currentUser?.isAnonymous ?? null,
-      tenantId: auth.currentUser?.tenantId || null,
-      providerInfo: auth.currentUser?.providerData?.map(provider => ({
-        providerId: provider.providerId,
-        email: provider.email
-      })) || []
-    },
-    operationType,
-    path
-  };
-  console.error('Firestore Error: ', JSON.stringify(errInfo));
-  throw new Error(JSON.stringify(errInfo));
+  const msg = error instanceof Error && error.message
+    ? error.message
+    : `Không thể thực hiện thao tác (${operationType}).`;
+  const wrapped = new Error(msg);
+  if (error && typeof error === 'object' && 'code' in error && error.code) {
+    wrapped.code = error.code;
+  }
+  throw wrapped;
 }
 
 async function testConnection() {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
   } catch (error) {
-    if (error instanceof Error && error.message.includes('the client is offline')) {
-      console.error('Please check your Firebase configuration.');
-    }
+    // Ignore initial offline probe failure
   }
 }
 testConnection();
@@ -130,6 +124,16 @@ export async function signOutUser() {
   await signOut(auth);
 }
 
+export async function getIdToken(forceRefresh = false) {
+  const user = auth.currentUser;
+  if (!user) return null;
+  try {
+    return await user.getIdToken(forceRefresh);
+  } catch {
+    return null;
+  }
+}
+
 export function onAuthChange(cb) {
   return onAuthStateChanged(auth, cb);
 }
@@ -151,6 +155,11 @@ function makeCodedError(code, message) {
   const err = new Error(message);
   err.code = code;
   return err;
+}
+
+function isPermissionDeniedError(err) {
+  const code = err && typeof err.code === 'string' ? err.code : '';
+  return code === 'permission-denied' || code.endsWith('/permission-denied');
 }
 
 export async function getAppConfig() {
@@ -180,7 +189,6 @@ export async function getAppConfig() {
       isDefault: false
     };
   } catch (error) {
-    console.warn('Không đọc được config/app, dùng mốc mặc định:', error);
     return {
       trialStartsAt: new Date(DEFAULT_TRIAL_STARTS_AT_MS),
       trialStartsAtMs: DEFAULT_TRIAL_STARTS_AT_MS,
@@ -277,7 +285,37 @@ export async function ensureUserProfile(existingOrderCountHint = null) {
       paidUntil: null,
       adminNote: ''
     };
-    await setDoc(userRef, payload);
+    const statsRef = doc(db, 'stats/public');
+    let canBumpStats = false;
+    if (initialOrders <= 500) {
+      try {
+        const statsSnap = await getDoc(statsRef);
+        if (statsSnap.exists()) canBumpStats = true;
+      } catch {
+        canBumpStats = false;
+      }
+    }
+    const writeNewProfile = async withStats => {
+      const batch = writeBatch(db);
+      batch.set(userRef, payload);
+      if (withStats) {
+        batch.update(statsRef, {
+          users: increment(1),
+          orders: increment(initialOrders),
+          updatedAt: serverTimestamp()
+        });
+      }
+      await batch.commit();
+    };
+    try {
+      await writeNewProfile(canBumpStats);
+    } catch (batchErr) {
+      if (canBumpStats && isPermissionDeniedError(batchErr)) {
+        await writeNewProfile(false);
+      } else {
+        throw batchErr;
+      }
+    }
     const fresh = await getDoc(userRef);
     return { uid, ...(fresh.exists() ? fresh.data() : payload) };
   } catch (error) {
@@ -391,13 +429,15 @@ export async function createOrder(customerId, meta, stateStr) {
   const colPath = `users/${uid}/customers/${customerId}/orders`;
   const userPath = `users/${uid}`;
   const admin = isCurrentUserAdmin();
-  try {
+  const runCreateTx = async includeStats => {
     const payload = buildOrderPayload(meta, stateStr);
     const txRes = await runTransaction(db, async tx => {
       const userRef = doc(db, userPath);
       const cfgRef = doc(db, 'config/app');
+      const statsRef = doc(db, 'stats/public');
       const userSnap = await tx.get(userRef);
       const cfgSnap = await tx.get(cfgRef);
+      const statsSnap = includeStats ? await tx.get(statsRef) : null;
       const profile = userSnap.exists() ? userSnap.data() : null;
       const cfgData = cfgSnap.exists() ? cfgSnap.data() : null;
       const startsAtMs = (cfgData && cfgData.trialStartsAt && toMs(cfgData.trialStartsAt)) || DEFAULT_TRIAL_STARTS_AT_MS;
@@ -440,13 +480,32 @@ export async function createOrder(customerId, meta, stateStr) {
             ordersCreated: nextOrdersCreated
           });
         }
+        if (includeStats && statsSnap && statsSnap.exists()) {
+          tx.update(statsRef, {
+            orders: increment(1),
+            updatedAt: serverTimestamp()
+          });
+        }
       }
-      return { id: orderRef.id, nextOrdersCreated, nextTrialOrders };
+      return { id: orderRef.id, payload, nextOrdersCreated, nextTrialOrders };
     });
+    return txRes;
+  };
+  try {
+    let txRes;
+    try {
+      txRes = await runCreateTx(true);
+    } catch (txErr) {
+      if (isPermissionDeniedError(txErr)) {
+        txRes = await runCreateTx(false);
+      } else {
+        throw txErr;
+      }
+    }
     const createdSnap = await getDoc(doc(db, `${colPath}/${txRes.id}`));
     return {
       id: txRes.id,
-      ...(createdSnap.exists() ? createdSnap.data() : payload),
+      ...(createdSnap.exists() ? createdSnap.data() : txRes.payload),
       _ordersCreated: txRes.nextOrdersCreated,
       _trialOrders: txRes.nextTrialOrders
     };
@@ -561,8 +620,34 @@ export async function getPublicStats() {
       updatedAt: data.updatedAt || null
     };
   } catch (error) {
-    console.warn('Không đọc được stats/public:', error);
     return null;
+  }
+}
+
+export function subscribePublicStats(cb) {
+  if (typeof cb !== 'function') return () => {};
+  try {
+    return onSnapshot(
+      doc(db, 'stats/public'),
+      snap => {
+        if (!snap.exists()) {
+          cb(null);
+          return;
+        }
+        const data = snap.data() || {};
+        cb({
+          users: Math.max(0, Math.floor(Number(data.users || 0))),
+          orders: Math.max(0, Math.floor(Number(data.orders || 0))),
+          updatedAt: data.updatedAt || null
+        });
+      },
+      () => {
+        cb(null);
+      }
+    );
+  } catch {
+    cb(null);
+    return () => {};
   }
 }
 
@@ -596,17 +681,142 @@ export async function adminPublishPublicStats() {
   }
 }
 
+function mapVisibleTestimonials(snap) {
+  return snap.docs
+    .map(d => ({ id: d.id, ...d.data() }))
+    .filter(t => t.visible === true)
+    .slice(0, 10);
+}
+
 export async function listVisibleTestimonials() {
   try {
-    const q = query(collection(db, 'testimonials'), orderBy('createdAt', 'desc'));
+    const q = query(collection(db, 'testimonials'), orderBy('createdAt', 'desc'), limit(60));
     const snap = await getDocs(q);
-    return snap.docs
-      .map(d => ({ id: d.id, ...d.data() }))
-      .filter(t => t.visible === true)
-      .slice(0, 6);
+    return mapVisibleTestimonials(snap);
   } catch (error) {
-    console.warn('Không tải được nhận xét người dùng:', error);
     return [];
+  }
+}
+
+export async function listVisibleTestimonialsPage(pageSize = 20, beforeCreatedAtMs = null) {
+  const target = Math.max(1, Math.min(100, Math.floor(Number(pageSize) || 20)));
+  const batchLimit = target * 3;
+  const collected = [];
+  let cursorDoc = null;
+  let cursorTs = null;
+  if (beforeCreatedAtMs != null && Number.isFinite(Number(beforeCreatedAtMs)) && Number(beforeCreatedAtMs) > 0) {
+    cursorTs = Timestamp.fromMillis(Math.floor(Number(beforeCreatedAtMs)));
+  }
+  try {
+    for (let round = 0; round < 20; round++) {
+      const constraints = [orderBy('createdAt', 'desc')];
+      if (cursorDoc) {
+        constraints.push(startAfter(cursorDoc));
+      } else if (cursorTs) {
+        constraints.push(startAfter(cursorTs));
+      }
+      constraints.push(limit(batchLimit));
+      const snap = await getDocs(query(collection(db, 'testimonials'), ...constraints));
+      if (snap.empty) break;
+      for (const d of snap.docs) {
+        const item = { id: d.id, ...d.data() };
+        if (item.visible === true) {
+          collected.push(item);
+          if (collected.length >= target) break;
+        }
+      }
+      if (collected.length >= target || snap.docs.length < batchLimit) break;
+      cursorDoc = snap.docs[snap.docs.length - 1];
+    }
+    return collected.slice(0, target);
+  } catch (error) {
+    return [];
+  }
+}
+
+export function subscribeTestimonials(cb) {
+  if (typeof cb !== 'function') return () => {};
+  try {
+    const q = query(collection(db, 'testimonials'), orderBy('createdAt', 'desc'), limit(60));
+    return onSnapshot(
+      q,
+      snap => {
+        cb(mapVisibleTestimonials(snap));
+      },
+      () => {}
+    );
+  } catch {
+    return () => {};
+  }
+}
+
+export async function getMyTestimonial() {
+  const user = auth.currentUser;
+  if (!user) return null;
+  const docPath = `testimonials/${user.uid}`;
+  try {
+    const snap = await getDoc(doc(db, docPath));
+    if (!snap.exists()) return null;
+    return { id: snap.id, ...snap.data() };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, docPath);
+  }
+}
+
+export async function submitMyTestimonial({ workshop, person, quote }) {
+  const user = auth.currentUser;
+  if (!user) throw new Error('Vui lòng đăng nhập Google để viết nhận xét.');
+  const uid = user.uid;
+  const cleanWorkshop = clipStr(workshop, 120);
+  const cleanPerson = clipStr(person, 120);
+  const cleanQuote = clipStr(quote, 600);
+  if (!cleanWorkshop) throw new Error('Tên xưởng / đơn vị phải có từ 1 đến 120 ký tự.');
+  if (cleanQuote.length < 5) throw new Error('Nội dung nhận xét phải có từ 5 đến 600 ký tự.');
+  const rawPhoto = String(user.photoURL || '').trim();
+  const validPhotoURL = /^https:\/\/[^ ]+$/.test(rawPhoto) && rawPhoto.length <= 500 ? rawPhoto : '';
+  const docPath = `testimonials/${uid}`;
+  const docRef = doc(db, docPath);
+  try {
+    const snap = await getDoc(docRef);
+    if (snap.exists()) {
+      const patch = {
+        workshop: cleanWorkshop,
+        person: cleanPerson,
+        quote: cleanQuote
+      };
+      if (validPhotoURL) patch.photoURL = validPhotoURL;
+      await updateDoc(docRef, patch);
+    } else {
+      const payload = {
+        workshop: cleanWorkshop,
+        person: cleanPerson,
+        quote: cleanQuote,
+        uid,
+        visible: true,
+        createdAt: serverTimestamp()
+      };
+      if (validPhotoURL) payload.photoURL = validPhotoURL;
+      await setDoc(docRef, payload);
+    }
+    const fresh = await getDoc(docRef);
+    return {
+      id: docRef.id,
+      ...(fresh.exists()
+        ? fresh.data()
+        : { workshop: cleanWorkshop, person: cleanPerson, quote: cleanQuote, uid, visible: true, ...(validPhotoURL ? { photoURL: validPhotoURL } : {}) })
+    };
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, docPath);
+  }
+}
+
+export async function deleteMyTestimonial() {
+  const uid = requireUid();
+  const docPath = `testimonials/${uid}`;
+  try {
+    await deleteDoc(doc(db, docPath));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, docPath);
   }
 }
 
@@ -624,7 +834,21 @@ export async function listAllTestimonials() {
   }
 }
 
-export async function adminCreateTestimonial({ workshop, person, quote, visible }) {
+const LOGO_DATA_URL_RE = /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/;
+function validateTestimonialLogo(logo) {
+  if (typeof logo !== 'string') {
+    throw new Error('Logo xưởng không hợp lệ.');
+  }
+  if (!LOGO_DATA_URL_RE.test(logo)) {
+    throw new Error('Logo xưởng phải là ảnh PNG, JPEG hoặc WEBP dạng base64.');
+  }
+  if (logo.length > 60000) {
+    throw new Error('Logo xưởng vượt quá dung lượng tối đa cho phép (60 KB).');
+  }
+  return logo;
+}
+
+export async function adminCreateTestimonial({ workshop, person, quote, visible, logo }) {
   if (!isCurrentUserAdmin()) {
     throw new Error('Chỉ tài khoản quản trị mới có quyền thêm nhận xét.');
   }
@@ -633,26 +857,34 @@ export async function adminCreateTestimonial({ workshop, person, quote, visible 
   const cleanQuote = clipStr(quote, 600);
   if (!cleanWorkshop) throw new Error('Tên xưởng / đơn vị không được để trống.');
   if (!cleanQuote) throw new Error('Nội dung nhận xét không được để trống.');
+  const payload = {
+    workshop: cleanWorkshop,
+    person: cleanPerson,
+    quote: cleanQuote,
+    visible: Boolean(visible),
+    createdAt: serverTimestamp()
+  };
+  if (typeof logo === 'string' && logo.length > 0) {
+    payload.logo = validateTestimonialLogo(logo);
+  } else if (logo !== undefined && logo !== null && logo !== '') {
+    throw new Error('Logo xưởng không hợp lệ.');
+  }
   const colPath = 'testimonials';
   try {
-    const ref = await addDoc(collection(db, colPath), {
-      workshop: cleanWorkshop,
-      person: cleanPerson,
-      quote: cleanQuote,
-      visible: Boolean(visible),
-      createdAt: serverTimestamp()
-    });
+    const ref = await addDoc(collection(db, colPath), payload);
     const snap = await getDoc(ref);
     return {
       id: ref.id,
-      ...(snap.exists() ? snap.data() : { workshop: cleanWorkshop, person: cleanPerson, quote: cleanQuote, visible: Boolean(visible) })
+      ...(snap.exists()
+        ? snap.data()
+        : { workshop: cleanWorkshop, person: cleanPerson, quote: cleanQuote, visible: Boolean(visible), ...(payload.logo ? { logo: payload.logo } : {}) })
     };
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, colPath);
   }
 }
 
-export async function adminUpdateTestimonial(id, { workshop, person, quote, visible }) {
+export async function adminUpdateTestimonial(id, { workshop, person, quote, visible, logo }) {
   if (!isCurrentUserAdmin()) {
     throw new Error('Chỉ tài khoản quản trị mới có quyền sửa nhận xét.');
   }
@@ -661,14 +893,20 @@ export async function adminUpdateTestimonial(id, { workshop, person, quote, visi
   const cleanQuote = clipStr(quote, 600);
   if (!cleanWorkshop) throw new Error('Tên xưởng / đơn vị không được để trống.');
   if (!cleanQuote) throw new Error('Nội dung nhận xét không được để trống.');
+  const patch = {
+    workshop: cleanWorkshop,
+    person: cleanPerson,
+    quote: cleanQuote,
+    visible: Boolean(visible)
+  };
+  if (logo === '' || logo === null) {
+    patch.logo = deleteField();
+  } else if (logo !== undefined) {
+    patch.logo = validateTestimonialLogo(logo);
+  }
   const docPath = `testimonials/${id}`;
   try {
-    await updateDoc(doc(db, docPath), {
-      workshop: cleanWorkshop,
-      person: cleanPerson,
-      quote: cleanQuote,
-      visible: Boolean(visible)
-    });
+    await updateDoc(doc(db, docPath), patch);
     const snap = await getDoc(doc(db, docPath));
     return snap.exists() ? { id: snap.id, ...snap.data() } : null;
   } catch (error) {
@@ -698,6 +936,7 @@ window.HTBC_FB = {
   onAuthChange,
   signInGoogle,
   signOutUser,
+  getIdToken,
   isCurrentUserAdmin,
   getAppConfig,
   adminSetTrialStartsAt,
@@ -716,8 +955,14 @@ window.HTBC_FB = {
   listAllUsers,
   adminUpdateUser,
   getPublicStats,
+  subscribePublicStats,
   adminPublishPublicStats,
   listVisibleTestimonials,
+  listVisibleTestimonialsPage,
+  subscribeTestimonials,
+  getMyTestimonial,
+  submitMyTestimonial,
+  deleteMyTestimonial,
   listAllTestimonials,
   adminCreateTestimonial,
   adminUpdateTestimonial,

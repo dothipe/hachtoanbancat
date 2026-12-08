@@ -1,6 +1,9 @@
 <!DOCTYPE html>
+<!-- © Hiệp Hữu Nguyễn -->
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://apis.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.googleusercontent.com https://*.gstatic.com https://www.google-analytics.com; connect-src 'self' https://www.gstatic.com https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com wss://*.firebaseio.com https://cdnjs.cloudflare.com https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'self' https://drive.google.com https://docs.google.com https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hạch toán bàn cắt</title>
 <meta name="description" content="Phần mềm hạch toán bàn cắt ngành may miễn phí: tự động giác sơ đồ, tính tỉ lệ sơ đồ, số lớp, số bàn cắt, định mức vải, dự phòng, kế hoạch sản xuất (KHSX) may mặc. Xuất Excel và phiếu cắt in cho tổ cắt.">
 <meta name="keywords" content="hạch toán bàn cắt, hạch toán bàn cắt ngành may, phần mềm hạch toán bàn cắt, phần mềm cắt may, phần mềm ngành may, giác sơ đồ, giác sơ đồ may, giác sơ đồ tự động, tối ưu giác sơ đồ, tỉ lệ sơ đồ, tỷ lệ sơ đồ cắt, tính số lớp vải, số lớp bàn cắt, định mức vải, tính định mức vải may, tính vải may mặc, kế hoạch sản xuất may mặc, KHSX may, kế hoạch cắt, lệnh cắt, phiếu cắt, bàn cắt vải, tổ cắt, may mặc, garment cutting table, cutting room planning, marker planning, lay planning, fabric consumption calculator, cutting plan software, apparel production planning, hạch toán vải, dự phòng cắt, phụ liệu, vải lót, vải chính, xuất file Excel hạch toán, phần mềm riêng ngành may, H:N Official, Hiệp Hữu Nguyễn">
@@ -20,7 +23,7 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#10191b;--sf:#172326;--ink:#e4eeee;--mut:#8ea5a8;--ln:#2b3d41;--ac:#5cc4c0;--acs:#18383a;--hl:#4a4310;--bad:#ff8a80;--ok:#6fd59a;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Be Vietnam Pro",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-main{max-width:1180px;margin:0 auto;padding:16px}
+main{max-width:96%;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:0 0 2px}h2{font-size:15px;margin:22px 0 8px}p.s{margin:0 0 14px;color:var(--mut)}
 .box{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:12px;margin-bottom:12px}
 .sc{overflow-x:auto}table{border-collapse:collapse;width:100%}
@@ -53,7 +56,7 @@ select{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln
 body{background:var(--bg);background-image:radial-gradient(1100px 380px at 50% -120px,color-mix(in srgb,var(--ac) 14%,transparent),transparent)}
 main{padding:18px 16px 8px}
 .top{position:static;background:color-mix(in srgb,var(--sf) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--ln);box-shadow:0 1px 0 rgba(0,0,0,.02)}
-.top .in{max-width:1180px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.top .in{max-width:96%;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{height:42px;width:auto;border-radius:8px;display:block;box-shadow:0 0 0 1px var(--ln)}
 .brand{display:flex;flex-direction:column;line-height:1.2}.brand b{font-size:18px;letter-spacing:.2px}.brand span{font-size:12px;color:var(--mut)}
 .top .sp{flex:1}
@@ -74,7 +77,12 @@ th{font-size:12px;text-transform:none;letter-spacing:.2px;color:var(--ink)}
 tbody tr:hover>td:not([class]){background:color-mix(in srgb,var(--acs) 45%,transparent)}
 input{border-radius:6px}input:focus{outline:2px solid var(--ac);outline-offset:-1px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
 .par input{background:var(--sf);border-radius:8px;padding:6px 8px}
+.par input.in-bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sf));outline-color:var(--bad)}
 .par label{font-weight:500}
+.par-ferr{font-size:11px;color:var(--bad);font-weight:600;max-width:165px;line-height:1.3;margin-top:2px}
+.par-ferr[hidden]{display:none}
+.par-errbar{flex:1 1 100%;margin-top:2px;padding:7px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,var(--sf));color:var(--bad);font-size:12px;font-weight:500}
+.par-errbar[hidden]{display:none}
 button{border-radius:8px;padding:7px 14px;transition:border-color .15s,background .15s,box-shadow .15s,transform .05s}
 button:hover{background:var(--acs);border-color:var(--ac)}button:active{transform:translateY(1px)}
 button.p{box-shadow:0 1px 2px rgba(0,0,0,.18)}button.p:hover{background:var(--ac2);border-color:var(--ac2);color:#fff}
@@ -91,7 +99,7 @@ select{border-radius:8px;padding:7px 8px}
 :root[data-theme="dark"] .cg.g1{--gc:#a9a2ff}
 .cg .gt{display:flex;align-items:center;gap:8px;background:transparent;border:0;padding:0 0 10px;margin:0;color:var(--gc);font-size:15px}
 .cg .sw{width:12px;height:12px;border-radius:3px;background:var(--gc)}
-.seo{max-width:1180px;margin:28px auto 0;padding:0 16px}.seo .in{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:8px 18px 18px;box-shadow:var(--sh)}
+.seo{max-width:96%;margin:28px auto 0;padding:0 16px}.seo .in{background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:8px 18px 18px;box-shadow:var(--sh)}
 .seo h3{font-size:14px;margin:0 0 4px}.seo p{margin:0 0 10px;color:var(--mut);font-size:13px;line-height:1.6}.fq{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 22px;margin-top:8px}.fq p{margin:0 0 8px}
 .seo .tags{margin:10px 0 0;font-size:12px}
 .gbox{background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:16px;width:min(1040px,100%);height:min(92vh,100%);display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
@@ -110,7 +118,7 @@ select{border-radius:8px;padding:7px 8px}
 @media print{#guide{display:none}}
 .pill.gbtn{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700;cursor:pointer}.pill.gbtn:hover{background:var(--ac2);color:#fff}
 .foot{margin-top:28px;background:#13262a;color:#cfe0e0;border-top:3px solid var(--ac)}
-.foot .in{max-width:1180px;margin:0 auto;padding:24px 16px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
+.foot .in{max-width:96%;margin:0 auto;padding:24px 16px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}
 .foot .logo{height:56px;box-shadow:0 0 0 1px rgba(255,255,255,.18)}
 .foot .tx{flex:1 1 300px}.foot .tx b{display:block;font-size:16px;color:#fff;margin-bottom:4px}.foot .tx span{font-size:13px;color:#a9c0c1}
 .foot .ct{display:flex;flex-wrap:wrap;gap:8px}
@@ -118,7 +126,7 @@ select{border-radius:8px;padding:7px 8px}
 .foot a.pill:hover{background:var(--ac);border-color:var(--ac);color:#fff}
 .foot .cp{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;font-size:12px;color:#86a2a3}
 @media(max-width:640px){.top .in{padding:8px 12px}.brand b{font-size:16px}.top .pill.hide{display:none}}
-@media print{.top,.foot,.seo,#cloudArea,#authSlot,#cpModal,#homeView,#createModal,#pasteModal,#adminModal,#adminActionModal{display:none}}
+@media print{.top,.foot,.seo,#cloudArea,#authSlot,#cpModal,#homeView,#createModal,#pasteModal,#adminModal,#adminActionModal,#winDlModal,#testiModal,#allTestiModal{display:none}}
 /* ===== Tài khoản & Đám mây ===== */
 .auth-slot{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pill.auth-user{background:var(--acs);border-color:var(--ac);color:var(--ink);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
@@ -138,9 +146,12 @@ select{border-radius:8px;padding:7px 8px}
 .home-item:hover{border-color:var(--ac);background:color-mix(in srgb,var(--acs) 32%,var(--sf))}
 .home-item .info{flex:1;min-width:0;text-align:left}
 .home-item .info b{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px}
-.home-item .info span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
-.home-item .acts{display:flex;gap:6px;flex-shrink:0;flex-wrap:wrap}
-.home-item .acts button{padding:5px 10px;font-size:12px}
+.home-item .info span{display:block;font-size:12px;color:var(--mut);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.home-item .acts{display:flex;gap:5px;flex-shrink:0;flex-wrap:nowrap;align-items:center}
+.home-item .acts button,.tree-ord .acts button,.tree-cust .acts button{height:30px;padding:0 10px;font-size:12px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+.acts button.btn-ico{width:30px;height:30px;padding:0;flex:0 0 30px}
+.acts button.btn-ico svg{display:block;width:15px;height:15px;pointer-events:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.acts button.btn-del:hover,.acts button.btn-del:focus-visible{background:color-mix(in srgb,var(--bad) 13%,var(--sf));border-color:color-mix(in srgb,var(--bad) 55%,transparent);color:var(--bad)}
 .home-empty{text-align:center;padding:34px 16px;color:var(--mut)}
 .home-empty p{margin:0 0 14px}
 .cobox{max-width:480px}
@@ -169,8 +180,8 @@ select{border-radius:8px;padding:7px 8px}
 .tree-cust .info,.tree-ord .info{flex:1;min-width:0;text-align:left}
 .tree-cust .info b,.tree-ord .info b{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px}
 .tree-cust .info span,.tree-ord .info span{display:block;font-size:11px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tree-cust .acts,.tree-ord .acts{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap}
-.tree-cust .acts button,.tree-ord .acts button{padding:3px 8px;font-size:12px}
+.tree-cust .acts,.tree-ord .acts{display:flex;gap:5px;flex-shrink:0;flex-wrap:nowrap;align-items:center}
+@media(max-width:720px){.home-item,.tree-ord,.tree-cust{flex-wrap:wrap;gap:8px}.home-item .info,.tree-ord .info,.tree-cust .info{flex:1 1 100%}.home-item .acts,.tree-ord .acts,.tree-cust .acts{width:100%;flex-wrap:wrap;justify-content:flex-start}.tree-children{margin-left:10px;padding-left:8px}}
 .save-st{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--ln);background:var(--bg)}
 .save-st.ok{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--sf))}
 .save-st.bad{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--sf))}
@@ -222,10 +233,45 @@ select{border-radius:8px;padding:7px 8px}
 @media(max-width:780px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.adm-body{padding:12px}.adm-acts{min-width:160px}}
 .home-pubstats{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;margin-bottom:12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);font-size:13px}
 .testi-box{margin-top:14px}
-.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.testi-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.testi-col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .testi-card{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
-.testi-quote{margin:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line}
-.testi-meta{font-size:12px;color:var(--mut);margin-top:auto}
+.testi-card-hd{display:flex;align-items:center;gap:10px;min-width:0}
+.testi-av{width:40px;height:40px;flex:0 0 40px;border-radius:999px;overflow:hidden;position:relative;display:inline-flex;align-items:center;justify-content:center;background:var(--acs);color:var(--ac);font-weight:700;font-size:16px;border:1px solid var(--ln);user-select:none}
+.testi-av.sm{width:28px;height:28px;flex:0 0 28px;font-size:12px}
+.testi-av.lg{width:64px;height:64px;flex:0 0 64px;font-size:22px}
+.testi-av img{width:100%;height:100%;object-fit:cover;display:block;border-radius:999px}
+.testi-av .testi-av-ch{display:none}
+.testi-av.fb .testi-av-ch{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
+.adm-logo-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px}
+.adm-logo-ctrl{flex:1;min-width:190px;display:flex;flex-direction:column;gap:6px}
+.adm-logo-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.testi-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.testi-meta b{font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.testi-meta span{font-size:12px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.testi-quote{margin:0;font-size:13px;line-height:1.55;color:var(--ink);white-space:pre-line;word-break:break-word}
+.testi-empty{padding:14px 12px;border:1px dashed var(--ln);border-radius:10px;background:var(--bg);color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:699px){.testi-cols{grid-template-columns:1fr}}
+.testi-prev{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);margin-bottom:12px}
+.testi-prev-info{flex:1;min-width:0;display:flex;flex-direction:column;font-size:12px}
+.testi-prev-info b{font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.testi-prev-info span{color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.testi-cnt{font-size:11px;color:var(--mut);text-align:right;margin-top:4px}
+.alltesti-box{max-width:680px;width:100%;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;text-align:left}
+.alltesti-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--ln);background:var(--acs)}
+.alltesti-head h3{margin:0;font-size:17px;color:var(--ink)}
+.alltesti-body{max-height:70vh;overflow-y:auto;padding:14px 18px 18px;display:flex;flex-direction:column;gap:10px}
+.alltesti-list{display:flex;flex-direction:column;gap:10px}
+.alltesti-item{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.alltesti-top{display:flex;align-items:center;gap:10px;min-width:0}
+.alltesti-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.alltesti-row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 10px}
+.alltesti-meta b{font-size:14px;color:var(--ink);word-break:break-word}
+.alltesti-date{font-size:12px;color:var(--mut);white-space:nowrap}
+.alltesti-rep{font-size:12px;color:var(--mut)}
+.alltesti-status{text-align:center;font-size:12px;color:var(--mut);padding:6px 4px 2px}
+.alltesti-sent{height:1px;width:100%}
+@media(max-width:600px){.alltesti-head{padding:12px 14px}.alltesti-body{padding:12px 14px 16px}}
 .adm-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .adm-tabs button.on{background:var(--ac);color:var(--sf);border-color:var(--ac);font-weight:700}
 .adm-cfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
@@ -235,7 +281,23 @@ select{border-radius:8px;padding:7px 8px}
 .adm-warn-banner{padding:8px 12px;border-radius:8px;border:1px solid #d4a72c;background:var(--hl);color:#7a5600;font-size:12px;font-weight:500}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .adm-warn-banner{color:#ffe082;border-color:#9e7d1a}}
 :root[data-theme="dark"] .adm-warn-banner{color:#ffe082;border-color:#9e7d1a}
-</style></head><body><header class="top"><div class="in"><img class="logo" alt="Logo H:N Official" src="images/logo-hn.jpg"><div class="brand"><b>Hạch toán bàn cắt</b><span>Sơ đồ · lớp · bàn · định mức vải</span></div><span class="sp"></span><span class="auth-slot" id="authSlot"></span><button class="pill gbtn" data-gopen="1" type="button">Hướng dẫn</button></div></header>
+.pill.dl-top{font-weight:600;white-space:nowrap;cursor:pointer}
+.mdl.windl-layer{z-index:80;background:rgba(0,0,0,.52);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.windl-box{max-width:480px;border-radius:16px;padding:24px 24px 20px;position:relative;text-align:left}
+.windl-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.windl-head h3{margin:0;font-size:19px;line-height:1.3;color:var(--ink)}
+.windl-close{width:32px;height:32px;padding:0;flex:0 0 32px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-size:20px;line-height:1;color:var(--mut);background:transparent;border:1px solid transparent;cursor:pointer;margin:-4px -6px 0 0}
+.windl-close:hover{background:color-mix(in srgb,var(--ink) 8%,var(--sf));border-color:var(--ln);color:var(--ink)}
+.windl-box p.windl-desc{margin:0 0 18px;color:var(--ink);font-size:14px;line-height:1.6}
+.windl-act{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+a.windl-cta{display:flex;align-items:center;justify-content:center;width:100%;padding:13px 20px;border-radius:10px;background:var(--ac);border:1px solid var(--ac);color:#fff;font-size:15px;font-weight:700;letter-spacing:.3px;line-height:1.35;text-align:center;text-decoration:none;box-shadow:0 2px 8px color-mix(in srgb,var(--ac) 35%,transparent);transition:background .15s,border-color .15s,transform .05s}
+a.windl-cta:hover{background:var(--ac2);border-color:var(--ac2);color:#fff}
+a.windl-cta:active{transform:translateY(1px)}
+a.windl-cta.windl-cta-alt{background:var(--sf);border:1px solid var(--ac);color:var(--ac);font-size:14px;font-weight:600;padding:11px 16px;box-shadow:none}
+a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);color:var(--ac2)}
+.windl-sub{font-size:12px;color:var(--mut);text-align:center;line-height:1.45}
+@media(max-width:520px){.windl-box{padding:20px 16px 18px}.windl-head h3{font-size:17px}a.windl-cta{font-size:14px;padding:12px 14px}a.windl-cta.windl-cta-alt{font-size:13px;padding:10px 14px}}
+</style></head><body><header class="top"><div class="in"><img class="logo" alt="Logo H:N Official" src="images/logo-hn.jpg"><div class="brand"><b>Hạch toán bàn cắt</b><span>Sơ đồ · lớp · bàn · định mức vải</span></div><span class="sp"></span><span class="auth-slot" id="authSlot"></span><button class="pill dl-top" type="button" data-windlopen="1" title="Tải bản cài đặt trên máy tính Windows">Tải bản Windows</button><button class="pill gbtn" data-gopen="1" type="button">Hướng dẫn</button></div></header>
 <main>
 <div id="cloudArea"></div>
 <input type="file" id="jsonFile" accept=".json,application/json" hidden>
@@ -275,7 +337,7 @@ select{border-radius:8px;padding:7px 8px}
 </div>
 <p class="tags">Từ khóa: hạch toán bàn cắt · giác sơ đồ may · tỉ lệ sơ đồ · số lớp vải · định mức vải · kế hoạch sản xuất may mặc · lệnh cắt · phiếu cắt · phần mềm cắt may · garment cutting planner</p>
 </div></section>
-<footer class="foot"><div class="in"><img class="logo" alt="H:N Official" src="images/logo-hn.jpg"><div class="tx"><b>Phần mềm được phát triển bởi Hiệp Hữu Nguyễn</b><span>Liên hệ để tạo phần mềm riêng cho bạn, bất cứ phần mềm nào, trong bất cứ lĩnh vực nào. Bạn chỉ việc lên ý tưởng, tôi sẽ làm cho bạn!</span></div><div class="ct"><a class="pill" href="https://zalo.me/0968210586" target="_blank" rel="noopener">Zalo: 0968 210 586</a><a class="pill" href="mailto:aosomi@gmail.com">Email: aosomi@gmail.com</a><a class="pill" href="https://fb.me/dothipe" target="_blank" rel="noopener">Facebook: fb.me/dothipe</a></div><div class="cp">Contact at: Hiệp Hữu Nguyễn · H:N Official · Dữ liệu được lưu ngay trên trình duyệt của bạn.</div></div></footer>
+<footer class="foot"><div class="in"><img class="logo" alt="H:N Official" src="images/logo-hn.jpg"><div class="tx"><b>Phần mềm được phát triển bởi Hiệp Hữu Nguyễn</b><span>Liên hệ để tạo phần mềm riêng cho bạn, bất cứ phần mềm nào, trong bất cứ lĩnh vực nào. Bạn chỉ việc lên ý tưởng, tôi sẽ làm cho bạn!</span></div><div class="ct"><a class="pill" href="#" data-windlopen="1">Tải bản cài đặt Windows</a><a class="pill" href="https://zalo.me/0968210586" target="_blank" rel="noopener">Zalo: 0968 210 586</a><a class="pill" href="mailto:aosomi@gmail.com">Email: aosomi@gmail.com</a><a class="pill" href="https://fb.me/dothipe" target="_blank" rel="noopener">Facebook: fb.me/dothipe</a></div><div class="cp">Contact at: Hiệp Hữu Nguyễn · H:N Official · Dữ liệu được lưu ngay trên trình duyệt của bạn.</div></div></footer>
 
 <div class="mdl" id="guide" hidden><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gtl"><div class="gh"><b id="gtl">Hướng dẫn sử dụng</b><button data-gclose="1">Đóng</button></div><div class="gb"><nav class="gn"><a href="#" data-ggo="g0">Bắt đầu từ đâu?</a><a href="#" data-ggo="gstart">Bước 0: Đăng nhập, Trang chủ và tạo mã hàng</a><a href="#" data-ggo="g1">Bước 1: Chọn nguyên liệu và nhập thông số</a><a href="#" data-ggo="g2">Bước 2: Nhập kế hoạch sản xuất (KHSX)</a><a href="#" data-ggo="g3">Bước 3: Bấm Auto và đọc kết quả</a><a href="#" data-ggo="g4">Bước 4: Một màu có nhiều đợt xuất (dự phòng và trừ bù)</a><a href="#" data-ggo="g5">Bước 5: Gộp cắt nhiều PO hoặc nhiều màu</a><a href="#" data-ggo="gm">Nhiều loại nguyên liệu</a><a href="#" data-ggo="g6">Bước 6: Xem tổng hợp và xuất Excel</a><a href="#" data-ggo="gnorm">Định mức khách hàng và định mức ngoài</a><a href="#" data-ggo="gprofile">Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</a><a href="#" data-ggo="gq">Mẹo và câu hỏi thường gặp</a></nav><article class="gc" id="gcont"><section id="g0"><h3>Bắt đầu từ đâu?</h3><div class="gvid"><div class="gvid-hd"><b>Video hướng dẫn sử dụng chi tiết</b><a class="pill" href="https://drive.google.com/file/d/1u27EBLxRCUEG1oB3dnRZ3GY9534rWIS0/view?usp=sharing" target="_blank" rel="noopener">Mở trên Google Drive</a></div><div class="gvid-frame"><iframe loading="lazy" src="https://drive.google.com/file/d/1u27EBLxRCUEG1oB3dnRZ3GY9534rWIS0/preview" title="Video hướng dẫn sử dụng Hạch toán bàn cắt" allow="autoplay; fullscreen" allowfullscreen></iframe></div></div><p>Phần mềm giúp bạn <b>tính cách cắt vải</b> cho một mã hàng: mỗi sơ đồ gồm những size nào, cắt bao nhiêu lớp, bao nhiêu bàn, cần bao nhiêu mét vải. Bạn chỉ cần nhập số lượng đơn hàng, bấm <b>Auto</b>, phần mềm tự tính. Muốn sửa gì thì sửa tay, phần còn lại tự tính tiếp.</p>
 <div class="gt3"><div><b>Chỉ 6 bước</b><ol><li id="guideStep1Item">Vào Trang chủ (dùng thử ở <b>Chế độ khách (Demo)</b> tối đa 1 mã hàng hoặc <b>Đăng nhập Google</b> — <span id="guideStep1Mode">đang mở dùng miễn phí</span>), bấm <b>+ Tạo mã hàng mới</b>.</li><li>Chọn nguyên liệu và nhập thông số (thường để mặc định).</li><li>Nhập kế hoạch sản xuất (KHSX): PO, màu, số lượng từng size.</li><li>Bấm <b>Auto tất cả</b>.</li><li>Nhập <b>Dài sơ đồ (m)</b> do phòng giác sơ đồ cung cấp để ra mét vải.</li><li>Xuất Excel gửi tổ cắt.</li></ol></div>
@@ -365,135 +427,94 @@ select{border-radius:8px;padding:7px 8px}
 <div class="mdl topmost" id="pasteModal" hidden><div class="mbox pastebox" role="dialog" aria-modal="true" aria-labelledby="ptl"><h3 id="ptl">Dán dữ liệu từ Excel vào KHSX</h3><p class="mut" id="pasteHint" style="margin-bottom:8px"></p><textarea id="pasteText" rows="8" style="width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical;margin-bottom:10px" placeholder="Dán dữ liệu đã copy từ Excel (Ctrl+V / Cmd+V hoặc nhấn giữ -&gt; Dán)..."></textarea><div class="co-field"><label for="pasteMode">Cách áp dụng</label><select id="pasteMode"><option value="append">Thêm tiếp vào bảng KHSX (tự thay dòng trống nếu chưa nhập)</option><option value="replace">Ghi đè toàn bộ các dòng KHSX hiện tại</option></select></div><div class="bad" id="pasteErr" style="font-size:12px;min-height:18px;margin-bottom:8px"></div><div class="mbt"><button id="pasteCancel" type="button">Hủy</button><button class="p" id="pasteApply" type="button">Áp dụng vào KHSX</button></div></div></div>
 <div class="mdl adm-layer" id="adminModal" hidden><div class="admbox" role="dialog" aria-modal="true" aria-labelledby="admtl"><div class="gh"><div><b id="admtl">Quản trị hệ thống, gói cước &amp; nhận xét</b><div class="mut" style="font-size:12px">Quản lý mốc dùng thử, số liệu công khai, tài khoản Google và nhận xét thật từ xưởng</div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="admRefresh" type="button">Làm mới</button><button class="p" data-admclose="1" type="button">Đóng</button></div></div><div class="adm-body"><div class="adm-tabs" id="admTabs"><button type="button" id="admTabUsers" class="on">Người dùng &amp; Cấu hình</button><button type="button" id="admTabTesti">Nhận xét ("Xưởng đang dùng")</button></div><div id="admMsgWrap"></div><div id="admUsersPane"><div class="kpi-grid" id="admKpis" style="margin-bottom:12px"></div><div id="admCfgWrap" style="margin-bottom:12px"></div><div class="adm-tools" style="margin-bottom:10px"><input id="admSearch" type="search" placeholder="Tìm theo email, tên hiển thị hoặc ghi chú..." autocomplete="off"><select id="admFilter" aria-label="Lọc gói"><option value="all">Tất cả gói</option><option value="trial">Dùng thử (trial)</option><option value="paid">Trả phí (paid)</option><option value="locked">Đã khóa (locked)</option><option value="expiring">Sắp hết hạn (≤ 30 ngày)</option><option value="exhausted">Hết lượt / Hết hạn</option></select><select id="admSort" aria-label="Sắp xếp"><option value="login_desc">Sắp xếp: Đăng nhập gần nhất</option><option value="created_desc">Sắp xếp: Ngày tạo mới nhất</option><option value="orders_desc">Sắp xếp: Đơn đã tạo (nhiều nhất)</option><option value="trial_desc">Sắp xếp: Đơn dùng thử (nhiều nhất)</option><option value="paid_asc">Sắp xếp: Hạn trả phí gần nhất</option><option value="email_asc">Sắp xếp: Email (A–Z)</option></select></div><div class="sc" id="admTableWrap"></div></div><div id="admTestiPane" hidden><div id="admTestiWrap"></div></div></div></div></div>
 <div class="mdl adm-act-layer" id="adminActionModal" hidden><div class="mbox cobox" role="dialog" aria-modal="true" aria-labelledby="admActTitle"><h3 id="admActTitle"></h3><p class="mut" id="admActDesc" style="margin-bottom:10px"></p><div id="admActForm"></div><div class="bad" id="admActErr" style="font-size:12px;min-height:18px;margin-bottom:8px"></div><div class="mbt"><button id="admActCancel" type="button">Hủy</button><button class="p" id="admActSubmit" type="button">Tiếp tục</button></div></div></div>
+<div class="mdl windl-layer" id="winDlModal" hidden><div class="mbox windl-box" role="dialog" aria-modal="true" aria-labelledby="winDlTitle"><div class="windl-head"><h3 id="winDlTitle">Tải bản cài đặt cho Windows</h3><button type="button" class="windl-close" id="winDlClose" data-windlclose="1" aria-label="Đóng" title="Đóng">&times;</button></div><p class="windl-desc">Nên dùng bản cài đặt trên máy tính Windows để mở nhanh và chạy mượt hơn. Bản cài lưu dữ liệu ngay trên máy và tự đồng bộ với bản web khi có mạng, nên luôn bật kết nối internet để dữ liệu được lưu cả trên máy và trên web, không sợ mất dữ liệu. Ứng dụng tự cập nhật khi có phiên bản mới.</p><div class="windl-act"><a class="windl-cta" id="winDlBtn" href="https://github.com/dothipe/hachtoanbancat-releases/raw/main/latest/Hach-toan-ban-cat-Setup.exe" target="_blank" rel="noopener noreferrer">TẢI VỀ - Windows 64-bit (Win 7/8/10/11)</a><a class="windl-cta windl-cta-alt" id="winDlBtn32" href="https://github.com/dothipe/hachtoanbancat-releases/raw/main/latest/Hach-toan-ban-cat-Setup-32bit.exe" target="_blank" rel="noopener noreferrer">TẢI VỀ - Windows 32-bit (máy cũ)</a><div class="windl-sub">Không biết máy 32 hay 64-bit? Bấm chuột phải vào Computer / This PC, chọn Properties, xem mục System type. Hầu hết máy hiện nay là 64-bit; bản 32-bit dành cho máy đời cũ. Bản cài chạy được từ Windows 7 trở lên.</div><div class="windl-sub">Windows có thể hiện cảnh báo SmartScreen: bấm More info rồi Run anyway</div></div></div></div>
+<div class="mdl windl-layer" id="testiModal" hidden><div class="mbox pastebox" role="dialog" aria-modal="true" aria-labelledby="testiModalTitle" style="text-align:left"><div class="windl-head"><h3 id="testiModalTitle">Viết nhận xét</h3><button type="button" class="windl-close" data-testiclose="1" aria-label="Đóng" title="Đóng">&times;</button></div><div class="testi-prev" id="testiAvatarPrev"></div><div class="co-field"><label for="testiWorkshop">Tên xưởng / đơn vị <span class="bad">*</span></label><input id="testiWorkshop" type="text" maxlength="120" placeholder="Ví dụ: Xưởng may Minh Tâm - Nam Định" autocomplete="off"></div><div class="co-field"><label for="testiPerson">Người đại diện</label><input id="testiPerson" type="text" maxlength="120" placeholder="Ví dụ: Anh Hùng - Tổ cắt" autocomplete="off"></div><div class="co-field"><label for="testiQuote">Nội dung nhận xét <span class="bad">*</span></label><textarea id="testiQuote" rows="4" maxlength="600" style="width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical" placeholder="Chia sẻ cảm nhận thực tế khi sử dụng phần mềm (5–600 ký tự)..."></textarea><div class="testi-cnt" id="testiQuoteCount">0/600 ký tự (tối thiểu 5)</div></div><div class="bad" id="testiErr" style="font-size:12px;min-height:18px;margin-bottom:10px"></div><div class="mbt" style="justify-content:space-between;align-items:center;flex-wrap:wrap"><button type="button" class="dg" id="testiDeleteBtn" hidden>Xóa nhận xét</button><div style="display:flex;gap:8px;margin-left:auto"><button type="button" data-testiclose="1" id="testiCancelBtn">Hủy</button><button type="button" class="p" id="testiSubmitBtn">Đăng nhận xét</button></div></div></div></div>
+<div class="mdl windl-layer" id="allTestiModal" hidden><div class="mbox alltesti-box" role="dialog" aria-modal="true" aria-labelledby="allTestiTitle"><div class="alltesti-head"><h3 id="allTestiTitle">Tất cả nhận xét của người dùng</h3><button type="button" class="windl-close" id="allTestiClose" data-alltesticlose="1" aria-label="Đóng" title="Đóng">&times;</button></div><div class="alltesti-body" id="allTestiBody"><div class="alltesti-list" id="allTestiList"></div><div class="alltesti-status" id="allTestiStatus"></div><div class="alltesti-sent" id="allTestiSentinel" aria-hidden="true"></div></div></div></div>
 <script>
-/* ---------- Bộ giải ---------- */
-function search(rem0,K,tol,P,dl,B,F,M){
- const n=rem0.length,cache={};let best=null,cnt=0;
- const rl=act=>{const k=act.join();if(cache[k])return cache[k];const o=[],c=Array(n).fill(0);
-  (function g(p,l){if(p==act.length){if(l<P.maxR)o.push(c.slice());return}for(let v=0;v<=l;v++){c[act[p]]=v;g(p+1,l-v)}c[act[p]]=0})(0,P.maxR);return cache[k]=o};
- const last=(rem,act)=>{const cd=new Set();for(const i of act)for(let j=1;j<=P.maxR;j++){cd.add(Math.ceil(rem[i]/j));cd.add(Math.floor(rem[i]/j))}
-  let b=null;for(const L of cd){if(L<1)continue;let s=0,ov=0,ok=true;const r=Array(n).fill(0);
-   for(const i of act){const x=Math.ceil(rem[i]/L);r[i]=x;s+=x;const o=x*L-rem[i];if(o>tol){ok=false;break}ov+=o}
-   if(!ok||s>P.maxR)continue;if(!b||ov<b.ov)b={r,L,ov}}return b};
- const rec=(acc,tab,ov)=>{const bb=best;const ok=!bb||(M==1?(tab<bb.tab||(tab==bb.tab&&(acc.length<bb.m.length||(acc.length==bb.m.length&&ov<bb.ov)))):(acc.length<bb.m.length||(acc.length==bb.m.length&&(tab<bb.tab||(tab==bb.tab&&ov<bb.ov)))));if(ok)best={m:acc,tab,ov}};
- (function dfs(rem,kl,acc,tab,ov){
-  if(++cnt%2000==0&&performance.now()>dl)return;if(performance.now()>dl&&cnt>2000)return;
-  const act=[];rem.forEach((x,i)=>{if(x>0)act.push(i)});
-  if(!act.length){rec(acc,tab,ov);return}
-  if(kl==0||act.length>kl*P.maxR)return;if(best&&tab>best.tab&&(M==1||acc.length>=best.m.length))return;
-  if(kl==1){const b=last(rem,act);if(b)rec([...acc,b],tab+Math.ceil(b.L/P.maxL),ov+b.ov);return}
-  const f=act[0];
-  let RL;if(B){const sr=act.reduce((a,i)=>a+rem[i],0);RL=rl(act).filter(r=>!F||r.reduce((a,b)=>a+b,0)==P.maxR).map(r=>{const q=r.reduce((a,b)=>a+b,0);let s=0;for(const i of act)s+=Math.abs(rem[i]/sr-r[i]/q);return[s,r]}).sort((a,b)=>a[0]-b[0]).slice(0,B).map(x=>x[1])}else RL=rl(act).filter(r=>r[f]>0&&(!F||r.reduce((a,b)=>a+b,0)==P.maxR));
-  for(const r of RL){const Ls=new Set();
-   for(const i of act)if(r[i]>0){Ls.add(Math.floor(rem[i]/r[i]));Ls.add(Math.ceil(rem[i]/r[i]))}
-   for(const L of (B?[...Ls].sort((a,b)=>b-a).slice(0,3):Ls)){if(L<1)continue;let ok=true,o=0;const nr=rem.slice();
-    for(const i of act)if(r[i]>0){const x=rem[i]-L*r[i];if(x<0){if(-x>tol){ok=false;break}o-=x;nr[i]=0}else nr[i]=x}
-    if(ok&&act.some(i=>r[i]>0&&nr[i]==0))dfs(nr,kl-1,[...acc,{r,L}],tab+Math.ceil(L/P.maxL),ov+o)}}
- })(rem0,K,[],0,0);
- return best}
-function greedy(rem,P){const out=[];rem=rem.slice();let g=0;
- while(rem.some(x=>x>0)&&g++<60){const act=rem.map((x,i)=>x>0?i:-1).filter(i=>i>=0);const srt=act.map(i=>rem[i]).sort((a,b)=>b-a);let r;
-  for(let a=0;a<10;a++){const k=srt.length-a;if(k<1)break;r=rem.map(x=>x>0?Math.floor(x/srt[k-1]):0);if(r.reduce((a,b)=>a+b,0)<=P.maxR)break}
-  if(!r||!r.some(x=>x>0))r=rem.map((x,i)=>i==act[0]?1:0);
-  const L=Math.min(...r.map((v,i)=>v>0&&rem[i]>0?Math.ceil(rem[i]/v):1e9));out.push({r,L});rem=rem.map((x,i)=>Math.max(0,x-L*r[i]))}return out}
-const PC={};
-function pats(act,n,maxR){const k=act.join()+'|'+n+'|'+maxR;if(PC[k])return PC[k];const o=[],c=Array(n).fill(0);
- (function g(p,l){if(p==act.length){if(l<maxR)o.push(c.slice());return}for(let v=0;v<=l;v++){c[act[p]]=v;g(p+1,l-v)}c[act[p]]=0})(0,maxR);return PC[k]=o}
-/* Một bước giác: chọn tỷ lệ + số lớp cắt được NHIỀU con hữu ích nhất (đầy tỷ lệ, size lớn trước), dư không vượt giới hạn */
-function step(rem,P){const n=rem.length,act=[];rem.forEach((x,i)=>{if(x>0)act.push(i)});if(!act.length)return null;let b=null;
- for(const r of pats(act,n,P.maxR)){let Lm=1e9;const Ls=new Set();for(const i of act)if(r[i]>0){Lm=Math.min(Lm,Math.floor((rem[i]+P.tol)/r[i]));Ls.add(Math.floor(rem[i]/r[i]));Ls.add(Math.ceil(rem[i]/r[i]))}
-  for(const L of Ls){if(L<1||L>Lm)continue;let use=0,ov=0,ex=0;
-   for(const i of act){const c=r[i]*L;use+=Math.min(c,rem[i]);ov+=Math.max(0,c-rem[i]);if(c>=rem[i])ex++}
-   if(!ex)continue;
-   if(!b||use>b.use||(use==b.use&&(ov<b.ov||(ov==b.ov&&ex>b.ex))))b={r,L,use,ov,ex}}}
- return b&&{r:b.r.slice(),L:b.L}}
-/* Sắp xếp: sơ đồ nhiều con trước, nhưng mỗi sơ đồ vẫn phải triệt tiêu >=1 size tại vị trí của nó */
-function order(m,rem){const pc=x=>x.L*x.r.reduce((a,b)=>a+b,0),ex=(x,c)=>x.r.some((v,i)=>v>0&&c[i]-v*x.L<=0);
- const chk=a=>{let c=rem.slice();for(let k=0;k<a.length;k++){if(k<a.length-1&&!ex(a[k],c))return false;c=c.map((y,i)=>Math.max(0,y-a[k].L*a[k].r[i]))}return true};
- let pool=m.slice(),c=rem.slice(),out=[];
- while(pool.length){let cd=pool.filter(x=>ex(x,c));if(!cd.length)return m;cd.sort((a,b)=>pc(b)-pc(a));const x=cd[0];out.push(x);pool.splice(pool.indexOf(x),1);c=c.map((y,i)=>Math.max(0,y-x.L*x.r[i]))}
- return chk(out)?out:m}
-/* Giác "size ít triệt tiêu trước": mỗi bước bắt buộc triệt tiêu size còn ít nhất; V=1 ưu tiên thêm triệt tiêu nhiều size nhỏ cùng lúc */
-function stepSmall(rem,P,V){const n=rem.length,act=[];rem.forEach((x,i)=>{if(x>0)act.push(i)});if(!act.length)return null;
- const t=act.reduce((a,i)=>rem[i]<rem[a]?i:a,act[0]);let b=null;
- for(const r of pats(act,n,P.maxR)){if(!(r[t]>0))continue;const L=Math.ceil(rem[t]/r[t]);let ok=true,use=0,ov=0,ex=0;
-  for(const i of act){const c=r[i]*L;if(c-rem[i]>P.tol){ok=false;break}use+=Math.min(c,rem[i]);ov+=Math.max(0,c-rem[i]);if(r[i]>0&&c>=rem[i])ex++}
-  if(!ok||L<1)continue;
-  const better=!b||(V==1&&ex!=b.ex?ex>b.ex:(use!=b.use?use>b.use:ov<b.ov));
-  if(better)b={r,L,use,ov,ex}}
- return b&&{r:b.r.slice(),L:b.L}}
-function smallFirst(rem,P,first0,V){let r=rem.slice(),m=[],z=0;
- const s0=first0||step(r,P);if(!s0)return null;m.push({r:s0.r.slice(),L:s0.L});r=r.map((x,i)=>Math.max(0,x-s0.L*s0.r[i]));
- while(r.some(x=>x>0)&&z++<80){const s=stepSmall(r,P,V);if(!s)return null;m.push(s);r=r.map((x,i)=>Math.max(0,x-s.L*s.r[i]))}
- return m}
-function stats(m,rem,P){let tab=0,ov=0;const cut=rem.map(()=>0);m.forEach(x=>{tab+=Math.ceil(x.L/P.maxL);x.r.forEach((v,i)=>cut[i]+=v*x.L)});cut.forEach((c,i)=>ov+=Math.max(0,c-rem[i]));return{k:m.length,tab,ov}}
-function solve(rem,P){const t0=performance.now(),act=rem.filter(x=>x>0).length;if(!act)return{m:[],note:'Không còn gì để cắt.'};
- let r=rem.slice(),g=[],z=0;while(r.some(x=>x>0)&&z++<80){const s=step(r,P);if(!s)break;g.push(s);r=r.map((x,i)=>Math.max(0,x-s.L*s.r[i]))}
- let best={m:g,...stats(g,rem,P)};const better=(a,b)=>a.k<b.k||(a.k==b.k&&(a.tab<b.tab||(a.tab==b.tab&&a.ov<b.ov))),end=t0+2500;
- for(let K=1;K<=best.k&&performance.now()<end;K++){let got=null;
-  for(const [B,F] of [[7,true],[7,false],[0,true],[0,false]]){if(!B&&act>6)continue;
-   const b=search(rem,K,P.tol,P,Math.min(end,performance.now()+(B?400:500)),B,F);
-   if(b){const s={m:b.m,...stats(b.m,rem,P)};if(!got||better(s,got))got=s}}
-  if(got){if(better(got,best))best=got;break}}
- best.m=order(best.m,rem);
- return{m:best.m,note:`${best.k} sơ đồ, ${best.tab} bàn, dư ${best.ov} con (mỗi size dư tối đa ${P.tol}). Tính trong ${Math.round(performance.now()-t0)} ms, kết quả tốt nhất tìm được, chưa chứng minh là tối ưu tuyệt đối.`}}
+/* © Hiệp Hữu Nguyễn */
+function isAllowedParentOrigin(originStr){
+ if(!originStr)return false;
+ try{
+  const u=new URL(originStr);
+  if(u.origin===window.location.origin)return true;
+  const h=u.hostname.toLowerCase();
+  return h==='aistudio.google.com'||h==='localhost'||h==='127.0.0.1'||h.endsWith('.google.com')||h.endsWith('.googleusercontent.com')||h.endsWith('.run.app');
+ }catch(e){return false}
+}
+function checkFrameEmbedding(){
+ try{
+  if(window.self===window.top)return true;
+ }catch(e){}
+ try{
+  if(window.top.location&&window.top.location.origin===window.location.origin)return true;
+ }catch(e){}
+ try{
+  const ao=window.location.ancestorOrigins;
+  if(ao&&ao.length){
+   for(let i=0;i<ao.length;i++){
+    if(!isAllowedParentOrigin(ao[i]))return false;
+   }
+   return true;
+  }
+ }catch(e){}
+ if(document.referrer)return isAllowedParentOrigin(document.referrer);
+ return true;
+}
 
-
-/* ---------- Nhiều phương án ---------- */
-function valid(m,rem,tol){let c=rem.slice();for(let k=0;k<m.length;k++){const x=m[k];
- if(k<m.length-1&&!x.r.some((v,i)=>v>0&&c[i]-v*x.L<=0))return false;
- c=c.map((y,i)=>{const z=y-x.L*x.r[i];return z<0?(-z>tol?-1e9:0):z})}return c.every(v=>v===0)}
-const mstat=(m,rem,P)=>({...stats(m,rem,P),ms:m.reduce((a,x)=>Math.max(a,x.r.filter(v=>v>0).length),0)});
-const mkey=m=>m.map(x=>x.r.join(',')+'x'+x.L).sort().join('|');
-function solveMany(rem,P,first,budget){const t0=performance.now(),end=t0+budget,act=rem.filter(x=>x>0).length;
- const pool=[first],seen=new Set([mkey(first.m)]);
- const add=m=>{if(!m||!m.length)return;m=order(m,rem);if(!valid(m,rem,P.tol))return;const k=mkey(m);if(seen.has(k))return;seen.add(k);pool.push({m,...mstat(m,rem,P)})};
- let r=rem.slice(),g=[],z=0;while(r.some(x=>x>0)&&z++<80){const s=step(r,P);if(!s)break;g.push(s);r=r.map((x,i)=>Math.max(0,x-s.L*s.r[i]))}
- add(g);
- const k0=first.m.length;
- for(const K of [k0,k0+1])for(const [B,F,M] of [[7,true,1],[5,false,0],[12,true,0],[7,false,1],[0,true,1],[0,false,1]]){
-  if(performance.now()>end)break;if(!B&&act>6)continue;
-  const b=search(rem,K,P.tol,P,Math.min(end,performance.now()+280),B,F,M);if(b)add(b.m)}
- const sm=[];if(act>1){for(const f0 of [null,first.m[0]])for(const V of [0,1]){const m=smallFirst(rem,P,f0,V);if(!m||m.length<2||!valid(m,rem,P.tol))continue;const k=mkey(m);if(seen.has(k))continue;seen.add(k);sm.push({m,...mstat(m,rem,P),sm:true,tag:'từ sơ đồ 2 triệt tiêu size ít trước'})}
-  sm.sort((a,b)=>a.k-b.k||a.tab-b.tab||a.ov-b.ov)}
- const f=pool[0];pool.sort((a,b)=>a.k-b.k||a.tab-b.tab||a.ov-b.ov);
- if(pool[0]!==f&&pool[0].k==f.k&&pool[0].tab==f.tab&&pool[0].ov==f.ov){pool.splice(pool.indexOf(f),1);pool.unshift(f)}
- const keep=sm.slice(0,2);return pool.slice(0,6-keep.length).concat(keep)}
-
-/* ---------- Bám tỷ lệ của đợt trước ---------- */
-function reuseSolve(rem,P,R0){const n=rem.length,K0=new Set(R0.map(p=>p.r.join(',')));
- const apply=(rm,r,L)=>rm.map((x,i)=>Math.max(0,x-L*r[i]));
- const cands=rm=>{const o=[];for(const p of R0){const r=p.r;if(!r.some((v,i)=>v>0&&rm[i]>0))continue;
-  const Ls=new Set();let Lm=1e9;for(let i=0;i<n;i++)if(r[i]>0){Lm=Math.min(Lm,Math.floor((rm[i]+P.tol)/r[i]));if(rm[i]>0)Ls.add(Math.ceil(rm[i]/r[i]))}
-  for(const L of Ls){if(L<1||L>Lm)continue;const nr=apply(rm,r,L);if(!r.some((v,i)=>v>0&&rm[i]>0&&nr[i]==0))continue;
-   let use=0;for(let i=0;i<n;i++)use+=Math.min(r[i]*L,rm[i]);o.push({p,L,nr,use})}}
-  return o.sort((a,b)=>b.use-a.use)};
- let level=[{rem,seq:[],use:0}];const all=[{rem,seq:[],use:0}];
- for(let d=0;d<6&&level.length;d++){const nx=[];
-  for(const nd of level)for(const c of cands(nd.rem).slice(0,6)){if(nd.seq.some(s=>s.r.join()==c.p.r.join()))continue;
-   const x={rem:c.nr,seq:[...nd.seq,{r:c.p.r.slice(),L:c.L,len:c.p.len||'',ru:true}],use:nd.use+c.use};nx.push(x);all.push(x)}
-  level=nx.sort((a,b)=>b.use-a.use).slice(0,8)}
- const sum=x=>x.reduce((a,b)=>a+b,0);
- const quick=rm=>{const o=[];let r=rm.slice(),z=0;while(r.some(x=>x>0)&&z++<40){const s=step(r,P);if(!s)return null;o.push(s);r=apply(r,s.r,s.L)}return o};
- all.sort((a,b)=>sum(a.rem)-sum(b.rem)||b.use-a.use);
- let best=null;
- for(const nd of all.slice(0,14)){const comp=sum(nd.rem)?quick(nd.rem):[];if(!comp)continue;
-  const nw=comp.filter(x=>!K0.has(x.r.join(','))).length,m=[...nd.seq,...comp.map(x=>({r:x.r,L:x.L,len:'',ru:K0.has(x.r.join(','))}))];
-  const s={m,nw,rm:nd.rem,seqn:nd.seq.length,...stats(m,rem,P)};
-  if(!best||s.nw<best.nw||(s.nw==best.nw&&(s.k<best.k||(s.k==best.k&&(s.tab<best.tab||(s.tab==best.tab&&s.ov<best.ov))))))best=s}
- if(!best)return null;
- if(sum(best.rm)>0){const res=solve(best.rm,P),m2=[...best.m.slice(0,best.seqn),...res.m.map(x=>({r:x.r,L:x.L,len:'',ru:K0.has(x.r.join(','))}))],
-  nw2=res.m.filter(x=>!K0.has(x.r.join(','))).length;
-  if(valid(m2,rem,P.tol)){const s2={m:m2,nw:nw2,...stats(m2,rem,P)};if(s2.nw<best.nw||(s2.nw==best.nw&&s2.k<best.k)||(s2.nw==best.nw&&s2.k==best.k&&s2.tab<best.tab))best=s2}}
- let m=order(best.m,rem);if(!valid(m,rem,P.tol)){m=best.m;if(!valid(m,rem,P.tol))return null}
- const nw=m.filter(x=>!x.ru).length;return{m,nw,...mstat(m,rem,P)}}
-const descAlt=(x,r0)=>`${x.k} sơ đồ · ${x.tab} bàn · dư ${x.ov} con · tối đa ${x.ms} size/sơ đồ`+(r0?` · dùng lại ${x.k-x.nw}/${x.k} tỷ lệ đợt trước`:'')+(x.tag?` · ${x.tag}`:'');
+/* ---------- Auto (chạy trên máy chủ qua /api/auto) ---------- */
 
 /* ---------- Dữ liệu ---------- */
 const $=s=>document.querySelector(s),fmt=(x,d=2)=>(+x).toLocaleString('vi-VN',{maximumFractionDigits:d});
+const escHtml=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const uid=()=>Math.random().toString(36).slice(2,8);
 const DP={maxR:5,maxL:100,extra:0,waste:0,end:0.02,tol:5,bufPct:5,bufMin:50,bufMax:100,extDm:0};
 const PL=[['maxR','Tỷ lệ lớn nhất (con/sơ đồ)'],['maxL','Tối đa lớp/bàn'],['extra','Cắt thêm (%)'],['waste','Hao hụt vải (%)'],['end','Đầu bàn (m)'],['tol','Dư tối đa (con/size)'],['bufPct','Dự phòng đợt đầu (% mỗi size)'],['bufMin','Dự phòng tối thiểu (con)'],['bufMax','Dự phòng tối đa (con)'],['extDm','Định mức cắt ngoài - viền (m/con)']];
+const PAR_META={
+ maxR:{min:1,max:100,step:1,int:true,msg:'Tỷ lệ lớn nhất phải là số nguyên từ 1 đến 100.'},
+ maxL:{min:1,max:10000,step:1,int:true,msg:'Tối đa lớp/bàn phải là số nguyên từ 1 đến 10.000.'},
+ tol:{min:0,max:1000,step:'any',int:false,msg:'Dư tối đa phải từ 0 đến 1.000.'}
+};
+function validateParField(k,val){
+ const label=(PL.find(x=>x[0]===k)||[k,k])[1];
+ const meta=PAR_META[k];
+ if(val===''||val===null||val===undefined){
+  return meta?meta.msg:`${label} không được để trống.`;
+ }
+ const num=Number(val);
+ if(!Number.isFinite(num)){
+  return meta?meta.msg:`${label} phải là số hợp lệ.`;
+ }
+ if(meta){
+  if(meta.int&&Math.trunc(num)!==num)return meta.msg;
+  if(num<meta.min||num>meta.max)return meta.msg;
+  return '';
+ }
+ if(num<0)return `${label} không được nhỏ hơn 0.`;
+ return '';
+}
+function validateMatParams(P){
+ const errorsByKey={};const list=[];
+ PL.forEach(([k])=>{
+  const msg=validateParField(k,P?P[k]:undefined);
+  if(msg){errorsByKey[k]=msg;list.push(msg)}
+ });
+ return{ok:list.length===0,errorsByKey,list};
+}
+function syncParValidationUi(P){
+ const res=validateMatParams(P);
+ document.querySelectorAll('#par input[data-p]').forEach(inp=>{
+  const k=inp.dataset.p,msg=res.errorsByKey[k]||'';
+  inp.classList.toggle('in-bad',!!msg);
+  const ferr=document.querySelector(`#par [data-perr="${cssEsc(k)}"]`);
+  if(ferr){ferr.textContent=msg;ferr.hidden=!msg}
+ });
+ const bar=$('#parErr');
+ if(bar){
+  if(res.list.length){bar.textContent=res.list.join(' · ');bar.hidden=false}
+  else{bar.textContent='';bar.hidden=true}
+ }
+ return res;
+}
 const mkS=()=>({meta:{code:'',buyer:'',by:''},sizes:['XS','S','M','L','XL','2XL'],plan:[{id:uid(),po:'',color:'',q:[]}],mats:[{id:uid(),name:'Vải chính',p:{...DP},mc:{},custDm:{},custFab:{},blocks:[]}],cur:0});
 let S=mkS(),SEL={},MSG='';
 const save=()=>{if(typeof onAppStateSaved==='function'&&onAppStateSaved())return};
@@ -508,6 +529,9 @@ document.addEventListener('keydown',e=>{
   if(INPEND)closeAskInput();
   else if(PEND)closeAsk();
   else{
+   const wdl=$('#winDlModal');if(wdl&&!wdl.hidden){closeWinDlModal();return}
+   const atm=$('#allTestiModal');if(atm&&!atm.hidden){closeAllTestiModal();return}
+   const tm=$('#testiModal');if(tm&&!tm.hidden){closeTestiModal();return}
    const aam=$('#adminActionModal');if(aam&&!aam.hidden){closeAdminActionModal();return}
    const am=$('#adminModal');if(am&&!am.hidden){closeAdminPanel();return}
    const pm=$('#pasteModal');if(pm&&!pm.hidden){closePasteModal();return}
@@ -579,7 +603,7 @@ function core(mat,b,ms,st){const P=mat.p,n=S.sizes.length,lines=linesOf(b),first
  const rows=(ms||b.m).map(m=>{const r=S.sizes.map((_,i)=>+m.r[i]||0);
   let L=m.lf!=null?+m.lf:m.lock?Math.min(...r.map((v,i)=>v>0&&rem[i]>0?Math.ceil(rem[i]/v):1e9)):(+m.L||0);if(L>=1e9)L=0;
   r.forEach((v,i)=>{cut[i]+=v*L;rem[i]=Math.max(0,rem[i]-v*L)});
-  const tab=Math.ceil(L/P.maxL),len=+m.len||0,fab=len>0?(len+P.end)*L*(1+P.waste/100):0;tl+=L;tt+=tab;tv+=fab;const sr=r.reduce((x,y)=>x+y,0);
+  const tab=Math.ceil(L/(+P.maxL>0?+P.maxL:100)),len=+m.len||0,fab=len>0?(len+P.end)*L*(1+P.waste/100):0;tl+=L;tt+=tab;tv+=fab;const sr=r.reduce((x,y)=>x+y,0);
   return{r,L,tab,fab,sr,pcs:L*sr,after:rem.slice()}});
  let alloc=null;
  if(lines.length>1){const Ln=lines.length,left=cut.slice(),tg=lineNeed.map(r=>r.slice()),sumCut=cut.reduce((a,b)=>a+b,0);
@@ -599,24 +623,201 @@ function prevPatterns(mat,b){const ch=chainOf(mat,b),o=[],seen=new Set();
  for(const x of ch){if(x===b)break;const c=calc(mat,x);c.rows.forEach((R,k)=>{if(R.L>0&&R.sr>0){const key=R.r.join(',');if(!seen.has(key)){seen.add(key);o.push({r:R.r.slice(),len:x.m[k].len||''})}}})}
  return o}
 
-/* ---------- Auto ---------- */
-function autoBlock(mat,b,dir){const P=mat.p,n=S.sizes.length,locked=b.m.filter(m=>m.lock),c=calc(mat,b,locked),R0=prevPatterns(mat,b),K0=new Set(R0.map(p=>p.r.join(',')));
+/* ---------- Auto (gọi API máy chủ) ---------- */
+let AUTO_BUSY=false,AUTO_BUSY_BLOCK=null,AUTO_BUSY_ALL=false,AUTO_BUSY_ROW=null;
+function formatAltDesc(x,r0){
+ if(x&&x.desc)return x.desc;
+ return `${x.k} sơ đồ · ${x.tab} bàn · dư ${x.ov} con · tối đa ${x.ms} size/sơ đồ`+(r0?` · dùng lại ${x.k-x.nw}/${x.k} tỷ lệ đợt trước`:'')+(x.tag?` · ${x.tag}`:'');
+}
+function applyAltIndex(b,locked,n,i,r0Len){
+ const x=b.alt.list[i];
+ b.alt.i=i;
+ b.m=locked.concat(x.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
+ b.note=`Phương án ${i+1}/${b.alt.list.length}: ${formatAltDesc(x,r0Len)}.`+(i==0&&b.alt.note?` ${b.alt.note}`:'');
+}
+function normIntVec(arr,n){
+ return Array.from({length:n},(_,i)=>Math.max(0,Math.round(Number(arr&&arr[i])||0)));
+}
+async function callAutoApi(payload){
+ const ctrl=typeof AbortController!=='undefined'?new AbortController():null;
+ const timer=ctrl?setTimeout(()=>ctrl.abort(),15000):null;
+ try{
+  const headers={'Content-Type':'application/json'};
+  if(typeof FB_USER!=='undefined'&&FB_USER&&window.HTBC_FB&&typeof window.HTBC_FB.getIdToken==='function'){
+   const token=await window.HTBC_FB.getIdToken();
+   if(token)headers['Authorization']='Bearer '+token;
+  }
+  const res=await fetch('/api/auto',{
+   method:'POST',
+   headers,
+   body:JSON.stringify(payload),
+   signal:ctrl?ctrl.signal:undefined
+  });
+  let data=null;
+  try{data=await res.json()}catch(e){}
+  if(!res.ok){
+   const errMsg=(data&&data.error)||
+    (res.status===429?'Bạn đã thao tác Auto quá nhiều lần trong 1 giờ. Vui lòng thử lại sau.':
+     res.status===403?'Nguồn truy cập không được phép gọi tính toán.':
+     res.status===400?'Dữ liệu đầu vào chưa hợp lệ để tính sơ đồ.':
+     'Máy chủ đang bận hoặc gặp lỗi khi tính sơ đồ. Vui lòng thử lại.');
+   const err=new Error(errMsg);
+   err.status=res.status;
+   throw err;
+  }
+  if(!data||typeof data!=='object')throw new Error('Phản hồi từ máy chủ không hợp lệ.');
+  return data;
+ }catch(err){
+  if(err&&err.name==='AbortError')throw new Error('Quá thời gian chờ máy chủ phản hồi. Dữ liệu bạn đã nhập vẫn được giữ nguyên, vui lòng thử lại.');
+  if(err instanceof TypeError)throw new Error('Không thể kết nối đến máy chủ tính toán. Vui lòng kiểm tra mạng, dữ liệu bạn đã nhập vẫn được giữ nguyên.');
+  throw err;
+ }finally{
+  if(timer)clearTimeout(timer);
+ }
+}
+async function autoBlock(mat,b,dir){
+ if(!b)return;
+ const P=mat.p,n=S.sizes.length,locked=b.m.filter(m=>m.lock),c=calc(mat,b,locked),R0=prevPatterns(mat,b);
  const sig=JSON.stringify([c.need,locked.map(m=>[m.r,m.lf]),R0.map(p=>p.r)]);
- const put=i=>{const x=b.alt.list[i];b.alt.i=i;b.m=locked.concat(x.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
-  b.note=`Phương án ${i+1}/${b.alt.list.length}: ${descAlt(x,R0.length)}.`+(i==0?` ${b.alt.note}`:'')};
- if(!(b.alt&&b.alt.sig===sig)){if(!c.rem.some(x=>x>0)){b.m=locked;b.alt=null;b.note=c.idx>0?'Đợt này đã đủ nhờ số dư đã cắt ở đợt trước, không cần cắt thêm.':'Không còn gì để cắt.';return}
-  let f=null,note='';
-  if(R0.length){const ru=reuseSolve(c.rem,P,R0);if(ru){f={...ru,tag:'bám tỷ lệ đợt trước'};note=`Bám lại ${ru.m.length-ru.nw} tỷ lệ của đợt trước, tạo mới ${ru.nw}. Bấm Auto lần nữa để xem phương án khác.`}}
-  if(!f){const res=solve(c.rem,P);f={m:res.m,...mstat(res.m,c.rem,P),tag:'tốt nhất'};f.nw=res.m.filter(x=>!K0.has(x.r.join(','))).length;note=(R0.length?'Không bám được tỷ lệ đợt trước, tạo tỷ lệ mới. ':'')+'Kết quả tốt nhất tìm được, chưa chứng minh là tối ưu tuyệt đối. Bấm Auto lần nữa để xem phương án khác.'}
-  b.alt={sig,list:[f],i:0,full:false,note};put(0);return}
- if(!b.alt.full){const l=solveMany(c.rem,P,b.alt.list[0],2000);b.alt.full=true;
-  const f0=l[0];l.forEach((x,i)=>{x.nw=i==0?x.nw:x.m.filter(y=>!K0.has(y.r.join(','))).length;
-   if(i>0&&!x.sm){const t=[];if(x.tab<f0.tab)t.push('ít bàn hơn PA1');if(x.ms<f0.ms)t.push('ít size/sơ đồ hơn PA1');if(x.k>f0.k)t.push('nhiều sơ đồ hơn PA1');if(x.tab>f0.tab)t.push('nhiều bàn hơn PA1');x.tag=t.join(', ')}});
-  b.alt.list=[f0,...l.slice(1).filter(x=>!x.sm).sort((a,b)=>a.nw-b.nw||a.k-b.k||a.tab-b.tab),...l.slice(1).filter(x=>x.sm)];
-  if(b.alt.list.length==1){b.note='Không tìm thêm được phương án khác nhau rõ rệt với thông số hiện tại.';return}}
- const L=b.alt.list.length;put((b.alt.i+(dir=='prev'?-1:1)+L)%L)}
-function rowAuto(mat,b,k){const c=calc(mat,b,b.m.slice(0,k)),s=step(c.rem,mat.p),m=b.m[k];
- if(!s){b.note='Không còn gì để cắt trước dòng này.';return}m.r=s.r.slice(0,S.sizes.length);m.lf=s.L;m.lock=true;m.ru=false;b.alt=null;b.note=`Dòng ${k+1}: tỷ lệ và lớp tính riêng cho dòng này, vẫn triệt tiêu ít nhất một size.`}
+ if(!(b.alt&&b.alt.sig===sig)){
+  if(!c.rem.some(x=>x>0)){
+   b.m=locked;b.alt=null;
+   b.note=c.idx>0?'Đợt này đã đủ nhờ số dư đã cắt ở đợt trước, không cần cắt thêm.':'Không còn gì để cắt.';
+   return;
+  }
+  const remVec=normIntVec(c.rem,n);
+  const res=await callAutoApi({
+   mode:'block_first',
+   sizes:S.sizes.map(s=>String(s??'').slice(0,40)),
+   rem:remVec,
+   p:{maxR:P.maxR===''?NaN:Number(P.maxR),maxL:P.maxL===''?NaN:Number(P.maxL),tol:P.tol===''?NaN:Number(P.tol)},
+   dir:dir==='prev'?'prev':'next',
+   prevPatterns:R0.map(pt=>({r:normIntVec(pt.r,n),len:String(pt.len||'')})),
+   locked:locked.map(m=>({r:normIntVec(m.r,n),L:m.lf!=null?+m.lf:(+m.L||0),len:String(m.len||''),lock:true})),
+   idx:c.idx
+  });
+  b.alt={sig,...res.alt};
+  b.m=locked.concat(res.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
+  b.note=res.note;
+  return;
+ }
+ if(!b.alt.full){
+  const remVec=normIntVec(c.rem,n);
+  const res=await callAutoApi({
+   mode:'block_many',
+   sizes:S.sizes.map(s=>String(s??'').slice(0,40)),
+   rem:remVec,
+   p:{maxR:P.maxR===''?NaN:Number(P.maxR),maxL:P.maxL===''?NaN:Number(P.maxL),tol:P.tol===''?NaN:Number(P.tol)},
+   dir:dir==='prev'?'prev':'next',
+   prevPatterns:R0.map(pt=>({r:normIntVec(pt.r,n),len:String(pt.len||'')})),
+   locked:locked.map(m=>({r:normIntVec(m.r,n),L:m.lf!=null?+m.lf:(+m.L||0),len:String(m.len||''),lock:true})),
+   firstAlt:b.alt.list[0],
+   firstNote:b.alt.note||''
+  });
+  b.alt={sig,...res.alt};
+  if(res.unchanged){b.note=res.note;return}
+  b.m=locked.concat(res.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
+  b.note=res.note;
+  return;
+ }
+ const L=b.alt.list.length;
+ applyAltIndex(b,locked,n,(b.alt.i+(dir=='prev'?-1:1)+L)%L,R0.length);
+}
+async function rowAuto(mat,b,k){
+ if(!b||!b.m[k])return;
+ const n=S.sizes.length,c=calc(mat,b,b.m.slice(0,k)),m=b.m[k];
+ if(!c.rem.some(x=>x>0)){b.note='Không còn gì để cắt trước dòng này.';return}
+ const P=mat.p;
+ const res=await callAutoApi({
+  mode:'row',
+  sizes:S.sizes.map(s=>String(s??'').slice(0,40)),
+  rem:normIntVec(c.rem,n),
+  p:{maxR:P.maxR===''?NaN:Number(P.maxR),maxL:P.maxL===''?NaN:Number(P.maxL),tol:P.tol===''?NaN:Number(P.tol)},
+  rowIndex:k
+ });
+ if(!res.found||!res.row){b.note=res.note||'Không còn gì để cắt trước dòng này.';return}
+ m.r=res.row.r.slice(0,n);m.lf=res.row.L;m.lock=true;m.ru=false;b.alt=null;
+ b.note=res.note;
+}
+function setAutoBusyUi(msg,blockId,rowKey,isAll){
+ AUTO_BUSY=true;AUTO_BUSY_BLOCK=blockId||null;AUTO_BUSY_ROW=rowKey||null;AUTO_BUSY_ALL=!!isAll;
+ MSG=msg||'Đang tính…';
+ const gm=$('#gmsg');if(gm)gm.textContent=MSG;
+ const aa=$('#autoAll');
+ if(aa){aa.disabled=true;if(isAll)aa.textContent='Đang tính…'}
+ document.querySelectorAll('#jobs button[data-auto],#jobs button[data-prev],#jobs button[data-am]').forEach(btn=>{
+  btn.disabled=true;
+  if(blockId&&btn.dataset.auto===blockId&&!btn.hasAttribute('aria-label'))btn.textContent='Đang tính…';
+  if(rowKey&&btn.dataset.am===rowKey)btn.textContent='Đang tính…';
+ });
+}
+function clearAutoBusyUi(){
+ AUTO_BUSY=false;AUTO_BUSY_BLOCK=null;AUTO_BUSY_ROW=null;AUTO_BUSY_ALL=false;
+ const aa=$('#autoAll');
+ if(aa){aa.disabled=false;aa.textContent='Auto tất cả'}
+}
+async function runAutoBlockAction(mat,b,dir){
+ if(!b||AUTO_BUSY)return;
+ const pv=validateMatParams(mat.p);
+ if(!pv.ok){MSG=pv.list[0];syncParValidationUi(mat.p);showNotice('Thông số nguyên liệu chưa hợp lệ',pv.list.join('\n'));render();return}
+ setAutoBusyUi('Đang tính…',b.id,null,false);
+ try{
+  await autoBlock(mat,b,dir);
+  MSG='';
+  save();
+ }catch(err){
+  const msg=(err&&err.message)?err.message:'Không tính được sơ đồ. Vui lòng thử lại.';
+  MSG=msg;
+  showNotice('Không thể chạy Auto',msg);
+ }finally{
+  clearAutoBusyUi();
+  render();
+ }
+}
+async function runRowAutoAction(mat,b,k){
+ if(!b||AUTO_BUSY)return;
+ const pv=validateMatParams(mat.p);
+ if(!pv.ok){MSG=pv.list[0];syncParValidationUi(mat.p);showNotice('Thông số nguyên liệu chưa hợp lệ',pv.list.join('\n'));render();return}
+ setAutoBusyUi('Đang tính…',b.id,`${b.id}:${k}`,false);
+ try{
+  await rowAuto(mat,b,k);
+  MSG='';
+  save();
+ }catch(err){
+  const msg=(err&&err.message)?err.message:'Không tính được dòng sơ đồ. Vui lòng thử lại.';
+  MSG=msg;
+  showNotice('Không thể chạy Auto',msg);
+ }finally{
+  clearAutoBusyUi();
+  render();
+ }
+}
+async function runAutoAllAction(mat){
+ if(!mat||AUTO_BUSY)return;
+ const pv=validateMatParams(mat.p);
+ if(!pv.ok){MSG=pv.list[0];syncParValidationUi(mat.p);showNotice('Thông số nguyên liệu chưa hợp lệ',pv.list.join('\n'));render();return}
+ if(!mat.blocks.length){MSG='Chưa có dòng KHSX nào để tính.';render();return}
+ const total=mat.blocks.length;
+ setAutoBusyUi(`Đang tính… (1/${total})`,null,null,true);
+ try{
+  for(let i=0;i<total;i++){
+   const b=mat.blocks[i];
+   b.alt=null;
+   setAutoBusyUi(`Đang tính… (${i+1}/${total})`,b.id,null,true);
+   await autoBlock(mat,b,'next');
+  }
+  MSG='';
+  save();
+ }catch(err){
+  const msg=(err&&err.message)?err.message:'Không tính được toàn bộ sơ đồ. Dữ liệu đã nhập vẫn được giữ nguyên.';
+  MSG=msg;
+  save();
+  showNotice('Không thể chạy Auto tất cả',msg);
+ }finally{
+  clearAutoBusyUi();
+  render();
+ }
+}
 
 
 /* ---------- Tổng hợp theo màu vải (cộng cả PO và các lần cắt) ---------- */
@@ -698,20 +899,20 @@ function calcMatNormSummary(mat){
  const subWarns=rows.filter(r=>!!r.subWarn);
  return{n,L,T,sm,extDm,ovrPct,rows,totalRow,shortages,subWarns};
 }
-function summary(mat){const esc=s=>String(s??'').replace(/</g,'&lt;'),esca=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+function summary(mat){
  const{L,T,extDm,ovrPct,rows,totalRow,shortages}=calcMatNormSummary(mat);
  if(!L.length)return'<p class="mut">Chưa có dữ liệu.</p>';
  const snum=(v,dec=2,sign=false)=>v==null?'-':(sign&&v>0?'+':'')+fmt(v,dec);
  const scls=v=>v==null?'mut':(v<0?'bad':'ok');
- const alertHtml=shortages.length?`<div class="alert-bad" role="alert"><b>⚠ Cảnh báo THIẾU VẢI (${esc(mat.name)}):</b> ${shortages.map(r=>`<b>${esc(r.o.name||'(Chưa đặt màu)')}</b> (thiếu ${fmt(Math.abs(r.diffFab),2)} m / ${fmt(Math.abs(r.diffPct),2)}%${r.hasFab?' theo vải về':' theo ĐM khách'})`).join(', ')} — Không đủ vải để cắt theo kế hoạch!</div>`:'';
- const toolsHtml=`<div class="hd" style="margin:0 0 10px"><span class="mut">ĐM cắt ngoài - viền: <b>${fmt(extDm,4)} m/con</b></span><span class="sp"></span><label class="ck">Ngưỡng dư nhiều (%) <input type="number" min="0" step="any" data-ovrpct="1" value="${ovrPct}" style="width:68px;background:var(--sf);border-color:var(--ln)"></label><button type="button" data-applycustdm="1">Áp ĐM khách cho tất cả màu</button></div>`;
+ const alertHtml=shortages.length?`<div class="alert-bad" role="alert"><b>⚠ Cảnh báo THIẾU VẢI (${escHtml(mat.name)}):</b> ${shortages.map(r=>`<b>${escHtml(r.o.name||'(Chưa đặt màu)')}</b> (thiếu ${fmt(Math.abs(r.diffFab),2)} m / ${fmt(Math.abs(r.diffPct),2)}%${r.hasFab?' theo vải về':' theo ĐM khách'})`).join(', ')} — Không đủ vải để cắt theo kế hoạch!</div>`:'';
+ const toolsHtml=`<div class="hd" style="margin:0 0 10px"><span class="mut">ĐM cắt ngoài - viền: <b>${fmt(extDm,4)} m/con</b></span><span class="sp"></span><label class="ck">Ngưỡng dư nhiều (%) <input type="number" min="0" step="any" data-ovrpct="1" value="${escHtml(ovrPct)}" style="width:68px;background:var(--sf);border-color:var(--ln)"></label><button type="button" data-applycustdm="1">Áp ĐM khách cho tất cả màu</button></div>`;
  const modeText={A:'TH A · Theo ĐM khách',B:'TH B · Theo vải về',C:'TH C · Đối chiếu ĐM &amp; Vải về',NONE:'Chưa nhập ĐM / vải về'};
  const row=(r,tot)=>{const o=r.o,w=[];if(!o.rows)w.push('chưa hạch toán');if(o.noLen)w.push(o.noLen+' sơ đồ chưa nhập dài');if(o.rem>0)w.push('còn thiếu hàng');
-  const who=tot?`${new Set(o.lines.map(l=>l.po)).size} PO`:`${[...new Set(o.lines.map(l=>l.po))].map(esc).join(', ')}<br><span class="mut">màu SP: ${[...new Set(o.lines.map(l=>l.color))].map(esc).join(', ')}</span>`;
-  const custDmCell=tot?(r.custDm!=null?`<b>${fmt(r.custDm,4)}</b>`:'-'):`<input class="custdm-in" type="number" min="0" step="any" data-custdm="${esca(o.key)}" value="${r.custDm!=null?r.custDm:''}" placeholder="Chưa nhập">`;
-  const custFabCell=tot?(r.custFabIn!=null?`<b>${fmt(r.custFabIn,2)}</b>`:'-'):`<input class="custdm-in" type="number" min="0" step="any" data-custfab="${esca(o.key)}" value="${r.custFabIn!=null?r.custFabIn:''}" placeholder="Chưa nhập">`;
-  const stCell=r.st?`<span class="st-tag ${r.st.cls}">${r.st.label}</span>`:'<span class="mut">-</span>';
-  const mainTr=`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng '+esc(mat.name):esc(o.name)}</td><td class="tx" style="white-space:normal;min-width:140px">${who}</td><td>${o.cuts}</td><td>${o.rows}</td><td>${tot?o.pat:o.pat.size}</td><td>${fmt(o.lay,0)}</td><td>${o.tab}</td><td>${fmt(r.nd,0)}</td><td>${fmt(r.ct,0)}</td><td class="${r.d<0?'bad':''}">${r.d>0?'+':''}${fmt(r.d,0)}</td><td>${o.fab?fmt(o.fab)+(o.noLen?'*':''):'-'}</td><td><b>${r.dmHt?fmt(r.dmHt,4)+(o.noLen?'*':''):'-'}</b></td><td>${fmt(extDm,4)}</td><td><b>${snum(r.dmSx,4)}</b></td><td>${custDmCell}</td><td>${custFabCell}</td><td>${stCell}</td><td class="${w.length?'bad':'ok'}" style="white-space:normal">${w.length?w.join('; '):'Đủ'}</td></tr>`;
+  const who=tot?`${new Set(o.lines.map(l=>l.po)).size} PO`:`${[...new Set(o.lines.map(l=>l.po))].map(escHtml).join(', ')}<br><span class="mut">màu SP: ${[...new Set(o.lines.map(l=>l.color))].map(escHtml).join(', ')}</span>`;
+  const custDmCell=tot?(r.custDm!=null?`<b>${fmt(r.custDm,4)}</b>`:'-'):`<input class="custdm-in" type="number" min="0" step="any" data-custdm="${escHtml(o.key)}" value="${r.custDm!=null?escHtml(r.custDm):''}" placeholder="Chưa nhập">`;
+  const custFabCell=tot?(r.custFabIn!=null?`<b>${fmt(r.custFabIn,2)}</b>`:'-'):`<input class="custdm-in" type="number" min="0" step="any" data-custfab="${escHtml(o.key)}" value="${r.custFabIn!=null?escHtml(r.custFabIn):''}" placeholder="Chưa nhập">`;
+  const stCell=r.st?`<span class="st-tag ${escHtml(r.st.cls)}">${escHtml(r.st.label)}</span>`:'<span class="mut">-</span>';
+  const mainTr=`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng '+escHtml(mat.name):escHtml(o.name)}</td><td class="tx" style="white-space:normal;min-width:140px">${who}</td><td>${o.cuts}</td><td>${o.rows}</td><td>${tot?o.pat:o.pat.size}</td><td>${fmt(o.lay,0)}</td><td>${o.tab}</td><td>${fmt(r.nd,0)}</td><td>${fmt(r.ct,0)}</td><td class="${r.d<0?'bad':''}">${r.d>0?'+':''}${fmt(r.d,0)}</td><td>${o.fab?fmt(o.fab)+(o.noLen?'*':''):'-'}</td><td><b>${r.dmHt?fmt(r.dmHt,4)+(o.noLen?'*':''):'-'}</b></td><td>${fmt(extDm,4)}</td><td><b>${snum(r.dmSx,4)}</b></td><td>${custDmCell}</td><td>${custFabCell}</td><td>${stCell}</td><td class="${w.length?'bad':'ok'}" style="white-space:normal">${w.length?escHtml(w.join('; ')):'Đủ'}</td></tr>`;
   const pcsStr=r.maxPcs!=null?`${fmt(r.maxPcs,0)} con (${r.pcsDiff===0?'đủ Q':(r.pcsDiff>0?'+'+fmt(r.pcsDiff,0):'thiếu '+fmt(Math.abs(r.pcsDiff),0)+' con')})`:'-';
   const diffStr=r.diffFab!=null?`${snum(r.diffFab,2,true)} m (${snum(r.diffPct,2,true)}%)`:'-';
   const recStr=r.reconcileFab!=null?`${snum(r.reconcileFab,2,true)} m (${snum(r.reconcilePct,2,true)}%) · ĐM thực ${fmt(r.eqDm,4)} vs ${fmt(r.custDm,4)}`:'-';
@@ -725,12 +926,12 @@ function summary(mat){const esc=s=>String(s??'').replace(/</g,'&lt;'),esca=s=>St
    `<span class="norm-kv"><span>Cắt tối đa (vải về):</span> <b class="${scls(r.pcsDiff)}">${pcsStr}</b></span>`,
    `<span class="norm-kv"><span>Khách giao vs ĐM:</span> <b class="${scls(r.reconcileFab)}">${recStr}</b></span>`
   ].join('');
-  const subHtml=r.subWarn?`<div class="norm-subwarn">⚠ ${esc(r.subWarn)}</div>`:'';
+  const subHtml=r.subWarn?`<div class="norm-subwarn">⚠ ${escHtml(r.subWarn)}</div>`:'';
   const detTr=`<tr class="norm-det${tot?' tot':''}"><td colspan="18"><div class="norm-wrap">${detItems}</div>${subHtml}</td></tr>`;
   return mainTr+detTr};
- const sz=(o,tot)=>`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng':esc(o.name)}</td>${o.cut.map((x,i)=>{const d=x-o.need0[i];return`<td class="${d<0?'bad':''}">${o.need0[i]||x?fmt(x,0)+(d?` <span class="${d<0?'bad':'mut'}">(${d>0?'+':''}${d})</span>`:''):''}</td>`}).join('')}</tr>`;
+ const sz=(o,tot)=>`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng':escHtml(o.name)}</td>${o.cut.map((x,i)=>{const d=x-o.need0[i];return`<td class="${d<0?'bad':''}">${o.need0[i]||x?fmt(x,0)+(d?` <span class="${d<0?'bad':'mut'}">(${d>0?'+':''}${d})</span>`:''):''}</td>`}).join('')}</tr>`;
  return`${alertHtml}${toolsHtml}<div class="sc"><table><thead><tr><th>Màu vải</th><th>Dùng cho</th><th>Lần cắt</th><th>Dòng sơ đồ</th><th>Sơ đồ phải giác</th><th>Tổng lớp</th><th>Số bàn</th><th>Đơn hàng (Q)</th><th>Đã cắt</th><th>Chênh</th><th>Vải bàn cắt (m)</th><th>ĐM hạch toán</th><th>ĐM ngoài</th><th>ĐM SX</th><th>ĐM khách hàng (m/con)</th><th>Mét vải khách về (m)</th><th>Kết luận</th><th>Tình trạng</th></tr></thead><tbody>${rows.map(r=>row(r,false)).join('')}${row(totalRow,true)}</tbody></table></div>
- <div class="sc"><table style="margin-top:10px"><thead><tr><th>Đã cắt theo size (so với đơn hàng)</th>${S.sizes.map(s=>`<th>${esc(s)}</th>`).join('')}</tr></thead><tbody>${L.map(o=>sz(o,false)).join('')}${L.length>1?sz(T,true):''}</tbody></table></div>
+ <div class="sc"><table style="margin-top:10px"><thead><tr><th>Đã cắt theo size (so với đơn hàng)</th>${S.sizes.map(s=>`<th>${escHtml(s)}</th>`).join('')}</tr></thead><tbody>${L.map(o=>sz(o,false)).join('')}${L.length>1?sz(T,true):''}</tbody></table></div>
  <div class="note">Tổng hợp theo màu vải, cộng tất cả PO và các lần cắt của màu đó. ĐM hạch toán = vải bàn cắt ÷ đơn hàng Q (đã gồm cắt thêm %, không gồm dự phòng đã trừ bù). ĐMsx = ĐM hạch toán + ĐM ngoài; Fsx = ĐMsx × Q. Kết luận chính dựa trên vải thực về (V) nếu có nhập, hoặc theo ĐM khách × Q nếu chỉ có ĐM khách: THIẾU VẢI khi vượt nguồn vải; ĐỦ khi dư 0%–${fmt(ovrPct,2)}%; DƯ NHIỀU khi dư &gt; ${fmt(ovrPct,2)}% (ô trống là chưa nhập; dấu - là không áp dụng hoặc chưa đủ dữ liệu). Dấu * nghĩa là còn sơ đồ chưa nhập dài nên vải chưa đủ.</div>`}
 
 /* ---------- Xuất Excel ---------- */
@@ -879,6 +1080,73 @@ async function exportXlsx(kind,scope){const msg=t=>{$('#xmsg').textContent=t};
  catch(e){const c=e&&e.code;msg(c=='declined'?'Bạn đã hủy lưu file.':c=='host_unavailable'?'Ứng dụng này không lưu được file. Hãy mở trang trên trình duyệt hoặc máy tính.':c=='rate_limited'?'Đang có hộp thoại lưu khác, hãy thử lại sau ít giây.':'Không xuất được file: '+((e&&e.message)||c||'lỗi không rõ'))}}
 
 
+/* ---------- Tải nhanh báo cáo / phiếu cắt từ danh sách mã hàng: chọn nguyên liệu, chỉ tải file, không mở mã hàng ---------- */
+let QX=null;
+function qxHasData(m){return !!(m&&m.blocks&&m.blocks.some(b=>b.m&&b.m.length))}
+async function qxFetchState(cid,oid){
+ let st=null;
+ if(cid===ACTIVE_CUST_ID&&oid===ACTIVE_ORDER_ID)st=S;
+ else{
+  let raw=null;
+  if(!FB_USER){const o=ordersOf(cid).find(x=>x.id===oid);if(o)raw=typeof o.state==='string'?JSON.parse(o.state):o.state}
+  else if(window.HTBC_FB){const o=await window.HTBC_FB.getOrder(cid,oid);if(o)raw=JSON.parse(o.state)}
+  st=raw?normalizeS(raw):null;
+  if(st){st.meta=st.meta||{code:'',buyer:'',by:''};const c=CUSTOMERS.find(x=>x.id===cid);if(!String(st.meta.buyer||'').trim()&&c&&c.name)st.meta.buyer=String(c.name).trim()}
+ }
+ return st;
+}
+function qxEnsureModal(){
+ let m=$('#qxModal');if(m)return m;
+ m=document.createElement('div');m.className='mdl topmost';m.id='qxModal';m.hidden=true;
+ m.innerHTML='<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="qxTitle" style="text-align:left"><h3 id="qxTitle"></h3><p id="qxSub"></p><div id="qxList" style="display:flex;flex-direction:column;gap:6px;margin:0 0 14px;max-height:50vh;overflow:auto"></div><div class="mut" id="qxMsg" style="margin:0 0 10px;min-height:1.2em"></div><div class="mbt"><button type="button" id="qxCancel">Đóng</button><button type="button" class="p" id="qxGo">Tải về</button></div></div>';
+ document.body.appendChild(m);
+ m.addEventListener('click',e=>{if(e.target===m||e.target.id==='qxCancel')closeQx();else if(e.target.id==='qxGo')qxRun()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&QX&&!$('#qxModal').hidden){e.stopPropagation();closeQx()}},true);
+ return m;
+}
+function closeQx(){QX=null;const m=$('#qxModal');if(m)m.hidden=true}
+async function openQuickExport(cid,oid,kind){
+ let st=null;
+ try{st=await qxFetchState(cid,oid)}catch(e){st=null}
+ if(!st){showNotice('Không tải được mã hàng','Không đọc được dữ liệu mã hàng này. Hãy thử lại sau.');return}
+ if(!st.mats.some(qxHasData)){showNotice('Chưa có hạch toán để xuất','Mã hàng này chưa có sơ đồ hạch toán nào. Hãy mở mã hàng, nhập KHSX và bấm Auto trước khi xuất Excel.');return}
+ QX={cid,oid,kind,st};
+ const m=qxEnsureModal(),isRep=kind==='rep';
+ $('#qxTitle').textContent=isRep?'Tải báo cáo hạch toán (Excel)':'Tải phiếu cắt để in (Excel)';
+ $('#qxSub').textContent='Mã hàng '+(String(st.meta.code||'').trim()||'(chưa đặt mã)')+'. Chọn nguyên liệu cần tải, chỉ tải file về máy, không mở mã hàng.';
+ const list=$('#qxList');list.textContent='';
+ const mk=(val,text,dis,checked)=>{const l=document.createElement('label');l.style.cssText='display:flex;align-items:center;gap:8px;cursor:'+(dis?'not-allowed':'pointer')+';opacity:'+(dis?'.55':'1');const i=document.createElement('input');i.type='radio';i.name='qxm';i.value=val;i.disabled=!!dis;i.checked=!!checked;i.style.margin='0';const s=document.createElement('span');s.textContent=text;l.append(i,s);list.appendChild(l)};
+ const withData=st.mats.filter(qxHasData).length;
+ mk('all','Tất cả nguyên liệu ('+withData+')',false,true);
+ st.mats.forEach((mt,i)=>mk(String(i),String(mt.name||'Nguyên liệu '+(i+1))+(qxHasData(mt)?'':' (chưa có hạch toán)'),!qxHasData(mt),false));
+ $('#qxMsg').textContent='';$('#qxGo').disabled=false;m.hidden=false;
+ setTimeout(()=>{try{$('#qxGo').focus()}catch(e){}},0);
+}
+async function qxRun(){
+ if(!QX)return;const q=QX,msg=t=>{const el=$('#qxMsg');if(el)el.textContent=t},go=$('#qxGo');
+ const sel=document.querySelector('#qxList input[name=qxm]:checked');if(!sel){msg('Hãy chọn nguyên liệu.');return}
+ const mats=sel.value==='all'?q.st.mats.filter(qxHasData):[q.st.mats[+sel.value]].filter(qxHasData);
+ if(!mats.length){msg('Nguyên liệu này chưa có hạch toán.');return}
+ go.disabled=true;
+ try{
+  msg('Đang tạo file...');await loadX();
+  let dl=null;try{dl=(typeof claude!=='undefined'&&claude&&claude.use)?await claude.use('downloads'):null}catch(e){dl=null}
+  if(!dl)dl={save:async({filename,data})=>{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},1500)}};
+  const keepS=S,keepSel=SEL;let wb;
+  try{
+   /* dùng tạm dữ liệu mã hàng được chọn để dựng file, xong trả lại mã hàng đang mở (không đổi giao diện) */
+   S=q.st;SEL={};
+   wb=new ExcelJS.Workbook();wb.creator=S.meta.by||'Hạch toán bàn cắt';wb.created=new Date();
+   if(q.kind==='rep'){sheetSummary(wb,mats);mats.forEach(m=>sheetReport(wb,m))}else mats.forEach(m=>sheetCut(wb,m));
+  }finally{S=keepS;SEL=keepSel}
+  const buf=await wb.xlsx.writeBuffer(),d=new Date(),ds=''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  const code=String(q.st.meta.code||'ma-hang').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'ma-hang',name=`${q.kind==='cut'?'Phieu-cat':'Hach-toan'}-${code}-${ds}.xlsx`;
+  await dl.save({filename:name,data:new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})});
+  msg('Đã lưu '+name);
+ }catch(e){const c=e&&e.code;msg(c=='declined'?'Bạn đã hủy lưu file.':c=='host_unavailable'?'Ứng dụng này không lưu được file. Hãy mở trang trên trình duyệt hoặc máy tính.':c=='rate_limited'?'Đang có hộp thoại lưu khác, hãy thử lại sau ít giây.':'Không xuất được file: '+((e&&e.message)||c||'lỗi không rõ'))}
+ finally{go.disabled=false}
+}
+
 /* ---------- Giao diện ---------- */
 let PENDING_FOCUS=null,PENDING_FOCUS_SELECT=false;
 const cssEsc=v=>typeof CSS!=='undefined'&&CSS.escape?CSS.escape(String(v)):String(v).replace(/["\\]/g,'\\$&');
@@ -950,31 +1218,33 @@ function render(){
  const curFocus=PENDING_FOCUS||getFocusDesc(document.activeElement);
  const curSelAll=PENDING_FOCUS?PENDING_FOCUS_SELECT:false;
  PENDING_FOCUS=null;PENDING_FOCUS_SELECT=false;
- S.meta=S.meta||{code:'',by:'',buyer:''};reconcile();const mat=cm(),P=mat.p,n=S.sizes.length,first=S.cur==0,sm=x=>x.reduce((p,q)=>p+q,0),esc=s=>String(s??'').replace(/"/g,'&quot;');
- $('#tabs').innerHTML=S.mats.map((m,i)=>`<button class="tab${i==S.cur?' on':''}" data-tab="${i}">${esc(m.name)}</button>`).join('')+`<button data-copymat="1" type="button" title="Sao chép nguyên liệu đang chọn để làm phương án đối chiếu">Sao chép</button><button data-addmat="1" type="button">+ Nguyên liệu</button>`;
- $('#par').innerHTML=`<label>Tên nguyên liệu<input data-mname="1" value="${esc(mat.name)}" style="width:150px;text-align:left"></label>`+PL.map(([k,l])=>`<label>${l}<input type="number" min="0" step="any" data-p="${k}" value="${P[k]}"></label>`).join('')+(first?'':`<button data-delmat="1" style="align-self:end">Xóa nguyên liệu này</button>`);
- $('#khsx').innerHTML=`<table><tr><th>Chọn</th><th>PO / đợt xuất</th><th>Màu SP</th>${first?'':`<th>Màu ${esc(mat.name)}</th>`}${S.sizes.map((s,i)=>`<th><input data-s="${i}" value="${esc(s)}"></th>`).join('')}<th>Tổng</th><th>Lần cắt</th><th></th></tr>`+
+ S.meta=S.meta||{code:'',by:'',buyer:''};reconcile();const mat=cm(),P=mat.p,n=S.sizes.length,first=S.cur==0,sm=x=>x.reduce((p,q)=>p+q,0);
+ $('#tabs').innerHTML=S.mats.map((m,i)=>`<button class="tab${i==S.cur?' on':''}" data-tab="${i}">${escHtml(m.name)}</button>`).join('')+`<button data-copymat="1" type="button" title="Sao chép nguyên liệu đang chọn để làm phương án đối chiếu">Sao chép</button><button data-addmat="1" type="button">+ Nguyên liệu</button>`;
+ const pv=validateMatParams(P);
+ $('#par').innerHTML=`<label>Tên nguyên liệu<input data-mname="1" value="${escHtml(mat.name)}" style="width:150px;text-align:left"></label>`+PL.map(([k,l])=>{const meta=PAR_META[k];const minAttr=meta?meta.min:0;const maxAttr=meta&&meta.max!=null?` max="${meta.max}"`:'';const stepAttr=meta?meta.step:'any';const errMsg=pv.errorsByKey[k]||'';return`<label>${l}<input type="number" min="${minAttr}"${maxAttr} step="${stepAttr}" data-p="${k}" class="${errMsg?'in-bad':''}" value="${escHtml(P[k])}"><span class="par-ferr" data-perr="${k}"${errMsg?'':' hidden'}>${escHtml(errMsg)}</span></label>`}).join('')+(first?'':`<button data-delmat="1" style="align-self:end">Xóa nguyên liệu này</button>`)+`<div class="par-errbar" id="parErr"${pv.list.length?'':' hidden'}>${pv.list.length?escHtml(pv.list.join(' · ')):''}</div>`;
+ $('#khsx').innerHTML=`<table><tr><th>Chọn</th><th>PO / đợt xuất</th><th>Màu SP</th>${first?'':`<th>Màu ${escHtml(mat.name)}</th>`}${S.sizes.map((s,i)=>`<th><input data-s="${i}" value="${escHtml(s)}"></th>`).join('')}<th>Tổng</th><th>Lần cắt</th><th></th></tr>`+
  S.plan.map(l=>{const b=mat.blocks.find(x=>x.lines.includes(l.id)),ch=b?chainOf(mat,b):[],gi=(ch.length>1||(b&&b.lines.length>1))?`lần cắt ${ch.indexOf(b)+1}/${ch.length}${b.lines.length>1?' · gộp '+b.lines.length+' đợt':''}`:'–';
-  return`<tr><td><input type="checkbox" data-sel="${l.id}" ${SEL[l.id]?'checked':''} aria-label="Chọn dòng"></td><td class="t"><input data-l="${l.id}" data-f="po" value="${esc(l.po)}"></td><td class="t"><input data-l="${l.id}" data-f="color" value="${esc(l.color)}"></td>${first?'':`<td class="t"><input data-mc="${l.id}" value="${esc(mat.mc[l.id]??'')}" placeholder="${esc(l.color)}"></td>`}${S.sizes.map((_,i)=>`<td><input type="number" min="0" data-l="${l.id}" data-q="${i}" value="${l.q[i]||''}"></td>`).join('')}<td><b>${fmt(l.q.slice(0,n).reduce((x,y)=>x+(+y||0),0),0)}</b></td><td>${gi}</td><td class="nw"><button data-mv="${l.id}:-1" aria-label="Chuyển lên" title="Chuyển lên"${S.plan[0]===l?" disabled":""}>▲</button><button data-mv="${l.id}:1" aria-label="Chuyển xuống" title="Chuyển xuống"${S.plan[S.plan.length-1]===l?" disabled":""}>▼</button> <button data-delline="${l.id}" aria-label="Xóa dòng">Xóa</button></td></tr>`}).join('')+'</table>';
+  const lid=escHtml(l.id);
+  return`<tr><td><input type="checkbox" data-sel="${lid}" ${SEL[l.id]?'checked':''} aria-label="Chọn dòng"></td><td class="t"><input data-l="${lid}" data-f="po" value="${escHtml(l.po)}"></td><td class="t"><input data-l="${lid}" data-f="color" value="${escHtml(l.color)}"></td>${first?'':`<td class="t"><input data-mc="${lid}" value="${escHtml(mat.mc[l.id]??'')}" placeholder="${escHtml(l.color)}"></td>`}${S.sizes.map((_,i)=>`<td><input type="number" min="0" data-l="${lid}" data-q="${i}" value="${escHtml(l.q[i]||'')}"></td>`).join('')}<td><b>${fmt(l.q.slice(0,n).reduce((x,y)=>x+(+y||0),0),0)}</b></td><td>${gi}</td><td class="nw"><button data-mv="${lid}:-1" aria-label="Chuyển lên" title="Chuyển lên"${S.plan[0]===l?" disabled":""}>▲</button><button data-mv="${lid}:1" aria-label="Chuyển xuống" title="Chuyển xuống"${S.plan[S.plan.length-1]===l?" disabled":""}>▼</button> <button data-delline="${lid}" aria-label="Xóa dòng">Xóa</button></td></tr>`}).join('')+'</table>';
  $('#gmsg').textContent=MSG;$('#mcode').value=S.meta.code||'';$('#mbuyer').value=S.meta.buyer||'';$('#mby').value=S.meta.by||'';
  $('#hdtl').textContent='Hạch toán · '+mat.name;
- const txt=r=>r.map((v,i)=>v?`${S.sizes[i]}/${v}`:'').filter(Boolean).join('; ');
- let lastKey=null,gi=-1;$('#jobs').innerHTML=mat.blocks.map(b=>{const c=calc(mat,b),id=b.id,l=c.l;const kx=ckey(mat,l),nw=kx!==lastKey;if(nw)gi++;const ttl=nw?`${gi?'</div>':''}<div class="cg g${gi%2}"><div class="gt"><span class="sw"></span>Màu vải ${esc(mcOf(mat,l))} · ${c.cnt>1?`${c.cnt} lần cắt, dự phòng ở lần cắt 1, trừ bù ở lần cắt ${c.cnt}`:'1 lần cắt'}</div>`:'';lastKey=kx;
+ const txt=r=>r.map((v,i)=>v?`${escHtml(S.sizes[i])}/${fmt(v,0)}`:'').filter(Boolean).join('; ');
+ let lastKey=null,gi=-1;$('#jobs').innerHTML=mat.blocks.map(b=>{const c=calc(mat,b),id=escHtml(b.id),l=c.l;const kx=ckey(mat,l),nw=kx!==lastKey;if(nw)gi++;const ttl=nw?`${gi?'</div>':''}<div class="cg g${gi%2}"><div class="gt"><span class="sw"></span>Màu vải ${escHtml(mcOf(mat,l))} · ${c.cnt>1?`${c.cnt} lần cắt, dự phòng ở lần cắt 1, trừ bù ở lần cắt ${c.cnt}`:'1 lần cắt'}</div>`:'';lastKey=kx;
   const lab=c.lines.map(x=>x.po).join(' + ')+' · '+[...new Set(c.lines.map(x=>mcOf(mat,x)))].join(' + ');
-  const al=b.alt,r0=prevPatterns(mat,b).length>0,nav=al&&al.list.length>1?`<button data-prev="${id}" aria-label="Phương án trước">‹</button><span class="mut">PA ${al.i+1}/${al.list.length}</span><button data-auto="${id}" aria-label="Phương án sau">›</button>`:'';
+  const al=b.alt,nav=al&&al.list.length>1?`<button data-prev="${id}" aria-label="Phương án trước"${AUTO_BUSY?' disabled':''}>‹</button><span class="mut">PA ${al.i+1}/${al.list.length}</span><button data-auto="${id}" aria-label="Phương án sau"${AUTO_BUSY?' disabled':''}>›</button>`:'';
   const chip=(c.cnt>1?`<span class="chip">lần cắt ${c.idx+1}/${c.cnt}</span>`:'')+(c.lines.length>1?`<span class="chip">gộp ${c.lines.length} đợt</span>`:'');
-  const hd=`<div class="hd"><b>${esc(lab)}</b>${chip}<span class="mut">Cần cắt ${fmt(c.qty,0)} con</span>${c.first?`<label class="ck"><input type="checkbox" data-bufon="${id}" ${c.use?'checked':''}> Dự phòng</label>`:''}<span class="sp"></span>${nav}<button class="p" data-auto="${id}">Auto</button><button data-addm="${id}">Thêm sơ đồ</button><button data-clr="${id}">Xóa sơ đồ</button>${b.lines.length>1?`<button data-split="${id}">Tách</button>`:''}</div>`;
-  const body=b.m.map((m,k)=>{const R=c.rows[k];return`<tr class="mk"><td class="tx"><b>${k+1}.</b> ${txt(R.r)||'<span class="mut">chưa có tỷ lệ</span>'}${m.ru?' <span class="chip" title="Dùng lại tỷ lệ và sơ đồ của đợt trước">dùng lại</span>':''}</td><td class="ly"><input type="number" min="0" data-b="${id}" data-m="${k}" data-lf value="${R.L}" class="${m.lf!=null?'lock':''}"></td><td><input type="number" min="0" step="any" data-b="${id}" data-m="${k}" data-len value="${m.len||''}" placeholder="m"></td>${S.sizes.map((_,i)=>`<td><input type="number" min="0" data-b="${id}" data-m="${k}" data-r="${i}" class="${m.lock?'lock':'auto'}" value="${R.r[i]||''}"></td>`).join('')+(gi>=0?'</div>':'')}<td>${fmt(R.pcs,0)}</td><td>${R.sr}</td><td>${R.tab}</td><td>${R.fab?fmt(R.fab):''}</td><td><button data-am="${id}:${k}" title="Auto riêng dòng này">Auto</button> <button data-dm="${id}:${k}" aria-label="Xóa sơ đồ">×</button></td></tr><tr class="rm"><td class="tx">Còn lại sau sơ đồ ${k+1}</td><td></td><td></td>${R.after.map((x,i)=>`<td>${c.need[i]?(x>0?fmt(x,0):'·'):''}</td>`).join('')}<td>${fmt(sm(R.after),0)}</td><td colspan="4"></td></tr>`}).join('');
+  const hd=`<div class="hd"><b>${escHtml(lab)}</b>${chip}<span class="mut">Cần cắt ${fmt(c.qty,0)} con</span>${c.first?`<label class="ck"><input type="checkbox" data-bufon="${id}" ${c.use?'checked':''}> Dự phòng</label>`:''}<span class="sp"></span>${nav}<button class="p" data-auto="${id}"${AUTO_BUSY?' disabled':''}>${AUTO_BUSY&&AUTO_BUSY_BLOCK===b.id?'Đang tính…':'Auto'}</button><button data-addm="${id}">Thêm sơ đồ</button><button data-clr="${id}">Xóa sơ đồ</button>${b.lines.length>1?`<button data-split="${id}">Tách</button>`:''}</div>`;
+  const body=b.m.map((m,k)=>{const R=c.rows[k];return`<tr class="mk"><td class="tx"><b>${k+1}.</b> ${txt(R.r)||'<span class="mut">chưa có tỷ lệ</span>'}${m.ru?' <span class="chip" title="Dùng lại tỷ lệ và sơ đồ của đợt trước">dùng lại</span>':''}</td><td class="ly"><input type="number" min="0" data-b="${id}" data-m="${k}" data-lf value="${escHtml(R.L)}" class="${m.lf!=null?'lock':''}"></td><td><input type="number" min="0" step="any" data-b="${id}" data-m="${k}" data-len value="${escHtml(m.len||'')}" placeholder="m"></td>${S.sizes.map((_,i)=>`<td><input type="number" min="0" data-b="${id}" data-m="${k}" data-r="${i}" class="${m.lock?'lock':'auto'}" value="${escHtml(R.r[i]||'')}"></td>`).join('')+(gi>=0?'</div>':'')}<td>${fmt(R.pcs,0)}</td><td>${R.sr}</td><td>${R.tab}</td><td>${R.fab?fmt(R.fab):''}</td><td><button data-am="${id}:${k}" title="Auto riêng dòng này"${AUTO_BUSY?' disabled':''}>${AUTO_BUSY&&AUTO_BUSY_ROW===`${b.id}:${k}`?'Đang tính…':'Auto'}</button> <button data-dm="${id}:${k}" aria-label="Xóa sơ đồ">×</button></td></tr><tr class="rm"><td class="tx">Còn lại sau sơ đồ ${k+1}</td><td></td><td></td>${R.after.map((x,i)=>`<td>${c.need[i]?(x>0?fmt(x,0):'·'):''}</td>`).join('')}<td>${fmt(sm(R.after),0)}</td><td colspan="4"></td></tr>`}).join('');
   const bal=S.sizes.map((_,i)=>{const d=c.cut[i]-c.need[i];return`<td class="${d==0?'ok':(d<0?'bad':'')}">${c.need[i]?(d==0?'OK':(d>0?'+':'')+d):''}</td>`}).join('');
-  const bufRow=c.use?`<tr class="bf"><td class="tx">Dự phòng (+) theo quy tắc, sửa được${c.capd.some(Boolean)?` <span class="bad">⚠ size ${S.sizes.filter((_,i)=>c.capd[i]).map(esc).join(", ")}: dự phòng vượt tổng số lượng các lần cắt sau nên đã giảm cho bằng</span>`:""}</td><td></td><td></td>${S.sizes.map((_,i)=>`<td>${c.real[i]?`<input type="number" min="0" data-b="${id}" data-bo="${i}" value="${b.bufOv&&b.bufOv[i]!=null&&b.bufOv[i]!==''?b.bufOv[i]:''}" placeholder="${c.rule[i]}">`:''}</td>`).join('')}<td>${fmt(sm(c.buf),0)}</td><td colspan="4"></td></tr>`:'';
+  const bufRow=c.use?`<tr class="bf"><td class="tx">Dự phòng (+) theo quy tắc, sửa được${c.capd.some(Boolean)?` <span class="bad">⚠ size ${S.sizes.filter((_,i)=>c.capd[i]).map(escHtml).join(", ")}: dự phòng vượt tổng số lượng các lần cắt sau nên đã giảm cho bằng</span>`:""}</td><td></td><td></td>${S.sizes.map((_,i)=>`<td>${c.real[i]?`<input type="number" min="0" data-b="${id}" data-bo="${i}" value="${b.bufOv&&b.bufOv[i]!=null&&b.bufOv[i]!==''?escHtml(b.bufOv[i]):''}" placeholder="${escHtml(c.rule[i])}">`:''}</td>`).join('')}<td>${fmt(sm(c.buf),0)}</td><td colspan="4"></td></tr>`:'';
   const adjRow=!c.first&&c.adj.some(x=>x)?`<tr class="bf"><td class="tx">Trừ bù dự phòng ${c.last?'(đợt cuối) theo số đã cắt các đợt trước':'(dự phòng lớn hơn đợt cuối nên trừ lùi sang đợt này)'}</td><td></td><td></td>${c.adj.map(x=>`<td class="${x<0?'bad':''}">${x?(x>0?'−'+fmt(x,0):'+'+fmt(-x,0)):''}</td>`).join('')}<td>${fmt(sm(c.adj),0)}</td><td colspan="4"></td></tr>`:'';
-  const allocH=c.alloc?`<div class="sc"><table style="margin-top:10px"><thead><tr><th>Phân bổ về từng PO (từ trên xuống; dự phòng vào đợt đầu, dư dồn đợt cuối)</th>${S.sizes.map(s=>`<th>${esc(s)}</th>`).join('')}<th>Tổng</th><th>Vải (m)</th></tr></thead><tbody>${c.alloc.map(x=>`<tr><td class="tx">${esc(x.l.po)} · ${esc(mcOf(mat,x.l))}</td>${x.a.map((v,i)=>{const d=v-x.base[i];return`<td class="${v<x.tg[i]?'bad':''}">${x.base[i]||v?fmt(v,0)+(d>0?` <span class="ok">(+${d})</span>`:(d<0?` <span class="mut">(${d})</span>`:'')):''}</td>`}).join('')}<td><b>${fmt(x.pcs,0)}</b></td><td>${x.fab?fmt(x.fab):''}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return`${ttl}<div class="box">${hd}<div class="sc"><table><thead><tr><th>Sơ đồ (tỉ lệ)</th><th>Lớp</th><th>Dài sơ đồ (m)</th>${S.sizes.map(s=>`<th>${esc(s)}</th>`).join('')}<th>Tổng con</th><th>Tỷ lệ</th><th>Bàn</th><th>Vải cần (m)</th><th></th></tr></thead><tbody>
+  const allocH=c.alloc?`<div class="sc"><table style="margin-top:10px"><thead><tr><th>Phân bổ về từng PO (từ trên xuống; dự phòng vào đợt đầu, dư dồn đợt cuối)</th>${S.sizes.map(s=>`<th>${escHtml(s)}</th>`).join('')}<th>Tổng</th><th>Vải (m)</th></tr></thead><tbody>${c.alloc.map(x=>`<tr><td class="tx">${escHtml(x.l.po)} · ${escHtml(mcOf(mat,x.l))}</td>${x.a.map((v,i)=>{const d=v-x.base[i];return`<td class="${v<x.tg[i]?'bad':''}">${x.base[i]||v?fmt(v,0)+(d>0?` <span class="ok">(+${d})</span>`:(d<0?` <span class="mut">(${d})</span>`:'')):''}</td>`}).join('')}<td><b>${fmt(x.pcs,0)}</b></td><td>${x.fab?fmt(x.fab):''}</td></tr>`).join('')}</tbody></table></div>`:'';
+  return`${ttl}<div class="box">${hd}<div class="sc"><table><thead><tr><th>Sơ đồ (tỉ lệ)</th><th>Lớp</th><th>Dài sơ đồ (m)</th>${S.sizes.map(s=>`<th>${escHtml(s)}</th>`).join('')}<th>Tổng con</th><th>Tỷ lệ</th><th>Bàn</th><th>Vải cần (m)</th><th></th></tr></thead><tbody>
   <tr class="sm"><td class="tx">Đơn hàng${P.extra?` (+${P.extra}% cắt thêm)`:''}</td><td></td><td></td>${c.need0.map(x=>`<td>${x||''}</td>`).join('')}<td>${fmt(sm(c.need0),0)}</td><td colspan="4"></td></tr>${bufRow}${adjRow}
   <tr class="sm"><td class="tx"><b>Số lượng cần cắt</b></td><td></td><td></td>${c.need.map(x=>`<td><b>${x||''}</b></td>`).join('')}<td><b>${fmt(c.qty,0)}</b></td><td colspan="4"></td></tr>
   ${body||`<tr><td colspan="${n+8}" class="mut">${c.qty==0&&c.idx>0?'Đợt này đã đủ nhờ số dư đã cắt ở đợt trước.':'Chưa có sơ đồ. Bấm Auto hoặc Thêm sơ đồ để nhập tay.'}</td></tr>`}
   </tbody><tfoot><tr><td class="tx">Đã cắt</td><td>${fmt(c.tl,0)}</td><td></td>${c.cut.map((x,i)=>`<td>${c.need[i]?fmt(x,0):''}</td>`).join('')}<td>${fmt(sm(c.cut),0)}</td><td></td><td>${c.tt}</td><td>${c.tv?fmt(c.tv):''}</td><td></td></tr><tr><td class="tx">+/-</td><td></td><td></td>${bal}<td colspan="5"></td></tr></tfoot></table></div>${allocH}
-  <div class="note">${b.note||''}${c.tv&&c.qty?` Định mức (trên số cần cắt): <b>${fmt(c.tv/c.qty,4)} m/con</b>.`:''}${c.rem.some(x=>x>0)?' <span class="bad">Còn thiếu: '+c.rem.map((x,i)=>x?S.sizes[i]+' '+x:'').filter(Boolean).join(', ')+'</span>':''}</div></div>`}).join('');
+  <div class="note">${b.note?escHtml(b.note):''}${c.tv&&c.qty?` Định mức (trên số cần cắt): <b>${fmt(c.tv/c.qty,4)} m/con</b>.`:''}${c.rem.some(x=>x>0)?' <span class="bad">Còn thiếu: '+c.rem.map((x,i)=>x?escHtml(S.sizes[i])+' '+x:'').filter(Boolean).join(', ')+'</span>':''}</div></div>`}).join('');
  $('#sumt').textContent='Tổng hợp · '+mat.name;$('#sum').innerHTML=summary(mat);
  if(curFocus&&curFocus.sel){
   const work=$('#appWorkspace');
@@ -1032,7 +1302,7 @@ document.addEventListener('paste',e=>{
 });
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset,mat=cm();
  if(t.closest&&t.closest('#appWorkspace')&&t.id!=='xscope'&&typeof FB_USER!=='undefined'&&FB_USER&&typeof checkCloudEditAllowed==='function'&&!checkCloudEditAllowed(false)){render();return}
- if(d.p)mat.p[d.p]=+t.value||0;
+ if(d.p){const raw=String(t.value??'').trim();mat.p[d.p]=raw===''?'':(Number.isFinite(Number(raw))?Number(raw):raw)}
  else if(d.mname)mat.name=t.value;
  else if(d.s!==undefined)S.sizes[+d.s]=t.value;
  else if(d.f){lineOf(d.l)[d.f]=t.value}
@@ -1075,11 +1345,11 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
   return;
  }
  else if(d.delmat){if(S.cur>0){const id=mat.id;ask('Xóa nguyên liệu "'+mat.name+'"?','Toàn bộ hạch toán của nguyên liệu này sẽ bị xóa và không khôi phục được.','Xóa','Giữ lại',()=>{const i=S.mats.findIndex(m=>m.id===id);if(i>0){S.mats.splice(i,1);S.cur=0;SEL={}}save();render()})}return}
- else if(d.auto){autoBlock(mat,findB(d.auto),'next')}
- else if(d.prev){autoBlock(mat,findB(d.prev),'prev')}
+ else if(d.auto){runAutoBlockAction(mat,findB(d.auto),'next');return}
+ else if(d.prev){runAutoBlockAction(mat,findB(d.prev),'prev');return}
  else if(d.addm){const b=findB(d.addm);b.m.push({r:S.sizes.map(()=>0),lock:true,len:''});b.alt=null}
  else if(d.clr){const b=findB(d.clr);b.m=[];b.note='';b.alt=null}
- else if(d.am){const[a,k]=d.am.split(':');rowAuto(mat,findB(a),+k)}
+ else if(d.am){const[a,k]=d.am.split(':');runRowAutoAction(mat,findB(a),+k);return}
  else if(d.dm){const[a,k]=d.dm.split(':'),b=findB(a);b.m.splice(+k,1);b.alt=null}
  else if(d.mv){const[id,dr]=d.mv.split(':'),i=S.plan.findIndex(x=>x.id===id),j=i+ +dr;if(i>=0&&j>=0&&j<S.plan.length){[S.plan[i],S.plan[j]]=[S.plan[j],S.plan[i]];save();render()}return}
  else if(d.delline){const id=d.delline,l=lineOf(id);if(l){const has=S.mats.some(m=>m.blocks.some(b=>b.lines.includes(id)&&b.m.length)),mult=S.mats.some(m=>m.blocks.some(b=>b.lines.includes(id)&&b.lines.length>1));
@@ -1088,7 +1358,7 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
  else if(t.id=='pasteKhsx'){openPasteModal();return}
  else if(t.id=='addSize')S.sizes.push('Size');
  else if(t.id=='delSize'&&S.sizes.length>1){S.sizes.pop();S.plan.forEach(l=>l.q.length=S.sizes.length);S.mats.forEach(m=>m.blocks.forEach(b=>b.m.forEach(x=>x.r.length=S.sizes.length)))}
- else if(t.id=='autoAll')mat.blocks.forEach(b=>{b.alt=null;autoBlock(mat,b,'next')});
+ else if(t.id=='autoAll'){runAutoAllAction(mat);return}
  else if(t.id=='xRep'||t.id=='xCut'){exportXlsx(t.id=='xCut'?'cut':'rep',$('#xscope').value);return}
  else if(d.split){const b=findB(d.split);setGroups(mat,mat.blocks.flatMap(x=>x===b?x.lines.map(l=>[l]):[x.lines]))}
  else if(t.id=='gNone')setGroups(mat,S.plan.map(l=>[l.id]));
@@ -1109,14 +1379,16 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
 /* ---------- Tài khoản Google, Chế độ khách, Trang chủ, Firestore & JSON ---------- */
 const GUEST_STORE_KEY='htbc2_guest_v1';
 const LAST_JSON_EXPORT_KEY='htbc_last_json_export_v1';
+function openWinDlModal(){const m=$('#winDlModal');if(!m)return;m.hidden=false;setTimeout(()=>{try{$('#winDlBtn').focus()}catch(e){}},0)}
+function closeWinDlModal(){const m=$('#winDlModal');if(m)m.hidden=true}
 const BACKUP_REMIND_DAYS=14;
 const BACKUP_REMIND_MS=BACKUP_REMIND_DAYS*86400000;
 const GUEST_ORDER_LIMIT=1;
 const ADMIN_EMAIL='aosomi@gmail.com';
 const TRIAL_ORDER_LIMIT=30;
 const DEFAULT_TRIAL_STARTS_AT_MS=Date.parse('2028-01-01T00:00:00+07:00');
-const PUBLIC_STATS_MIN_USERS=5;
-const PUBLIC_STATS_MIN_ORDERS=50;
+const PUBLIC_STATS_MIN_USERS=3;
+const PUBLIC_STATS_MIN_ORDERS=5;
 let FB_USER=null,USER_PROFILE=null,VIEW_MODE='home',CUSTOMERS=[],ORDERS_BY_CUST={},EXPANDED_CUSTS=new Set(),ACTIVE_CUST_ID=null,ACTIVE_ORDER_ID=null;
 let SAVE_STATE='idle',SAVE_MSG='',SAVE_TIMER=null,CLOUD_LOADING=false;
 let HOME_QUERY='',HOME_CUST_FILTER='',HOME_NOTE='',CP_QUERY='',CP_SORT='recent',CP_NOTE='',CO_NEW_CUST_MODE=false,CO_BUSY=false;
@@ -1125,7 +1397,12 @@ let ADMIN_USERS=[],ADMIN_TESTIMONIALS=[],ADMIN_TAB='users',ADMIN_LOADING=false,A
 
 const ordersOf=cid=>ORDERS_BY_CUST[cid]||[];
 const totalOrdersCount=()=>CUSTOMERS.reduce((s,c)=>s+ordersOf(c.id).length,0);
-const escHtml=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const ICO_DUP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const ICO_EDIT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+const ICO_DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
+function orderActionButtons(pair){
+ return `<button class="p" type="button" data-openord="${pair}" title="Mở mã hàng">Mở</button><button type="button" data-qexp="${pair}:rep" title="Chọn nguyên liệu và tải báo cáo hạch toán Excel (không mở mã hàng)">Báo cáo</button><button type="button" data-qexp="${pair}:cut" title="Chọn nguyên liệu và tải phiếu cắt Excel (không mở mã hàng)">Phiếu cắt</button><button class="btn-ico" type="button" data-dupord="${pair}" title="Nhân bản" aria-label="Nhân bản">${ICO_DUP}</button><button class="btn-ico" type="button" data-renord="${pair}" title="Đổi tên" aria-label="Đổi tên">${ICO_EDIT}</button><button class="btn-ico btn-del" type="button" data-delord="${pair}" title="Xóa" aria-label="Xóa">${ICO_DEL}</button>`;
+}
 
 function hlEsc(str,q){
  const raw=String(str??'');if(!q)return escHtml(raw);
@@ -1186,7 +1463,7 @@ function saveGuestStore(){
    ordersOf(c.id).forEach(o=>orders.push({...o,customerId:c.id}));
   });
   localStorage.setItem(GUEST_STORE_KEY,JSON.stringify({customers:CUSTOMERS,orders}));
- }catch(e){console.error(e)}
+ }catch(e){}
 }
 
 function clearGuestStore(){
@@ -1404,7 +1681,7 @@ function syncInputToState(t){
  if(FB_USER&&VIEW_MODE==='editor'&&!checkCloudEditAllowed(true))return false;
  const d=t.dataset,mat=cm();if(!d)return false;
  if(d.meta){S.meta[d.meta]=t.value;return true}
- if(d.p){mat.p[d.p]=+t.value||0;return true}
+ if(d.p){const raw=String(t.value??'').trim();mat.p[d.p]=raw===''?'':(Number.isFinite(Number(raw))?Number(raw):raw);syncParValidationUi(mat.p);return true}
  if(d.mname){mat.name=t.value;return true}
  if(d.s!==undefined){S.sizes[+d.s]=t.value;return true}
  if(d.f){const l=lineOf(d.l);if(l){l[d.f]=t.value;return true}}
@@ -1424,7 +1701,9 @@ document.addEventListener('input',e=>{
  if(e.target&&e.target.id==='cpSearch'){CP_QUERY=e.target.value;renderCPBody();return}
  if(e.target&&e.target.id==='homeSearch'){HOME_QUERY=e.target.value;renderHomeList();return}
  if(e.target&&e.target.id==='admSearch'){ADMIN_QUERY=e.target.value;renderAdminPanel();return}
+ if(e.target&&e.target.id==='testiQuote'){updateTestiCounter();return}
  if(e.target&&(e.target.id==='admActDays'||e.target.id==='admActDate'||e.target.id==='admActGift')){updateAdminActionPreview(e.target.id);return}
+ if(e.target&&(e.target.id==='admTestiWorkshop'||e.target.id==='admTestiPerson')){if(ADMIN_ACT&&!ADMIN_ACT.testiLogo)refreshAdminLogoPreview();return}
  if(syncInputToState(e.target))save();
 });
 
@@ -1433,7 +1712,8 @@ document.addEventListener('change',e=>{
  if(e.target&&e.target.id==='homeCustFilter'){HOME_CUST_FILTER=e.target.value;renderHomeList();return}
  if(e.target&&e.target.id==='admFilter'){ADMIN_FILTER=e.target.value;renderAdminPanel();return}
  if(e.target&&e.target.id==='admSort'){ADMIN_SORT=e.target.value;renderAdminPanel();return}
- if(e.target&&e.target.id==='admActDate'){updateAdminActionPreview('admActDate')}
+ if(e.target&&e.target.id==='admActDate'){updateAdminActionPreview('admActDate');return}
+ if(e.target&&e.target.id==='admTestiLogoFile'){handleAdminLogoFileChange(e.target)}
 });
 
 async function saveCurrentOrderToCloud(){
@@ -1459,7 +1739,6 @@ async function saveCurrentOrderToCloud(){
   renderCloudUI();
   return true;
  }catch(err){
-  console.error(err);
   SAVE_STATE='error';SAVE_MSG='Lỗi lưu dữ liệu';updateSaveBadge();
   return false;
  }
@@ -1539,16 +1818,58 @@ function renderPlanBanner(){
 function renderPublicStatsStrip(){
  const s=PUBLIC_STATS;
  if(s&&(Number(s.users||0)>=PUBLIC_STATS_MIN_USERS||Number(s.orders||0)>PUBLIC_STATS_MIN_ORDERS)){
-  return `<div class="home-pubstats"><span><b>Đã có ${fmt(s.users,0)} người dùng</b> · <b>${fmt(s.orders,0)} đơn đã hạch toán</b></span><span class="mut" style="font-size:12px">Số liệu thực tế từ hệ thống</span></div>`;
+  return `<div class="home-pubstats" id="homePubStats"><span><b>Đã có ${fmt(s.users,0)} người dùng</b> · <b>${fmt(s.orders,0)} đơn đã hạch toán</b></span><span class="mut" style="font-size:12px">Số liệu thực tế từ hệ thống</span></div>`;
  }
- return `<div class="home-pubstats"><span><b>Đang mở dùng miễn phí</b></span></div>`;
+ return `<div class="home-pubstats" id="homePubStats"><span><b>Đang mở dùng miễn phí</b></span></div>`;
 }
 
+function isSafeHttpsUrl(u){
+ const s=String(u||'').trim();
+ return s.length>0&&s.length<=500&&/^https:\/\/[^ ]+$/i.test(s);
+}
+function isSafeLogoDataUrl(u){
+ const s=String(u||'');
+ return s.length>0&&s.length<=60000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s);
+}
+function getInitialChar(name,fallback='X'){
+ const s=String(name||'').trim();
+ return s?s.charAt(0).toUpperCase():fallback;
+}
+function renderAvatarHtml(source,labelName,sizePx=40,altName=''){
+ const ch=escHtml(getInitialChar(labelName,'X'));
+ let imgSrc='';
+ if(source&&typeof source==='object'){
+  if(isSafeLogoDataUrl(source.logo))imgSrc=source.logo;
+  else if(isSafeHttpsUrl(source.photoURL))imgSrc=String(source.photoURL).trim();
+ }else if(isSafeLogoDataUrl(source)){
+  imgSrc=source;
+ }else if(isSafeHttpsUrl(source)){
+  imgSrc=String(source).trim();
+ }
+ const cls=sizePx>=60?'testi-av lg':(sizePx<=30?'testi-av sm':'testi-av');
+ if(imgSrc){
+  const altEsc=escHtml(altName||labelName||'');
+  return `<span class="${cls}"><img src="${escHtml(imgSrc)}" alt="${altEsc}" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove();if(this.parentNode)this.parentNode.classList.add('fb')"><span class="testi-av-ch" aria-hidden="true">${ch}</span></span>`;
+ }
+ return `<span class="${cls} fb" aria-hidden="true"><span class="testi-av-ch">${ch}</span></span>`;
+}
+function renderTestiCard(t){
+ const label=t.person||t.workshop||'X';
+ const av=renderAvatarHtml(t,label,40,t.workshop||'');
+ const meta=`<div class="testi-meta"><b>${escHtml(t.workshop||'')}</b>${t.person?`<span>${escHtml(t.person)}</span>`:''}</div>`;
+ return `<div class="testi-card"><div class="testi-card-hd">${av}${meta}</div><p class="testi-quote">“${escHtml(t.quote||'')}”</p></div>`;
+}
 function renderTestimonialsSection(){
- const list=(Array.isArray(PUBLIC_TESTIMONIALS)?PUBLIC_TESTIMONIALS:[]).filter(t=>t&&t.visible===true&&t.workshop&&t.quote).slice(0,6);
- if(!list.length)return '';
- const cards=list.map(t=>`<div class="testi-card"><p class="testi-quote">“${escHtml(t.quote)}”</p><div class="testi-meta"><b>${escHtml(t.workshop)}</b>${t.person?` · ${escHtml(t.person)}`:''}</div></div>`).join('');
- return `<div class="box testi-box"><div class="hd" style="margin-bottom:10px"><b>Xưởng đang dùng</b></div><div class="testi-grid">${cards}</div></div>`;
+ const list=(Array.isArray(PUBLIC_TESTIMONIALS)?PUBLIC_TESTIMONIALS:[]).filter(t=>t&&t.visible===true&&t.workshop&&t.quote).slice(0,10);
+ const moreBtn=list.length?`<button type="button" id="btnOpenAllTestiModal">Xem thêm</button>`:'';
+ const hd=`<div class="hd" style="margin-bottom:10px"><b>Xưởng đang dùng</b><span class="sp"></span>${moreBtn}<button type="button" class="p" id="btnOpenTestiModal">Viết nhận xét</button></div>`;
+ if(!list.length){
+  return `<div class="box testi-box" id="homeTestiBox">${hd}<div class="testi-empty">Chưa có nhận xét nào. Hãy bấm <b>Viết nhận xét</b> để chia sẻ cảm nhận thực tế từ xưởng của bạn!</div></div>`;
+ }
+ const left=list.slice(0,5),right=list.slice(5,10);
+ const leftHtml=`<div class="testi-col">${left.map(renderTestiCard).join('')}</div>`;
+ const rightHtml=right.length?`<div class="testi-col">${right.map(renderTestiCard).join('')}</div>`:'';
+ return `<div class="box testi-box" id="homeTestiBox">${hd}<div class="testi-cols">${leftHtml}${rightHtml}</div></div>`;
 }
 
 function renderHomeView(){
@@ -1590,7 +1911,7 @@ function renderHomeList(){
   const codeHtml=order.code?hlEsc(order.code,q):'<span class="mut">(Chưa đặt mã hàng)</span>';
   const updTxt=fmtTs(order.updatedAt||order.lastOpenedAt)||'Chưa có ngày cập nhật';
   const openTxt=order.lastOpenedAt&&order.updatedAt&&tsMs(order.lastOpenedAt)>tsMs(order.updatedAt)?' · Mở gần đây: '+fmtTs(order.lastOpenedAt):'';
-  return`<div class="home-item" data-pickord="${pair}"><div class="info"><b>${codeHtml}</b><span>Khách hàng: ${hlEsc(cust.name,q)} · Cập nhật: ${escHtml(updTxt+openTxt)}</span></div><div class="acts"><button class="p" type="button" data-openord="${pair}">Mở</button><button type="button" data-qexp="${pair}:rep" title="Mở mã hàng và xuất báo cáo hạch toán Excel">Xuất báo cáo</button><button type="button" data-qexp="${pair}:cut" title="Mở mã hàng và xuất phiếu cắt để in Excel">Xuất phiếu cắt</button><button type="button" data-dupord="${pair}">Nhân bản</button><button type="button" data-renord="${pair}">Đổi tên</button><button type="button" data-delord="${pair}">Xóa</button></div></div>`;
+  return`<div class="home-item" data-pickord="${pair}"><div class="info"><b>${codeHtml}</b><span>Khách hàng: ${hlEsc(cust.name,q)} · Cập nhật: ${escHtml(updTxt+openTxt)}</span></div><div class="acts">${orderActionButtons(pair)}</div></div>`;
  }).join('')+'</div>';
 }
 
@@ -1696,9 +2017,10 @@ function renderCPBody(){
    const pair=escHtml(c.id+':'+o.id);
    const titleHtml=o.code?hlEsc(o.code,q):'<span class="mut">(Chưa đặt mã hàng)</span>';
    const subRaw=[o.buyer,o.by,fmtTs(o.updatedAt||o.lastOpenedAt)].filter(Boolean).join(' · ')||'Chưa có ngày cập nhật';
-   return`<div class="tree-ord${isCur?' on':''}" data-pickord="${pair}"><div class="info"><b>${titleHtml}${isCur?' <span class="chip">Đang mở</span>':''}</b><span>${hlEsc(subRaw,q)}</span></div><div class="acts"><button class="p" type="button" data-openord="${pair}">Mở</button><button type="button" data-dupord="${pair}">Nhân bản</button><button type="button" data-renord="${pair}">Đổi tên</button><button type="button" data-delord="${pair}">Xóa</button></div></div>`;
+   return`<div class="tree-ord${isCur?' on':''}" data-pickord="${pair}"><div class="info"><b>${titleHtml}${isCur?' <span class="chip">Đang mở</span>':''}</b><span>${hlEsc(subRaw,q)}</span></div><div class="acts">${orderActionButtons(pair)}</div></div>`;
   }).join(''):`<div class="mut" style="padding:4px 8px;font-size:12px">Khách hàng này chưa có mã hàng nào. Bấm "+ Mã hàng" để thêm.</div>`;
-  return`<div class="tree-group"><div class="tree-cust" data-togglecust="${escHtml(c.id)}" aria-expanded="${open?'true':'false'}"><span class="tog" aria-hidden="true">${open?'▾':'▸'}</span><div class="info"><b>${hlEsc(c.name,q)} <span class="chip">${totalCustOrds} mã hàng</span>${hasActive?' <span class="chip">Đang chọn</span>':''}</b><span>${escHtml(fmtTs(c.createdAt))||'Khách hàng'}</span></div><div class="acts"><button class="p" type="button" data-addord="${escHtml(c.id)}">+ Mã hàng</button><button type="button" data-rencust="${escHtml(c.id)}">Đổi tên</button><button type="button" data-delcust="${escHtml(c.id)}">Xóa</button></div></div>${open?`<div class="tree-children">${ordRows}</div>`:''}</div>`;
+  const cidEsc=escHtml(c.id);
+  return`<div class="tree-group"><div class="tree-cust" data-togglecust="${cidEsc}" aria-expanded="${open?'true':'false'}"><span class="tog" aria-hidden="true">${open?'▾':'▸'}</span><div class="info"><b>${hlEsc(c.name,q)} <span class="chip">${totalCustOrds} mã hàng</span>${hasActive?' <span class="chip">Đang chọn</span>':''}</b><span>${escHtml(fmtTs(c.createdAt))||'Khách hàng'}</span></div><div class="acts"><button class="p" type="button" data-addord="${cidEsc}" title="Thêm mã hàng mới cho khách hàng này">+ Mã hàng</button><button class="btn-ico" type="button" data-rencust="${cidEsc}" title="Đổi tên" aria-label="Đổi tên">${ICO_EDIT}</button><button class="btn-ico btn-del" type="button" data-delcust="${cidEsc}" title="Xóa" aria-label="Xóa">${ICO_DEL}</button></div></div>${open?`<div class="tree-children">${ordRows}</div>`:''}</div>`;
  }).join(''):`<div class="mut" style="padding:16px;text-align:center">${q?'Không tìm thấy khách hàng hoặc mã hàng phù hợp.':'Chưa có khách hàng nào. Bấm "+ Tạo khách hàng" để bắt đầu.'}</div>`;
  const statTxt=FB_USER?`${CUSTOMERS.length} khách hàng · ${totalOrders} mã hàng`:`Chế độ Demo · ${CUSTOMERS.length} khách hàng · ${totalOrders}/${GUEST_ORDER_LIMIT} mã hàng`;
  body.innerHTML=`<div class="hd" style="margin:0"><span class="mut">${statTxt}${q?` · khớp ${groups.length} khách hàng`:''}</span><span class="sp"></span>${CP_NOTE?`<span class="ok" style="font-size:12px">${escHtml(CP_NOTE)}</span>`:''}</div>${FB_USER&&CLOUD_LOADING?'<div class="mut">Đang tải dữ liệu từ tài khoản...</div>':''}<div class="tree-list">${treeHtml}</div>`;
@@ -1717,6 +2039,7 @@ function renderCloudUI(){
  const activeCust=CUSTOMERS.find(c=>c.id===ACTIVE_CUST_ID);
  const activeOrder=activeCust?ordersOf(ACTIVE_CUST_ID).find(o=>o.id===ACTIVE_ORDER_ID):null;
  if(VIEW_MODE==='editor'&&activeCust&&activeOrder){
+  if(typeof stopPublicTestimonialsSubscription==='function')stopPublicTestimonialsSubscription();
   home.hidden=true;
   work.hidden=false;
   const ordLabel=activeOrder.code||(S.meta&&S.meta.code)||'';
@@ -1731,6 +2054,7 @@ function renderCloudUI(){
   home.hidden=false;
   work.hidden=true;
   cloud.innerHTML='';
+  if(typeof startPublicTestimonialsSubscription==='function')startPublicTestimonialsSubscription();
   renderHomeView();
  }
  const cp=$('#cpModal');if(cp&&!cp.hidden){
@@ -1808,7 +2132,7 @@ async function openOrderById(customerId,orderId,skipFlush,opts){
    if(idx>=0){
     list[idx]={...list[idx],lastOpenedAt:now,...(hadUpd?{}:{updatedAt:now})};
    }
-   window.HTBC_FB.touchOrderOpened(customerId,ord.id,hadUpd).catch(err=>console.error(err));
+   window.HTBC_FB.touchOrderOpened(customerId,ord.id,hadUpd).catch(()=>{});
   }
   SAVE_STATE='saved';
   SAVE_MSG=checkCloudEditAllowed(true)?(ord.updatedAt?'Cập nhật '+fmtTs(ord.updatedAt):'Đã mở mã hàng'):'Chỉ xem (tài khoản khóa)';
@@ -1817,7 +2141,6 @@ async function openOrderById(customerId,orderId,skipFlush,opts){
   if(!getPlanAccess().isLocked&&((opts&&opts.focusFirstPo)||isKhsxPlanEmpty()))focusFirstPoInput();
   return true;
  }catch(err){
-  console.error(err);
   SAVE_STATE='error';SAVE_MSG='Lỗi mở mã hàng';updateSaveBadge();
   return false;
  }
@@ -1837,19 +2160,263 @@ async function goHomeView(){
  renderCloudUI();
 }
 
+let PUBLIC_STATS_UNSUB=null,PUBLIC_TESTI_UNSUB=null,TESTI_HAS_MINE=false,TESTI_BUSY=false;
+function startPublicStatsSubscription(){
+ if(!window.HTBC_FB||typeof window.HTBC_FB.subscribePublicStats!=='function'||PUBLIC_STATS_UNSUB)return;
+ PUBLIC_STATS_UNSUB=window.HTBC_FB.subscribePublicStats(stats=>{
+  PUBLIC_STATS=stats||null;
+  if(VIEW_MODE==='home'){
+   const el=$('#homePubStats');
+   if(el)el.outerHTML=renderPublicStatsStrip();
+   else renderHomeView();
+  }
+  const am=$('#adminModal');
+  if(am&&!am.hidden&&typeof renderAdminConfigSection==='function')renderAdminConfigSection();
+ });
+}
+function startPublicTestimonialsSubscription(){
+ if(!window.HTBC_FB||typeof window.HTBC_FB.subscribeTestimonials!=='function'||PUBLIC_TESTI_UNSUB)return;
+ PUBLIC_TESTI_UNSUB=window.HTBC_FB.subscribeTestimonials(list=>{
+  PUBLIC_TESTIMONIALS=Array.isArray(list)?list:[];
+  if(VIEW_MODE==='home'){
+   const el=$('#homeTestiBox');
+   if(el)el.outerHTML=renderTestimonialsSection();
+   else renderHomeView();
+  }
+ });
+}
+function stopPublicTestimonialsSubscription(){
+ if(typeof PUBLIC_TESTI_UNSUB==='function'){
+  try{PUBLIC_TESTI_UNSUB()}catch(e){}
+  PUBLIC_TESTI_UNSUB=null;
+ }
+}
+
+function updateTestiCounter(){
+ const q=$('#testiQuote'),c=$('#testiQuoteCount');
+ if(!q||!c)return;
+ const len=String(q.value||'').trim().length;
+ c.textContent=`${len}/600 ký tự (tối thiểu 5)`;
+ c.style.color=len>0&&len<5?'var(--bad)':'var(--mut)';
+}
+function closeTestiModal(){
+ const m=$('#testiModal');if(m)m.hidden=true;
+ TESTI_BUSY=false;
+}
+async function openTestiModal(){
+ if(!FB_USER){
+  await doGoogleSignIn();
+  return;
+ }
+ const m=$('#testiModal');if(!m)return;
+ const prev=$('#testiAvatarPrev'),ws=$('#testiWorkshop'),pr=$('#testiPerson'),qt=$('#testiQuote'),err=$('#testiErr'),delBtn=$('#testiDeleteBtn'),subBtn=$('#testiSubmitBtn'),ttl=$('#testiModalTitle');
+ const label=FB_USER.displayName||FB_USER.email||'Người dùng Google';
+ if(prev){
+  prev.innerHTML=`${renderAvatarHtml(FB_USER.photoURL,label,40)}<div class="testi-prev-info"><b>${escHtml(label)}</b><span>${escHtml(FB_USER.email||'Avatar lấy từ tài khoản Google')}</span></div>`;
+ }
+ TESTI_HAS_MINE=false;
+ if(ttl)ttl.textContent='Viết nhận xét';
+ if(ws)ws.value='';
+ if(pr)pr.value=FB_USER.displayName||'';
+ if(qt)qt.value='';
+ if(err)err.textContent='';
+ if(delBtn)delBtn.hidden=true;
+ if(subBtn){subBtn.disabled=false;subBtn.textContent='Đăng nhận xét'}
+ updateTestiCounter();
+ m.hidden=false;
+ if(window.HTBC_FB&&typeof window.HTBC_FB.getMyTestimonial==='function'){
+  try{
+   const mine=await window.HTBC_FB.getMyTestimonial();
+   if(mine&&!m.hidden){
+    TESTI_HAS_MINE=true;
+    if(ttl)ttl.textContent='Sửa nhận xét của bạn';
+    if(ws&&!ws.value)ws.value=mine.workshop||'';
+    if(pr)pr.value=mine.person||'';
+    if(qt&&!qt.value)qt.value=mine.quote||'';
+    if(delBtn)delBtn.hidden=false;
+    updateTestiCounter();
+   }
+  }catch(e){}
+ }
+ setTimeout(()=>{try{if(ws)ws.focus()}catch(e){}},0);
+}
+async function submitTestiModal(){
+ if(TESTI_BUSY)return;
+ const ws=$('#testiWorkshop'),pr=$('#testiPerson'),qt=$('#testiQuote'),err=$('#testiErr'),subBtn=$('#testiSubmitBtn');
+ if(!ws||!pr||!qt||!err)return;
+ const workshop=String(ws.value||'').trim();
+ const person=String(pr.value||'').trim();
+ const quote=String(qt.value||'').trim();
+ err.textContent='';
+ if(!workshop){err.textContent='Vui lòng nhập Tên xưởng / đơn vị (1–120 ký tự).';ws.focus();return}
+ if(quote.length<5||quote.length>600){err.textContent='Nội dung nhận xét phải có từ 5 đến 600 ký tự.';qt.focus();return}
+ if(!window.HTBC_FB||typeof window.HTBC_FB.submitMyTestimonial!=='function'){
+  err.textContent='Tính năng viết nhận xét cần kết nối mạng và dịch vụ Firebase.';return;
+ }
+ TESTI_BUSY=true;
+ if(subBtn){subBtn.disabled=true;subBtn.textContent='Đang lưu...'}
+ try{
+  await window.HTBC_FB.submitMyTestimonial({workshop,person,quote});
+  closeTestiModal();
+  if(!PUBLIC_TESTI_UNSUB&&typeof window.HTBC_FB.listVisibleTestimonials==='function'){
+   PUBLIC_TESTIMONIALS=await window.HTBC_FB.listVisibleTestimonials();
+   if(VIEW_MODE==='home')renderHomeView();
+  }
+  showNotice('Đăng nhận xét thành công','Cảm ơn bạn đã chia sẻ cảm nhận! Nhận xét của bạn đã được hiển thị trên Trang chủ.');
+ }catch(e){
+  err.textContent='Không thể lưu nhận xét: '+(e&&e.message?e.message:'vui lòng thử lại.');
+ }finally{
+  TESTI_BUSY=false;
+  if(subBtn){subBtn.disabled=false;subBtn.textContent='Đăng nhận xét'}
+ }
+}
+function handleDeleteMyTesti(){
+ if(TESTI_BUSY||!TESTI_HAS_MINE)return;
+ if(!window.HTBC_FB||typeof window.HTBC_FB.deleteMyTestimonial!=='function'){
+  const err=$('#testiErr');if(err)err.textContent='Tính năng xóa nhận xét cần kết nối mạng và dịch vụ Firebase.';
+  return;
+ }
+ ask(
+  'Xóa nhận xét của bạn?',
+  'Nhận xét này sẽ bị xóa vĩnh viễn khỏi mục "Xưởng đang dùng" trên Trang chủ.',
+  'Xóa',
+  'Giữ lại',
+  async()=>{
+   TESTI_BUSY=true;
+   try{
+    await window.HTBC_FB.deleteMyTestimonial();
+    closeTestiModal();
+    if(!PUBLIC_TESTI_UNSUB&&typeof window.HTBC_FB.listVisibleTestimonials==='function'){
+     PUBLIC_TESTIMONIALS=await window.HTBC_FB.listVisibleTestimonials();
+     if(VIEW_MODE==='home')renderHomeView();
+    }
+    showNotice('Đã xóa nhận xét','Nhận xét của bạn đã được xóa.');
+   }catch(e){
+    const err=$('#testiErr');if(err)err.textContent='Lỗi xóa nhận xét: '+(e&&e.message?e.message:'vui lòng thử lại.');
+   }finally{
+    TESTI_BUSY=false;
+   }
+  }
+ );
+}
+
+let ALL_TESTI_ITEMS=[],ALL_TESTI_LOADING=false,ALL_TESTI_DONE=false,ALL_TESTI_OBS=null,ALL_TESTI_REQ_ID=0,ALL_TESTI_SCROLL_BOUND=false;
+function renderAllTestiItemHtml(t){
+ const label=t.person||t.workshop||'X';
+ const av=renderAvatarHtml(t,label,40,t.workshop||'');
+ const dt=fmtDate(t.createdAt);
+ const top=`<div class="alltesti-top">${av}<div class="alltesti-meta"><div class="alltesti-row"><b>${escHtml(t.workshop||'')}</b>${dt?`<span class="alltesti-date">${escHtml(dt)}</span>`:''}</div>${t.person?`<div class="alltesti-rep">${escHtml(t.person)}</div>`:''}</div></div>`;
+ return `<div class="alltesti-item">${top}<p class="testi-quote">“${escHtml(t.quote||'')}”</p></div>`;
+}
+function updateAllTestiStatus(){
+ const st=$('#allTestiStatus');if(!st)return;
+ if(ALL_TESTI_LOADING)st.textContent='Đang tải thêm...';
+ else if(ALL_TESTI_DONE)st.textContent=ALL_TESTI_ITEMS.length?'Đã hiển thị hết nhận xét':'Chưa có nhận xét nào.';
+ else st.textContent='';
+}
+function closeAllTestiModal(){
+ ALL_TESTI_REQ_ID++;
+ if(ALL_TESTI_OBS){try{ALL_TESTI_OBS.disconnect()}catch(e){}ALL_TESTI_OBS=null}
+ ALL_TESTI_LOADING=false;
+ const m=$('#allTestiModal');if(m)m.hidden=true;
+}
+async function loadMoreAllTestimonials(){
+ if(ALL_TESTI_LOADING||ALL_TESTI_DONE)return;
+ const modal=$('#allTestiModal');if(!modal||modal.hidden)return;
+ const reqId=ALL_TESTI_REQ_ID;
+ ALL_TESTI_LOADING=true;
+ updateAllTestiStatus();
+ try{
+  const listEl=$('#allTestiList');
+  const seen=new Set(ALL_TESTI_ITEMS.map(x=>x.id));
+  let added=[];
+  if(window.HTBC_FB&&typeof window.HTBC_FB.listVisibleTestimonialsPage==='function'){
+   const last=ALL_TESTI_ITEMS.length?ALL_TESTI_ITEMS[ALL_TESTI_ITEMS.length-1]:null;
+   const beforeMs=last?tsMs(last.createdAt):null;
+   const page=await window.HTBC_FB.listVisibleTestimonialsPage(20,beforeMs>0?beforeMs:null);
+   if(reqId!==ALL_TESTI_REQ_ID)return;
+   const arr=Array.isArray(page)?page:[];
+   arr.forEach(item=>{
+    if(item&&item.id&&!seen.has(item.id)&&item.visible===true&&item.workshop&&item.quote){
+     seen.add(item.id);
+     ALL_TESTI_ITEMS.push(item);
+     added.push(item);
+    }
+   });
+   if(arr.length<20)ALL_TESTI_DONE=true;
+  }else{
+   const fallback=(Array.isArray(PUBLIC_TESTIMONIALS)?PUBLIC_TESTIMONIALS:[]).filter(t=>t&&t.visible===true&&t.workshop&&t.quote);
+   fallback.forEach((item,idx)=>{
+    const id=item.id||('fb_'+idx);
+    if(!seen.has(id)){
+     seen.add(id);
+     ALL_TESTI_ITEMS.push(item);
+     added.push(item);
+    }
+   });
+   ALL_TESTI_DONE=true;
+  }
+  if(listEl&&added.length){
+   listEl.insertAdjacentHTML('beforeend',added.map(renderAllTestiItemHtml).join(''));
+  }
+ }catch(e){
+  if(reqId!==ALL_TESTI_REQ_ID)return;
+  ALL_TESTI_DONE=true;
+ }finally{
+  if(reqId===ALL_TESTI_REQ_ID){
+   ALL_TESTI_LOADING=false;
+   updateAllTestiStatus();
+  }
+ }
+}
+function openAllTestiModal(){
+ const m=$('#allTestiModal'),body=$('#allTestiBody'),listEl=$('#allTestiList'),sent=$('#allTestiSentinel');
+ if(!m||!body||!listEl)return;
+ if(ALL_TESTI_OBS){try{ALL_TESTI_OBS.disconnect()}catch(e){}ALL_TESTI_OBS=null}
+ ALL_TESTI_REQ_ID++;
+ ALL_TESTI_ITEMS=[];
+ ALL_TESTI_LOADING=false;
+ ALL_TESTI_DONE=false;
+ listEl.innerHTML='';
+ body.scrollTop=0;
+ updateAllTestiStatus();
+ m.hidden=false;
+ if(!ALL_TESTI_SCROLL_BOUND){
+  ALL_TESTI_SCROLL_BOUND=true;
+  body.addEventListener('scroll',()=>{
+   if(!ALL_TESTI_LOADING&&!ALL_TESTI_DONE&&body.scrollTop+body.clientHeight>=body.scrollHeight-80){
+    loadMoreAllTestimonials();
+   }
+  });
+ }
+ if(typeof IntersectionObserver==='function'&&sent){
+  ALL_TESTI_OBS=new IntersectionObserver(entries=>{
+   if(entries.some(en=>en.isIntersecting)&&!ALL_TESTI_LOADING&&!ALL_TESTI_DONE){
+    loadMoreAllTestimonials();
+   }
+  },{root:body,rootMargin:'80px'});
+  ALL_TESTI_OBS.observe(sent);
+ }
+ loadMoreAllTestimonials();
+ setTimeout(()=>{try{$('#allTestiClose').focus()}catch(e){}},0);
+}
+
 async function refreshPublicLandingData(){
  if(!window.HTBC_FB)return;
+ startPublicStatsSubscription();
+ if(VIEW_MODE==='home')startPublicTestimonialsSubscription();
  try{
+  const needStatsFallback=!PUBLIC_STATS_UNSUB||!PUBLIC_STATS;
+  const needTestiFallback=!PUBLIC_TESTI_UNSUB;
   const[stats,testis]=await Promise.all([
-   window.HTBC_FB.getPublicStats(),
-   window.HTBC_FB.listVisibleTestimonials()
+   needStatsFallback&&typeof window.HTBC_FB.getPublicStats==='function'?window.HTBC_FB.getPublicStats():Promise.resolve(PUBLIC_STATS),
+   needTestiFallback&&typeof window.HTBC_FB.listVisibleTestimonials==='function'?window.HTBC_FB.listVisibleTestimonials():Promise.resolve(PUBLIC_TESTIMONIALS)
   ]);
-  PUBLIC_STATS=stats||null;
-  PUBLIC_TESTIMONIALS=Array.isArray(testis)?testis:[];
+  if(needStatsFallback&&stats&&!PUBLIC_STATS)PUBLIC_STATS=stats;
+  else if(!PUBLIC_STATS_UNSUB)PUBLIC_STATS=stats||null;
+  if(needTestiFallback)PUBLIC_TESTIMONIALS=Array.isArray(testis)?testis:[];
   if(VIEW_MODE==='home')renderHomeView();
- }catch(err){
-  console.warn('Không tải được dữ liệu công khai:',err);
- }
+ }catch(err){}
 }
 
 async function refreshCloudData(){
@@ -1869,15 +2436,12 @@ async function refreshCloudData(){
   const existingCount=totalOrdersCount();
   try{
    USER_PROFILE=await window.HTBC_FB.ensureUserProfile(existingCount);
-  }catch(profErr){
-   console.error(profErr);
-  }
+  }catch(profErr){}
   await refreshPublicLandingData();
   CLOUD_LOADING=false;
   SAVE_STATE='idle';SAVE_MSG='';
   renderCloudUI();
  }catch(err){
-  console.error(err);
   CLOUD_LOADING=false;SAVE_STATE='error';SAVE_MSG='Lỗi kết nối Firestore';renderCloudUI();
  }
 }
@@ -1935,7 +2499,6 @@ async function migrateGuestOrdersToCloud(){
     HOME_NOTE=`Đã chuyển ${cnt} mã hàng vào tài khoản.`;
     renderCloudUI();
    }catch(err){
-    console.error(err);
     CLOUD_LOADING=false;
     const handled=await handleOrderCreateError(err);
     if(!handled){HOME_NOTE='Lỗi khi chuyển dữ liệu vào tài khoản.';renderCloudUI()}
@@ -2119,7 +2682,6 @@ async function submitCreateOrderModal(){
     ORDERS_BY_CUST[c.id]=[];
     custId=c.id;custName=c.name;
    }catch(err){
-    console.error(err);
     errEl.textContent='Lỗi tạo khách hàng: '+(err&&err.message?err.message:'không xác định');
     CO_BUSY=false;$('#coSubmit').disabled=false;$('#coSubmit').textContent='Tạo mã hàng';
     return;
@@ -2158,7 +2720,6 @@ async function submitCreateOrderModal(){
   closeControlPanel();
   await openOrderById(custId,created.id,false,{skipTouch:true,focusFirstPo:true});
  }catch(err){
-  console.error(err);
   CO_BUSY=false;$('#coSubmit').disabled=false;$('#coSubmit').textContent='Tạo mã hàng';
   const handled=await handleOrderCreateError(err);
   if(handled){closeCreateOrderModal();return}
@@ -2257,10 +2818,9 @@ async function loadAdminUsers(){
   ADMIN_USERS=Array.isArray(users)?users:[];
   PUBLIC_STATS=stats||null;
   ADMIN_TESTIMONIALS=Array.isArray(testis)?testis:[];
-  PUBLIC_TESTIMONIALS=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).slice(0,6);
+  PUBLIC_TESTIMONIALS=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).slice(0,10);
   if(VIEW_MODE==='home')renderHomeView();
  }catch(err){
-  console.error(err);
   ADMIN_MSG='Lỗi tải dữ liệu quản trị: '+(err&&err.message?err.message:'không xác định');
   ADMIN_MSG_ERR=true;
  }
@@ -2290,13 +2850,14 @@ function renderAdminTestimonialsSection(){
  const wrap=$('#admTestiWrap');if(!wrap)return;
  const visCount=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).length;
  const rows=ADMIN_TESTIMONIALS.length
-  ?`<div class="sc"><table class="adm-table"><thead><tr><th>Xưởng / Đơn vị</th><th>Người đại diện</th><th>Nội dung nhận xét</th><th>Hiển thị</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead><tbody>${ADMIN_TESTIMONIALS.map(t=>{
+  ?`<div class="sc"><table class="adm-table"><thead><tr><th>Avatar</th><th>Xưởng / Đơn vị</th><th>Người đại diện</th><th>Nội dung nhận xét</th><th>Hiển thị</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead><tbody>${ADMIN_TESTIMONIALS.map(t=>{
    const idEsc=escHtml(t.id);
    const vis=t.visible===true;
-   return `<tr><td><b>${escHtml(t.workshop||'')}</b></td><td>${t.person?escHtml(t.person):'<span class="mut">—</span>'}</td><td style="max-width:340px;white-space:pre-line">${escHtml(t.quote||'')}</td><td><span class="st-tag ${vis?'st-ok':'st-warn'}">${vis?'Đang hiện':'Đang ẩn'}</span></td><td>${escHtml(fmtTs(t.createdAt)||'—')}</td><td><div class="adm-acts"><button type="button" data-admtestiedit="${idEsc}">Sửa</button><button type="button" data-admtestitog="${idEsc}">${vis?'Ẩn':'Hiện'}</button><button type="button" class="dg" data-admtestidel="${idEsc}">Xóa</button></div></td></tr>`;
+   const av=renderAvatarHtml(t,t.person||t.workshop||'X',28,t.workshop||'');
+   return `<tr><td>${av}</td><td><b>${escHtml(t.workshop||'')}</b></td><td>${t.person?escHtml(t.person):'<span class="mut">—</span>'}</td><td style="max-width:340px;white-space:pre-line">${escHtml(t.quote||'')}</td><td><span class="st-tag ${vis?'st-ok':'st-warn'}">${vis?'Đang hiện':'Đang ẩn'}</span></td><td>${escHtml(fmtTs(t.createdAt)||'—')}</td><td><div class="adm-acts"><button type="button" data-admtestiedit="${idEsc}">Sửa</button><button type="button" data-admtestitog="${idEsc}">${vis?'Ẩn':'Hiện'}</button><button type="button" class="dg" data-admtestidel="${idEsc}">Xóa</button></div></td></tr>`;
   }).join('')}</tbody></table></div>`
   :'<div class="home-empty"><p>Chưa có nhận xét nào. Bấm "+ Thêm nhận xét" khi có phản hồi thật từ người dùng.</p></div>';
- wrap.innerHTML=`<div class="adm-warn-banner" style="margin-bottom:10px">Chỉ nhập nhận xét thật của người dùng đã đồng ý cho đăng.</div><div class="hd" style="margin-bottom:10px"><span>Tổng <b>${ADMIN_TESTIMONIALS.length}</b> nhận xét · <b>${visCount}</b> đang hiển thị (Trang chủ lấy tối đa 6 nhận xét mới nhất đang bật hiển thị)</span><span class="sp"></span><button type="button" class="p" id="admAddTestiBtn">+ Thêm nhận xét</button></div>${ADMIN_LOADING?'<div class="home-empty"><p>Đang tải danh sách nhận xét...</p></div>':rows}`;
+ wrap.innerHTML=`<div class="adm-warn-banner" style="margin-bottom:10px">Chỉ nhập nhận xét thật của người dùng đã đồng ý cho đăng.</div><div class="hd" style="margin-bottom:10px"><span>Tổng <b>${ADMIN_TESTIMONIALS.length}</b> nhận xét · <b>${visCount}</b> đang hiển thị (Trang chủ lấy tối đa 10 nhận xét mới nhất đang bật hiển thị)</span><span class="sp"></span><button type="button" class="p" id="admAddTestiBtn">+ Thêm nhận xét</button></div>${ADMIN_LOADING?'<div class="home-empty"><p>Đang tải danh sách nhận xét...</p></div>':rows}`;
 }
 
 function renderAdminPanel(){
@@ -2396,6 +2957,97 @@ function updateAdminActionPreview(changedId){
  }
 }
 
+function refreshAdminLogoPreview(){
+ const prev=$('#admTestiLogoPrev'),clr=$('#admTestiLogoClear');
+ if(!prev||!ADMIN_ACT)return;
+ const ws=String($('#admTestiWorkshop')?.value||'').trim();
+ const pr=String($('#admTestiPerson')?.value||'').trim();
+ const label=pr||ws||'X';
+ const logo=isSafeLogoDataUrl(ADMIN_ACT.testiLogo)?ADMIN_ACT.testiLogo:'';
+ prev.innerHTML=renderAvatarHtml(logo,label,64,ws||'Logo xưởng');
+ if(clr)clr.disabled=!logo;
+}
+function readImageFromFile(file){
+ return new Promise((resolve,reject)=>{
+  const fr=new FileReader();
+  fr.onerror=()=>reject(new Error('Không thể đọc file ảnh đã chọn.'));
+  fr.onload=()=>{
+   const img=new Image();
+   img.onerror=()=>reject(new Error('File không phải ảnh hợp lệ hoặc trình duyệt không đọc được.'));
+   img.onload=()=>resolve(img);
+   img.src=String(fr.result||'');
+  };
+  fr.readAsDataURL(file);
+ });
+}
+async function processAdminLogoFile(file){
+ if(!file)return '';
+ if(file.size>5*1024*1024){
+  throw new Error('File ảnh quá lớn (tối đa 5 MB).');
+ }
+ if(file.type&&!/^image\/(png|jpeg|webp)$/i.test(file.type)){
+  throw new Error('Chỉ hỗ trợ ảnh định dạng PNG, JPEG hoặc WEBP.');
+ }
+ const img=await readImageFromFile(file);
+ const w=img.naturalWidth||img.width;
+ const h=img.naturalHeight||img.height;
+ if(!w||!h)throw new Error('Không đọc được kích thước ảnh.');
+ const scale=Math.min(128/w,128/h,1);
+ const dw=Math.max(1,Math.round(w*scale));
+ const dh=Math.max(1,Math.round(h*scale));
+ const cvs=document.createElement('canvas');
+ cvs.width=dw;cvs.height=dh;
+ const ctx=cvs.getContext('2d');
+ if(!ctx)throw new Error('Trình duyệt không hỗ trợ xử lý ảnh.');
+ ctx.imageSmoothingEnabled=true;
+ ctx.imageSmoothingQuality='high';
+ ctx.clearRect(0,0,dw,dh);
+ ctx.drawImage(img,0,0,dw,dh);
+ let dataUrl=cvs.toDataURL('image/png');
+ if(dataUrl.length>45000){
+  const jcvs=document.createElement('canvas');
+  jcvs.width=dw;jcvs.height=dh;
+  const jctx=jcvs.getContext('2d');
+  if(!jctx)throw new Error('Trình duyệt không hỗ trợ nén ảnh JPEG.');
+  jctx.fillStyle='#ffffff';
+  jctx.fillRect(0,0,dw,dh);
+  jctx.imageSmoothingEnabled=true;
+  jctx.imageSmoothingQuality='high';
+  jctx.drawImage(img,0,0,dw,dh);
+  for(const q of[0.9,0.8,0.7,0.6,0.5,0.4,0.3]){
+   dataUrl=jcvs.toDataURL('image/jpeg',q);
+   if(dataUrl.length<=45000)break;
+  }
+ }
+ if(dataUrl.length>45000||!isSafeLogoDataUrl(dataUrl)){
+  throw new Error('Ảnh sau khi thu nhỏ vẫn vượt quá giới hạn 45 KB. Vui lòng chọn ảnh đơn giản hơn.');
+ }
+ return dataUrl;
+}
+async function handleAdminLogoFileChange(input){
+ if(!ADMIN_ACT||(ADMIN_ACT.kind!=='testi_add'&&ADMIN_ACT.kind!=='testi_edit'))return;
+ const file=input&&input.files&&input.files[0];
+ if(!file)return;
+ const errEl=$('#admActErr');if(errEl)errEl.textContent='';
+ const actSnap=ADMIN_ACT;
+ try{
+  const dataUrl=await processAdminLogoFile(file);
+  if(ADMIN_ACT!==actSnap)return;
+  ADMIN_ACT.testiLogo=dataUrl;
+  refreshAdminLogoPreview();
+ }catch(err){
+  if(ADMIN_ACT!==actSnap)return;
+  if(errEl)errEl.textContent=err&&err.message?err.message:'Không xử lý được ảnh logo.';
+  if(input)input.value='';
+ }
+}
+function clearAdminLogo(){
+ if(!ADMIN_ACT||(ADMIN_ACT.kind!=='testi_add'&&ADMIN_ACT.kind!=='testi_edit'))return;
+ ADMIN_ACT.testiLogo='';
+ const inp=$('#admTestiLogoFile');if(inp)inp.value='';
+ const errEl=$('#admActErr');if(errEl)errEl.textContent='';
+ refreshAdminLogoPreview();
+}
 function openAdminActionModal(uid,kind,extraId=''){
  const modal=$('#adminActionModal');if(!modal)return;
  $('#admActErr').textContent='';
@@ -2403,10 +3055,12 @@ function openAdminActionModal(uid,kind,extraId=''){
  if(kind==='testi_add'||kind==='testi_edit'){
   const item=kind==='testi_edit'?ADMIN_TESTIMONIALS.find(x=>x.id===extraId):null;
   if(kind==='testi_edit'&&!item)return;
-  ADMIN_ACT={uid:'',kind,testiId:item?item.id:''};
+  const origLogo=item&&isSafeLogoDataUrl(item.logo)?item.logo:'';
+  ADMIN_ACT={uid:'',kind,testiId:item?item.id:'',testiLogo:origLogo,testiLogoOrig:origLogo};
   $('#admActTitle').textContent=kind==='testi_edit'?'Sửa nhận xét người dùng':'Thêm nhận xét người dùng';
   $('#admActDesc').textContent='Chỉ nhập nhận xét thật của người dùng đã đồng ý cho đăng.';
-  form.innerHTML=`<div class="co-field"><label for="admTestiWorkshop">Tên xưởng / đơn vị <span class="bad">*</span></label><input id="admTestiWorkshop" type="text" maxlength="120" value="${escHtml(item?item.workshop:'')}" placeholder="Ví dụ: Xưởng may Minh Tâm - Nam Định"></div><div class="co-field"><label for="admTestiPerson">Người đại diện (không bắt buộc)</label><input id="admTestiPerson" type="text" maxlength="120" value="${escHtml(item?(item.person||''):'')}" placeholder="Ví dụ: Anh Hùng - Tổ cắt"></div><div class="co-field"><label for="admTestiQuote">Nội dung nhận xét <span class="bad">*</span></label><textarea id="admTestiQuote" rows="4" maxlength="600" style="width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical" placeholder="Nhập nguyên văn phản hồi thật...">${escHtml(item?item.quote:'')}</textarea></div><label class="ck" style="margin-bottom:8px"><input id="admTestiVisible" type="checkbox"${!item||item.visible!==false?' checked':''}> Hiển thị ngoài Trang chủ ("Xưởng đang dùng")</label>`;
+  form.innerHTML=`<div class="co-field"><label for="admTestiWorkshop">Tên xưởng / đơn vị <span class="bad">*</span></label><input id="admTestiWorkshop" type="text" maxlength="120" value="${escHtml(item?item.workshop:'')}" placeholder="Ví dụ: Xưởng may Minh Tâm - Nam Định"></div><div class="co-field"><label for="admTestiPerson">Người đại diện (không bắt buộc)</label><input id="admTestiPerson" type="text" maxlength="120" value="${escHtml(item?(item.person||''):'')}" placeholder="Ví dụ: Anh Hùng - Tổ cắt"></div><div class="co-field"><label for="admTestiLogoFile">Logo xưởng (không bắt buộc)</label><div class="adm-logo-row"><span id="admTestiLogoPrev"></span><div class="adm-logo-ctrl"><div class="adm-logo-btns"><input id="admTestiLogoFile" type="file" accept="image/png,image/jpeg,image/webp"><button type="button" id="admTestiLogoClear">Xóa logo</button></div><span class="mut" style="font-size:11px">Tự động thu nhỏ về tối đa 128×128 px (chỉ lưu nội bộ trong nhận xét này).</span></div></div></div><div class="co-field"><label for="admTestiQuote">Nội dung nhận xét <span class="bad">*</span></label><textarea id="admTestiQuote" rows="4" maxlength="600" style="width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:8px 10px;resize:vertical" placeholder="Nhập nguyên văn phản hồi thật...">${escHtml(item?item.quote:'')}</textarea></div><label class="ck" style="margin-bottom:8px"><input id="admTestiVisible" type="checkbox"${!item||item.visible!==false?' checked':''}> Hiển thị ngoài Trang chủ ("Xưởng đang dùng")</label>`;
+  refreshAdminLogoPreview();
   modal.hidden=false;
   setTimeout(()=>{try{$('#admTestiWorkshop').focus()}catch(e){}},0);
   return;
@@ -2457,7 +3111,6 @@ async function applyAdminPatch(targetUid,patch,successMsg){
   renderAdminPanel();
   showNotice('Cập nhật thành công',successMsg);
  }catch(err){
-  console.error(err);
   const msg='Lỗi cập nhật tài khoản: '+(err&&err.message?err.message:'không xác định');
   ADMIN_MSG=msg;ADMIN_MSG_ERR=true;
   renderAdminPanel();
@@ -2486,7 +3139,6 @@ async function handleSaveTrialStartConfig(ms){
     renderCloudUI();
     showNotice('Đã lưu cấu hình',ADMIN_MSG);
    }catch(err){
-    console.error(err);
     ADMIN_MSG='Lỗi lưu cấu hình: '+(err&&err.message?err.message:'không xác định');ADMIN_MSG_ERR=true;
     renderAdminPanel();
     showNotice('Lưu cấu hình thất bại',ADMIN_MSG);
@@ -2513,7 +3165,6 @@ async function handlePublishPublicStats(){
     if(VIEW_MODE==='home')renderHomeView();
     showNotice('Cập nhật thành công',ADMIN_MSG);
    }catch(err){
-    console.error(err);
     ADMIN_MSG='Lỗi cập nhật số liệu công khai: '+(err&&err.message?err.message:'không xác định');
     ADMIN_MSG_ERR=true;
     renderAdminPanel();
@@ -2527,7 +3178,7 @@ async function handlePublishPublicStats(){
 async function refreshAdminTestimonials(){
  if(!isAdminUser()||!window.HTBC_FB)return;
  ADMIN_TESTIMONIALS=await window.HTBC_FB.listAllTestimonials();
- PUBLIC_TESTIMONIALS=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).slice(0,6);
+ PUBLIC_TESTIMONIALS=ADMIN_TESTIMONIALS.filter(t=>t&&t.visible===true).slice(0,10);
  renderAdminPanel();
  if(VIEW_MODE==='home')renderHomeView();
 }
@@ -2544,6 +3195,10 @@ function submitAdminActionModal(){
   if(!workshop){errEl.textContent='Vui lòng nhập Tên xưởng / đơn vị.';$('#admTestiWorkshop')?.focus();return}
   if(!quote){errEl.textContent='Vui lòng nhập Nội dung nhận xét thật.';$('#admTestiQuote')?.focus();return}
   const isEdit=kind==='testi_edit';
+  const curLogo=ADMIN_ACT.testiLogo||'';
+  const origLogo=ADMIN_ACT.testiLogoOrig||'';
+  const editLogoArg=curLogo!==origLogo?curLogo:undefined;
+  const addLogoArg=curLogo||undefined;
   ask(
    isEdit?'Xác nhận lưu chỉnh sửa nhận xét?':'Xác nhận thêm nhận xét thật?',
    `Xưởng: "${workshop}"${person?` (${person})`:''}\nTrạng thái: ${visible?'Hiển thị trên Trang chủ':'Đang ẩn'}`,
@@ -2552,14 +3207,13 @@ function submitAdminActionModal(){
    async()=>{
     closeAdminActionModal();
     try{
-     if(isEdit)await window.HTBC_FB.adminUpdateTestimonial(testiId,{workshop,person,quote,visible});
-     else await window.HTBC_FB.adminCreateTestimonial({workshop,person,quote,visible});
+     if(isEdit)await window.HTBC_FB.adminUpdateTestimonial(testiId,{workshop,person,quote,visible,logo:editLogoArg});
+     else await window.HTBC_FB.adminCreateTestimonial({workshop,person,quote,visible,logo:addLogoArg});
      ADMIN_MSG=isEdit?`Đã cập nhật nhận xét của "${workshop}".`:`Đã thêm nhận xét của "${workshop}".`;
      ADMIN_MSG_ERR=false;
      await refreshAdminTestimonials();
      showNotice('Thành công',ADMIN_MSG);
     }catch(err){
-     console.error(err);
      ADMIN_MSG='Lỗi lưu nhận xét: '+(err&&err.message?err.message:'không xác định');
      ADMIN_MSG_ERR=true;
      renderAdminPanel();
@@ -2637,7 +3291,6 @@ function handleToggleTestimonial(id){
     ADMIN_MSG=`Đã ${nextVis?'bật hiển thị':'ẩn'} nhận xét của "${item.workshop}".`;ADMIN_MSG_ERR=false;
     await refreshAdminTestimonials();
    }catch(err){
-    console.error(err);
     ADMIN_MSG='Lỗi cập nhật nhận xét: '+(err&&err.message?err.message:'không xác định');ADMIN_MSG_ERR=true;
     renderAdminPanel();
    }
@@ -2659,7 +3312,6 @@ function handleDeleteTestimonial(id){
     ADMIN_MSG=`Đã xóa nhận xét của "${item.workshop}".`;ADMIN_MSG_ERR=false;
     await refreshAdminTestimonials();
    }catch(err){
-    console.error(err);
     ADMIN_MSG='Lỗi xóa nhận xét: '+(err&&err.message?err.message:'không xác định');ADMIN_MSG_ERR=true;
     renderAdminPanel();
    }
@@ -2683,6 +3335,7 @@ document.addEventListener('click',async e=>{
  if(d.admtestiedit){openAdminActionModal('','testi_edit',d.admtestiedit);return}
  if(d.admtestitog){handleToggleTestimonial(d.admtestitog);return}
  if(d.admtestidel){handleDeleteTestimonial(d.admtestidel);return}
+ if(id==='admTestiLogoClear'){clearAdminLogo();return}
  if(id==='admActCancel'||t.id==='adminActionModal'){closeAdminActionModal();return}
  if(id==='admActSubmit'){submitAdminActionModal();return}
  if(d.admpreset&&ADMIN_ACT){
@@ -2719,10 +3372,18 @@ document.addEventListener('click',async e=>{
    $('#coCustSelect').value=c.id;
    $('#coNewCustName').value='';
    renderCreateCustMode();
-  }catch(err){console.error(err);$('#coErr').textContent='Lỗi tạo khách hàng.'}
+  }catch(err){$('#coErr').textContent='Lỗi tạo khách hàng.'}
   return;
  }
  if(id==='coSubmit'){await submitCreateOrderModal();return}
+ if(t.closest&&t.closest('[data-windlopen]')){e.preventDefault();openWinDlModal();return}
+ if(d.windlclose||t.id==='winDlModal'){closeWinDlModal();return}
+ if(id==='btnOpenTestiModal'){await openTestiModal();return}
+ if(id==='btnOpenAllTestiModal'){openAllTestiModal();return}
+ if(d.alltesticlose||t.id==='allTestiModal'){closeAllTestiModal();return}
+ if(d.testiclose||t.id==='testiModal'){closeTestiModal();return}
+ if(id==='testiSubmitBtn'){await submitTestiModal();return}
+ if(id==='testiDeleteBtn'){handleDeleteMyTesti();return}
  if(id==='btnHomeCreate'||id==='btnHomeCreateEmpty'){openCreateOrderModal();return}
  if(id==='btnHomeBackupJson'){exportBackupFromHome();return}
  if(id==='btnBackHome'){await goHomeView();return}
@@ -2738,21 +3399,7 @@ document.addEventListener('click',async e=>{
  }
  if(id==='btnCloudSave'){await saveCurrentOrderToCloud();return}
  if(id==='btnExpJson'){exportJson();return}
- if(d.qexp){
-  e.stopPropagation();
-  const[cid,oid,kind]=d.qexp.split(':');
-  const ok=await openOrderById(cid,oid,false);
-  if(ok){
-   const scope=$('#xscope')?$('#xscope').value:'cur';
-   const mats=scope=='all'?S.mats:[cm()];
-   if(!mats.some(m=>m.blocks.some(b=>b.m.length))){
-    showNotice('Chưa có hạch toán để xuất','Mã hàng này chưa có sơ đồ hạch toán nào. Hãy nhập KHSX và bấm Auto trước khi xuất Excel.');
-   }else{
-    await exportXlsx(kind,scope);
-   }
-  }
-  return;
- }
+ if(d.qexp){e.stopPropagation();const[cid,oid,kind]=d.qexp.split(":");await openQuickExport(cid,oid,kind);return}
  if(id==='btnImpJson'){
   if(FB_USER&&!checkCloudEditAllowed())return;
   if(FB_USER&&(!ACTIVE_ORDER_ID||VIEW_MODE!=='editor')){
@@ -2774,7 +3421,7 @@ document.addEventListener('click',async e=>{
     if(!FB_USER)saveGuestStore();
     CP_NOTE='Đã tạo khách hàng "'+c.name+'"';
     renderCloudUI();
-   }catch(err){console.error(err);SAVE_STATE='error';SAVE_MSG='Lỗi tạo khách hàng';updateSaveBadge()}
+   }catch(err){SAVE_STATE='error';SAVE_MSG='Lỗi tạo khách hàng';updateSaveBadge()}
   });
   return;
  }
@@ -2789,7 +3436,7 @@ document.addEventListener('click',async e=>{
     c.name=name.slice(0,120);
     if(!FB_USER)saveGuestStore();
     CP_NOTE='Đã đổi tên khách hàng';renderCloudUI();
-   }catch(err){console.error(err);SAVE_STATE='error';SAVE_MSG='Lỗi đổi tên khách hàng';updateSaveBadge()}
+   }catch(err){SAVE_STATE='error';SAVE_MSG='Lỗi đổi tên khách hàng';updateSaveBadge()}
   });
   return;
  }
@@ -2810,7 +3457,7 @@ document.addEventListener('click',async e=>{
      S=mkS();SEL={};MSG='';SAVE_STATE='idle';SAVE_MSG='';
     }
     renderCloudUI();
-   }catch(err){console.error(err);SAVE_STATE='error';SAVE_MSG='Lỗi xóa khách hàng';updateSaveBadge()}
+   }catch(err){SAVE_STATE='error';SAVE_MSG='Lỗi xóa khách hàng';updateSaveBadge()}
   });
   return;
  }
@@ -2852,7 +3499,6 @@ document.addEventListener('click',async e=>{
     CP_NOTE='Đã nhân bản thành "'+newCode+'"';
     renderCloudUI();
    }catch(err){
-    console.error(err);
     const handled=await handleOrderCreateError(err);
     if(!handled){SAVE_STATE='error';SAVE_MSG='Lỗi nhân bản mã hàng';updateSaveBadge()}
    }
@@ -2881,7 +3527,7 @@ document.addEventListener('click',async e=>{
     if(!FB_USER)saveGuestStore();
     SAVE_STATE='saved';SAVE_MSG=FB_USER?'Đã đổi tên mã hàng':'Đã lưu trên trình duyệt';HOME_NOTE='Đã đổi tên mã hàng thành "'+code+'"';CP_NOTE='Đã đổi tên mã hàng';
     renderCloudUI();
-   }catch(err){console.error(err);SAVE_STATE='error';SAVE_MSG='Lỗi đổi tên mã hàng';updateSaveBadge()}
+   }catch(err){SAVE_STATE='error';SAVE_MSG='Lỗi đổi tên mã hàng';updateSaveBadge()}
   });
   return;
  }
@@ -2901,7 +3547,7 @@ document.addEventListener('click',async e=>{
      S=mkS();SEL={};MSG='';SAVE_STATE='idle';SAVE_MSG='';
     }
     renderCloudUI();
-   }catch(err){console.error(err);SAVE_STATE='error';SAVE_MSG='Lỗi xóa mã hàng';updateSaveBadge()}
+   }catch(err){SAVE_STATE='error';SAVE_MSG='Lỗi xóa mã hàng';updateSaveBadge()}
   });
   return;
  }
@@ -3018,15 +3664,18 @@ async function doGoogleSignIn(){
  try{
   await fb.signInGoogle();
  }catch(err){
-  console.error(err);
   const info=formatAuthError(err);
   showNotice(info.title,info.text);
  }
 }
-loadGuestDataIntoApp();
-updateGuideTrialUI();
-render();
-renderCloudUI();
-if(window.HTBC_FB)initFirebaseBinding();
-else window.addEventListener('htbc-fb-ready',initFirebaseBinding,{once:true});
+if(!checkFrameEmbedding()){
+ document.body.innerHTML=`<main style="max-width:560px;margin:48px auto;padding:16px"><div class="box" style="padding:20px"><h1>Hạch toán bàn cắt</h1><p style="color:var(--mut);margin:10px 0 16px">Ứng dụng không cho phép nhúng trong khung (iframe) từ tên miền lạ để đảm bảo an toàn dữ liệu.</p><a class="pill gbtn" href="${escHtml(window.location.href)}" target="_top" rel="noopener noreferrer">Mở trực tiếp ứng dụng</a></div></main>`;
+}else{
+ loadGuestDataIntoApp();
+ updateGuideTrialUI();
+ render();
+ renderCloudUI();
+ if(window.HTBC_FB)initFirebaseBinding();
+ else window.addEventListener('htbc-fb-ready',initFirebaseBinding,{once:true});
+}
 </script><script type="module" src="src/firebase-client.js" onerror="window.HTBC_FB_LOAD_ERROR=true"></script></body></html>

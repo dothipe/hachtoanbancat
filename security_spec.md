@@ -24,3 +24,10 @@
      - At/after `trialStartsAt` (`request.time >= trialStartsAt`): order creation atomically increments BOTH `ordersCreated` `+1` and `trialOrders` `+1`, requiring `!locked` and `(plan == 'trial' && trialOrders < 30)` or `(plan == 'paid' && paidUntil > request.time)`.
 6. Orders `create` couples strictly via `getAfter(/databases/$(database)/documents/users/$(uid))` to prevent bypassing `ordersCreated` or `trialOrders` increments.
 7. Updating/deleting customers or orders is blocked if `plan == 'locked'` (unless Admin).
+
+## 2. Server License Endpoint (`POST /api/license`)
+1. **Authentication**: Requires valid Firebase ID token verified via Google JWKS (`RS256`, `iss`, `aud`, `exp`) -> `401` if missing/invalid, and `email_verified == true` -> `403` otherwise.
+2. **Rate Limit**: `30` requests/hour per `uid` (`429` + Vietnamese error when exceeded).
+3. **Least-Privilege Data Read**: Fetches `users/{uid}` from Firestore REST (`projects/{projectId}/databases/{firestoreDatabaseId}/documents/users/{uid}`) using the caller's own Bearer token (no admin credentials); returns `404` on missing/inaccessible profile.
+4. **Signing & Secrets**: Signs `{ v:1, uid, email, plan, paidUntil, iat, exp (+35d) }` with ES256 (`sha256`, `ieee-p1363`) using `process.env.LICENSE_PRIVATE_KEY` (`503` if unconfigured). No CORS headers; tokens, emails, profiles, and private keys are never logged or embedded in files.
+
