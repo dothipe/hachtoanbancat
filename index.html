@@ -44,6 +44,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 tfoot td{font-weight:500;background:var(--bg)}
 .mk td{background:var(--sf)}.rm td{color:var(--mut);font-size:12px;border-top-style:dashed}.sm td{background:var(--acs)}td.tx{text-align:left;min-width:170px}
 td.ly input{min-width:96px;font-weight:700}td.ly{min-width:104px}
+td.mk-note{min-width:160px}td.mk-note input{text-align:left;min-width:150px;width:160px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tab.on{background:var(--ac);color:var(--sf);border-color:var(--ac);font-weight:700}
 input[type=checkbox]{width:auto;min-width:0;accent-color:var(--ac)}label.ck{display:flex;gap:4px;align-items:center}.bf td{background:var(--hl);font-size:12px}.bf input{border-color:var(--ln)}
 .chip{display:inline-block;font-size:11px;padding:1px 7px;border:1px solid var(--ac);border-radius:10px;color:var(--ac)}
@@ -97,6 +98,17 @@ input{border-radius:6px}input:focus{outline:2px solid var(--ac);outline-offset:-
 .par-ferr[hidden]{display:none}
 .par-errbar{flex:1 1 100%;margin-top:2px;padding:7px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,var(--sf));color:var(--bad);font-size:12px;font-weight:500}
 .par-errbar[hidden]{display:none}
+.szgrp-wrap{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:10px;margin-top:2px;border-top:1px dashed var(--ln)}
+.szgrp-lbl{font-size:12px;font-weight:700;color:var(--mut);white-space:nowrap}
+.szgrp-list{display:flex;flex-wrap:wrap;align-items:center;gap:5px;flex:1 1 260px}
+.szgrp-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);font-size:12px;font-weight:600;color:var(--ink)}
+.szgrp-box{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:2px 6px;border-radius:999px;border:1px solid var(--ac);background:var(--acs)}
+.szgrp-chip.in{border-color:transparent;background:transparent;padding:2px 4px}
+.szgrp-btn{width:22px;height:22px;padding:0;border-radius:999px;font-size:13px;font-weight:700;line-height:1;display:inline-flex;align-items:center;justify-content:center;color:var(--ac);border:1px solid var(--ln);background:var(--sf)}
+.szgrp-btn:hover{border-color:var(--ac);background:var(--acs)}
+.szgrp-btn.szgrp-split{width:18px;height:18px;font-size:12px;color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,var(--ln))}
+.szgrp-btn.szgrp-split:hover{background:color-mix(in srgb,var(--bad) 12%,var(--sf));border-color:var(--bad)}
+.par input.szgrp-name{width:84px;min-width:60px;padding:2px 6px;font-size:12px;font-weight:700;border-radius:999px;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--ln));background:var(--sf);color:var(--ac);text-align:center}
 button{border-radius:8px;padding:7px 14px;transition:border-color .15s,background .15s,box-shadow .15s,transform .05s}
 button:hover{background:var(--acs);border-color:var(--ac)}button:active{transform:translateY(1px)}
 button.p{box-shadow:0 1px 2px rgba(0,0,0,.18)}button.p:hover{background:var(--ac2);border-color:var(--ac2);color:#fff}
@@ -394,6 +406,8 @@ a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);co
 <tr><td>Dư tối đa (con/size)</td><td>Mỗi size được phép cắt dư tối đa bao nhiêu con. Để 0 là cắt đúng từng con.</td><td>Mặc định 5; đặt 0 nếu muốn cắt khít từng con, hoặc nới lên 2 đến 5 nếu Auto khó ra.</td></tr>
 <tr><td>Dự phòng đợt đầu (6)</td><td>Phần trăm dự phòng cho đợt đầu, kèm mức tối thiểu và tối đa (con) mỗi size.</td><td>5%, tối thiểu 50, tối đa 100.</td></tr></table>
 <p><b>Lưu ý về đơn vị vải:</b> Toàn bộ các số đo dài của một nguyên liệu (Dài sơ đồ, Đầu bàn, Định mức ngoài, Định mức khách hàng và Vải khách về) phải nhập theo cùng đơn vị đã chọn cho nguyên liệu đó. Mỗi nguyên liệu có thể chọn đơn vị riêng (ví dụ Vải chính dùng <b>Yard</b>, Vải lót dùng <b>Mét</b>).</p>
+<h4>Gộp nhóm size theo nguyên liệu</h4>
+<p>Ngay trong phần thông số của từng tab nguyên liệu có dòng <b>Nhóm size</b> cho phép gộp các size <b>liền kề nhau</b> theo thứ tự KHSX (ví dụ gộp <b>XS-S</b>, <b>M-XL</b>, giữ <b>2XL</b> đứng riêng) để các size trong nhóm được hạch toán chung một cột và một tỉ lệ sơ đồ. Bấm nút <b>+</b> giữa hai chip size liền kề để gộp, bấm <b>×</b> để tách, và có thể sửa tên nhóm (mặc định là <i>Size đầu-Size cuối</i>). Bảng KHSX vẫn nhập số lượng <b>theo từng size</b> như bình thường; phần hạch toán của nguyên liệu đó sẽ cộng tổng số lượng của các size trong nhóm. Nếu nguyên liệu đã có sơ đồ, khi đổi nhóm phần mềm sẽ hỏi xác nhận trước khi xóa các sơ đồ cũ của nguyên liệu đó (có thể bấm <b>Hoàn tác</b> nếu cần).</p>
 <p class="tip">Công thức lượng vải của một sơ đồ: <b>(Dài sơ đồ + Đầu bàn) × Số lớp × (1 + Hao hụt%)</b>.</p></section><section id="g2"><h3>Bước 2: Nhập kế hoạch sản xuất (KHSX)</h3><figure><img loading="lazy" alt="Bảng kế hoạch sản xuất" src="images/huong-dan-2-khsx.jpg"><figcaption>Ví dụ minh họa phần KHSX: thông tin chung (1, 2), từng dòng PO và màu (3), số lượng (4), nút di chuyển (5), thêm dòng và thêm size (6, 7).</figcaption></figure>
 <ol><li>Điền <b>Mã hàng</b> (1), <b>Khách hàng / Buyer</b> (2) và <b>Người lập</b>. Các thông tin này được in lên đầu file Excel.</li>
 <li><b>Mỗi dòng là một PO (hoặc một đợt xuất) và một màu</b> (3). Ví dụ bạn có thể nhập dòng 1 là PO1 đợt 1 màu XANH, dòng 2 là PO2 đợt 2 màu XANH, dòng 3 là PO3 màu ĐỎ. Mỗi dòng được tính riêng.</li>
@@ -412,7 +426,8 @@ a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);co
 <li>Dòng <b>Còn lại sau sơ đồ</b> cho biết số con mỗi size còn phải cắt. Sơ đồ nào cũng triệt tiêu ít nhất một size, nên danh sách rút ngắn dần về 0.</li>
 <li>Dòng <b>+/-</b> hiện <b>OK</b> khi cắt đủ. Số đỏ nghĩa là còn thiếu hoặc dư so với yêu cầu.</li>
 <li>Ô <b>vàng</b> do Auto điền. Ô <b>xanh</b> do bạn gõ tay hoặc sửa (Auto giữ nguyên và chia tiếp phần còn lại).</li>
-<li>Gõ <b>Dài sơ đồ (m)</b> của từng sơ đồ để cột <b>Vải cần (m)</b> tự tính. Dài sơ đồ do phòng giác sơ đồ cung cấp.</li></ul>
+<li>Gõ <b>Dài sơ đồ (m)</b> của từng sơ đồ để cột <b>Vải cần (m)</b> tự tính. Dài sơ đồ do phòng giác sơ đồ cung cấp.</li>
+<li>Cột <b>Ghi chú</b> nằm ngay sau cột <b>Vải cần</b>, dùng để ghi chú riêng cho từng dòng tỉ lệ sơ đồ (tối đa 200 ký tự, tự hiện trong báo cáo và điền sẵn vào phiếu cắt Excel). Khi bấm <b>Auto</b>, <b>Auto tất cả</b> hoặc chuyển phương án, dòng đã khóa luôn giữ ghi chú; dòng chưa khóa có đúng cùng tỉ lệ với dòng mới cũng được giữ lại ghi chú, còn dòng mới hoàn toàn sẽ để trống.</li></ul>
 <h4>Các thao tác thường dùng</h4>
 <ul><li><b>Bấm Auto thêm lần nữa</b> để xem các phương án khác. Phương án 1 luôn là tốt nhất (ít sơ đồ, ít bàn, ít dư). Có thêm phương án triệt tiêu size ít trước từ sơ đồ 2. Dùng nút ‹ › để chuyển qua lại.</li>
 <li><b>Sửa số Lớp</b> hoặc gõ tay tỉ lệ để tự quyết, các sơ đồ còn lại tự tính tiếp.</li>
@@ -468,7 +483,8 @@ a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);co
 <dt>Tải bản Windows: Setup hay Portable, vì sao là .zip?</dt><dd>Cả hai bản đều nén dạng tệp <b>.zip</b> để tải nhanh và ít bị chặn; hãy giải nén rồi bấm đôi tệp bên trong để chạy. Chọn <b>Setup</b> nếu cài cố định trên máy (tự cập nhật bản mới); chọn <b>Portable</b> nếu muốn chạy ngay không cần cài đặt (mang theo USB được, nhưng không tự cập nhật).</dd>
 <dt>Tôi muốn báo lỗi hoặc đề xuất tính năng?</dt><dd>Bấm nút <b>Góp ý</b> ở thanh trên cùng, chọn loại, nhập nội dung rồi bấm <b>Gửi góp ý</b>; nên ghi rõ bạn đã làm gì và thấy gì để nhà phát triển dễ kiểm tra.</dd>
 <dt>Vải của tôi tính bằng yard thì làm sao?</dt><dd>Ở phần thông số nguyên liệu (Bước 1), đổi ô <b>Đơn vị vải</b> sang <b>Yard (yd)</b>. Toàn bộ nhãn dài sơ đồ, đầu bàn, định mức, bảng tổng hợp và file Excel của nguyên liệu đó sẽ đổi sang <b>yd</b> / <b>yd/con</b>. Nếu trước đó bạn đã nhập số theo mét, bấm nút <b>Quy đổi số đã nhập</b> ngay bên cạnh để tự nhân sang yard theo tỉ lệ <b>1 yard = 0,9144 m</b>.</dd>
-<dt>Lỡ bấm xóa hoặc Auto nhầm thì sao?</dt><dd>Bấm nút <b>Hoàn tác</b> (biểu tượng mũi tên quay lại ngay trước nút <b>Lưu</b>) hoặc nhấn <b>Ctrl+Z</b> khi con trỏ không nằm trong ô nhập để khôi phục ngay trạng thái trước đó, kể cả sau khi xóa dòng, xóa sơ đồ, xóa nguyên liệu hay bấm Auto. Nếu muốn khôi phục lại bước vừa hoàn tác, bấm nút <b>Làm lại</b> (hoặc <b>Ctrl+Y</b> / <b>Ctrl+Shift+Z</b>).</dd></dl>
+<dt>Lỡ bấm xóa hoặc Auto nhầm thì sao?</dt><dd>Bấm nút <b>Hoàn tác</b> (biểu tượng mũi tên quay lại ngay trước nút <b>Lưu</b>) hoặc nhấn <b>Ctrl+Z</b> khi con trỏ không nằm trong ô nhập để khôi phục ngay trạng thái trước đó, kể cả sau khi xóa dòng, xóa sơ đồ, xóa nguyên liệu hay bấm Auto. Nếu muốn khôi phục lại bước vừa hoàn tác, bấm nút <b>Làm lại</b> (hoặc <b>Ctrl+Y</b> / <b>Ctrl+Shift+Z</b>).</dd>
+<dt>Vải phối, vải lót hoặc phụ liệu gộp nhiều size chung một tỉ lệ thì làm sao?</dt><dd>Ở tab nguyên liệu đó, dùng dòng <b>Nhóm size</b> ngay trong phần thông số để bấm nút <b>+</b> gộp các size <b>liền kề nhau</b> (ví dụ <b>XS-S</b>, <b>M-XL</b>). Bảng KHSX vẫn nhập số lượng <b>theo từng size</b> như cũ; phần hạch toán, Auto, Tổng hợp và Excel của nguyên liệu đó tự cộng tổng số lượng các size trong nhóm. Nếu hai size cần gộp đang đứng cách nhau, hãy dùng nút ◀ ▶ ở tiêu đề KHSX để dời chúng về liền kề trước rồi gộp.</dd></dl>
 <h4>Hoàn tác và Làm lại</h4>
 <p>Hai nút <b>Hoàn tác</b> và <b>Làm lại</b> nằm ngay trước nút <b>Lưu</b> (hoặc dùng phím tắt <b>Ctrl+Z</b> và <b>Ctrl+Y</b> / <b>Ctrl+Shift+Z</b>, trên Mac là phím <b>Cmd</b>, khi con trỏ không đang gõ trong ô nhập) giúp bạn quay lại hoặc làm lại theo từng thao tác trên mã hàng như sửa số, dán từ Excel, xóa dòng/sơ đồ/size/nguyên liệu, đổi đơn vị vải, quy đổi số đo, ẩn/hiện dòng hay dời size. Mỗi lần bấm <b>Auto</b> (hoặc <b>Auto tất cả</b>) được gom thành <b>một bước</b> để hoàn tác gọn về ngay trạng thái trước khi bấm Auto. Lịch sử giữ tối đa <b>60 bước</b> trong bộ nhớ khi đang mở mã hàng; khi mở mã hàng khác, quay về Trang chủ, đăng xuất hoặc tải lại trang thì lịch sử bắt đầu lại.</p>
 <p>Cần phần mềm riêng cho xưởng của bạn, ở bất cứ lĩnh vực nào? Liên hệ Hiệp Hữu Nguyễn: Zalo 0968 210 586, email aosomi@gmail.com, Facebook fb.me/dothipe.</p></section></article></div></div></div>
@@ -632,7 +648,89 @@ function convertMatUnitNumbers(mat){
   });
  }
 }
-const mkS=()=>({meta:{code:'',buyer:'',by:''},sizes:['XS','S','M','L','XL','2XL'],plan:[{id:uid(),po:'',color:'',q:[]}],mats:[{id:uid(),name:'Vải chính',unit:'m',p:{...DP},mc:{},hid:{},custDm:{},custFab:{},blocks:[]}],cur:0});
+function defaultGroupName(from,to,sizes=S.sizes){
+ const a=String((sizes&&sizes[from])??''),b=String((sizes&&sizes[to])??'');
+ return from===to?a:`${a}-${b}`;
+}
+function normalizeMatGroups(mat,sizes=S.sizes){
+ const n=Array.isArray(sizes)?sizes.length:0;
+ const def=()=>Array.from({length:n},(_,i)=>({from:i,to:i,name:defaultGroupName(i,i,sizes)}));
+ if(!mat||!n){if(mat)mat.groups=[];return []}
+ const raw=mat.groups;
+ if(!Array.isArray(raw)||!raw.length){mat.groups=def();return mat.groups}
+ let pos=0;const out=[];
+ for(const g of raw){
+  if(!g||typeof g!=='object'){mat.groups=def();return mat.groups}
+  const from=Number(g.from),to=Number(g.to);
+  if(!Number.isInteger(from)||!Number.isInteger(to)||from!==pos||to<from||to>=n){mat.groups=def();return mat.groups}
+  const defName=defaultGroupName(from,to,sizes);
+  const rawName=typeof g.name==='string'?g.name:'';
+  out.push({from,to,name:(rawName!==''?rawName:defName).slice(0,60)});
+  pos=to+1;
+ }
+ if(pos!==n){mat.groups=def();return mat.groups}
+ mat.groups=out;
+ return out;
+}
+function msizes(mat){
+ return normalizeMatGroups(mat,S.sizes).map(g=>g.name);
+}
+function mq(mat,line){
+ const gs=normalizeMatGroups(mat,S.sizes);
+ const q=(line&&Array.isArray(line.q))?line.q:[];
+ return gs.map(g=>{
+  let sum=0;
+  for(let i=g.from;i<=g.to;i++)sum+=(+q[i]||0);
+  return sum;
+ });
+}
+function renameSizeAt(idx,newName){
+ if(idx<0||idx>=S.sizes.length)return;
+ const oldSizes=S.sizes.slice();
+ S.mats.forEach(mat=>{
+  const gs=normalizeMatGroups(mat,oldSizes);
+  mat._defFlags=gs.map(g=>g.name===defaultGroupName(g.from,g.to,oldSizes));
+ });
+ S.sizes[idx]=newName;
+ S.mats.forEach(mat=>{
+  const flags=mat._defFlags||[];delete mat._defFlags;
+  mat.groups.forEach((g,gi)=>{if(flags[gi])g.name=defaultGroupName(g.from,g.to,S.sizes)});
+ });
+}
+function joinSizeGroupAt(mat,k){
+ const gs=normalizeMatGroups(mat,S.sizes);
+ const gi=gs.findIndex(g=>g.to===k);
+ if(gi<0||gi>=gs.length-1)return false;
+ const gA=gs[gi],gB=gs[gi+1];
+ gs.splice(gi,2,{from:gA.from,to:gB.to,name:defaultGroupName(gA.from,gB.to,S.sizes)});
+ return true;
+}
+function splitSizeGroupAt(mat,k){
+ const gs=normalizeMatGroups(mat,S.sizes);
+ const gi=gs.findIndex(g=>g.from<=k&&k<g.to);
+ if(gi<0)return false;
+ const g=gs[gi];
+ gs.splice(gi,1,
+  {from:g.from,to:k,name:defaultGroupName(g.from,k,S.sizes)},
+  {from:k+1,to:g.to,name:defaultGroupName(k+1,g.to,S.sizes)}
+ );
+ return true;
+}
+function applyMatGroupChange(mat,fn){
+ const hasMarkers=(mat.blocks||[]).some(b=>b.m&&b.m.length);
+ const commit=()=>{
+  if(!fn(mat))return;
+  delete mat.alt;
+  (mat.blocks||[]).forEach(b=>{b.m=[];b.alt=null;b.note='';delete b.bufOv});
+  save();render();
+ };
+ if(hasMarkers){
+  ask('Đổi nhóm size?',`Thay đổi nhóm size của "${mat.name}" sẽ xóa toàn bộ các dòng sơ đồ và phương án Auto hiện có của nguyên liệu này.`,'Đổi nhóm','Giữ nguyên',commit);
+  return;
+ }
+ commit();
+}
+const mkS=()=>{const sizes=['XS','S','M','L','XL','2XL'];return{meta:{code:'',buyer:'',by:''},sizes,plan:[{id:uid(),po:'',color:'',q:[]}],mats:[{id:uid(),name:'Vải chính',unit:'m',p:{...DP},mc:{},hid:{},custDm:{},custFab:{},groups:sizes.map((s,i)=>({from:i,to:i,name:s})),blocks:[]}],cur:0}};
 let S=mkS(),SEL={},MSG='';
 const HIST_MAX=60,HIST_MAX_CHARS=30000000;
 const HIST={undo:[],redo:[],cur:null,t:0,tgt:null,restoring:false,autoSnap:null,flashMsg:'',msgTimer:null};
@@ -854,6 +952,12 @@ const hiddenLineCount=(mat,plan=S.plan)=>plan.filter(l=>isLineHid(mat,l.id)).len
 function moveSize(i,dir){
  const n=S.sizes.length,j=i+dir;
  if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||i>=n||j<0||j>=n||i===j)return;
+ const oldSizes=S.sizes.slice();
+ const aIdx=Math.min(i,j),bIdx=Math.max(i,j);
+ S.mats.forEach(mat=>{
+  const gs=normalizeMatGroups(mat,oldSizes);
+  mat._defFlags=gs.map(g=>g.name===defaultGroupName(g.from,g.to,oldSizes));
+ });
  [S.sizes[i],S.sizes[j]]=[S.sizes[j],S.sizes[i]];
  S.plan.forEach(l=>{
   if(!Array.isArray(l.q))l.q=[];
@@ -861,26 +965,58 @@ function moveSize(i,dir){
   l.q[i]=b;l.q[j]=a;
  });
  S.mats.forEach(mat=>{
-  (mat.blocks||[]).forEach(b=>{
-   b.alt=null;
-   if(Array.isArray(b.bufOv)){
-    const a=b.bufOv[i],c=b.bufOv[j];
-    b.bufOv[i]=c;b.bufOv[j]=a;
-   }
-   (b.m||[]).forEach(m=>{
-    if(!Array.isArray(m.r))m.r=[];
-    const a=+m.r[i]||0,c=+m.r[j]||0;
-    m.r[i]=c;m.r[j]=a;
+  const gs=mat.groups;
+  const flags=mat._defFlags||[];delete mat._defFlags;
+  const giA=gs.findIndex(g=>g.from<=aIdx&&aIdx<=g.to);
+  const giB=gs.findIndex(g=>g.from<=bIdx&&bIdx<=g.to);
+  if(giA>=0&&giA===giB){
+   const g=gs[giA];
+   if(flags[giA])g.name=defaultGroupName(g.from,g.to,S.sizes);
+   (mat.blocks||[]).forEach(b=>{b.alt=null});
+   return;
+  }
+  const gA=gs[giA],gB=gs[giB];
+  const bothSingle=!!(gA&&gB&&gA.from===gA.to&&gB.from===gB.to);
+  if(bothSingle){
+   const nA=flags[giA]?defaultGroupName(bIdx,bIdx,S.sizes):gA.name;
+   const nB=flags[giB]?defaultGroupName(aIdx,aIdx,S.sizes):gB.name;
+   gA.name=nB;gB.name=nA;
+   (mat.blocks||[]).forEach(b=>{
+    b.alt=null;
+    if(Array.isArray(b.bufOv)){
+     const v1=b.bufOv[giA],v2=b.bufOv[giB];
+     b.bufOv[giA]=v2;b.bufOv[giB]=v1;
+    }
+    (b.m||[]).forEach(m=>{
+     if(!Array.isArray(m.r))m.r=[];
+     const v1=+m.r[giA]||0,v2=+m.r[giB]||0;
+     m.r[giA]=v2;m.r[giB]=v1;
+    });
    });
+   return;
+  }
+  const nextGroups=[];
+  gs.forEach((g,gi)=>{
+   if(gi===giA||gi===giB){
+    for(let k=g.from;k<=g.to;k++){
+     nextGroups.push({from:k,to:k,name:defaultGroupName(k,k,S.sizes)});
+    }
+   }else{
+    nextGroups.push({from:g.from,to:g.to,name:g.name});
+   }
   });
+  mat.groups=nextGroups;
+  delete mat.alt;
+  (mat.blocks||[]).forEach(b=>{b.m=[];b.alt=null;b.note='';delete b.bufOv});
  });
 }
 
 /* ---------- Tính toán ---------- */
-function core(mat,b,ms,st){const P=mat.p,n=S.sizes.length,lines=linesOf(b),first=st.first,last=st.last;
- const lineNeed=lines.map(l=>S.sizes.map((_,i)=>Math.ceil((+l.q[i]||0)*(1+P.extra/100))));
- const real=S.sizes.map((_,i)=>lines.reduce((a,l)=>a+(+l.q[i]||0),0)),need0=S.sizes.map((_,i)=>lineNeed.reduce((a,r)=>a+r[i],0));
- const base=S.sizes.map((_,i)=>lines[0]?+lines[0].q[i]||0:0);
+function core(mat,b,ms,st){const P=mat.p,gs=msizes(mat),n=gs.length,lines=linesOf(b),first=st.first,last=st.last;
+ const lqs=lines.map(l=>mq(mat,l));
+ const lineNeed=lqs.map(q=>q.map(v=>Math.ceil((+v||0)*(1+P.extra/100))));
+ const real=gs.map((_,i)=>lqs.reduce((a,q)=>a+(+q[i]||0),0)),need0=gs.map((_,i)=>lineNeed.reduce((a,r)=>a+r[i],0));
+ const base=gs.map((_,i)=>lqs[0]?+lqs[0][i]||0:0);
  const use=first&&(b.buf!=null?b.buf:st.cnt>1);
  const rest=st.T?st.T.slice():need0.map(()=>1e9);/* phần còn lại của màu ở các lần cắt sau: dự phòng không được vượt */
  const rule0=base.map(x=>x>0&&use?Math.min(P.bufMax,Math.max(P.bufMin,Math.round(x*P.bufPct/100))):0);
@@ -892,7 +1028,7 @@ function core(mat,b,ms,st){const P=mat.p,n=S.sizes.length,lines=linesOf(b),first
  const need=need0.map((x,i)=>first?x+buf[i]:(last?Math.max(0,D[i]-st.sup[i]):Math.max(0,x-tk[i])));
  const adj=need0.map((x,i)=>!first?x-need[i]:0);
  let rem=need.slice();const cut=Array(n).fill(0);let tl=0,tt=0,tv=0;
- const rows=(ms||b.m).map(m=>{const r=S.sizes.map((_,i)=>+m.r[i]||0);
+ const rows=(ms||b.m).map(m=>{const r=gs.map((_,i)=>+m.r[i]||0);
   let L=m.lf!=null?+m.lf:m.lock?Math.min(...r.map((v,i)=>v>0&&rem[i]>0?Math.ceil(rem[i]/v):1e9)):(+m.L||0);if(L>=1e9)L=0;
   r.forEach((v,i)=>{cut[i]+=v*L;rem[i]=Math.max(0,rem[i]-v*L)});
   const tab=Math.ceil(L/(+P.maxL>0?+P.maxL:100)),len=+m.len||0,fab=len>0?(len+P.end)*L*(1+P.waste/100):0;tl+=L;tt+=tab;tv+=fab;const sr=r.reduce((x,y)=>x+y,0);
@@ -905,7 +1041,7 @@ function core(mat,b,ms,st){const P=mat.p,n=S.sizes.length,lines=linesOf(b),first
   for(let i=0;i<n;i++){for(let k=0;k<Ln;k++){a[k][i]=Math.min(tg[k][i],left[i]);left[i]-=a[k][i]}a[Ln-1][i]+=left[i]}
   alloc=lines.map((l,k)=>{const pcs=a[k].reduce((x,y)=>x+y,0);return{l,a:a[k],tg:tg[k],base:lineNeed[k],pcs,fab:sumCut>0&&tv>0?tv*pcs/sumCut:0}})}
  return{l:lines[0]||{q:[],po:''},lines,lineNeed,use,first,last,real,need0,need,buf,rule,adj,D,rows,cut,rem,tl,tt,tv,qty:need.reduce((a,b)=>a+b,0),alloc,capd}}
-function calc(mat,b,ms){const ch=chainOf(mat,b),n=S.sizes.length,n0=x=>S.sizes.map((_,i)=>linesOf(x).reduce((s,l)=>s+Math.ceil((+l.q[i]||0)*(1+mat.p.extra/100)),0)),T=S.sizes.map((_,i)=>ch.slice(1).reduce((a,x)=>a+n0(x)[i],0));/* T = tổng nhu cầu các lần cắt SAU lần đầu: dự phòng được trừ lùi từ lần cuối, hết thì sang lần gần cuối... */
+function calc(mat,b,ms){const ch=chainOf(mat,b),gs=msizes(mat),n=gs.length,n0=x=>{const lqs=linesOf(x).map(l=>mq(mat,l));return gs.map((_,i)=>lqs.reduce((s,q)=>s+Math.ceil((+q[i]||0)*(1+mat.p.extra/100)),0))},T=gs.map((_,i)=>ch.slice(1).reduce((a,x)=>a+n0(x)[i],0));/* T = tổng nhu cầu các lần cắt SAU lần đầu: dự phòng được trừ lùi từ lần cuối, hết thì sang lần gần cuối... */
  let TK=ch.map(()=>null);if(ch.length>2){const r0=core(mat,ch[0],null,{T,D:Array(n).fill(0),sup:Array(n).fill(0),first:true,last:false,cnt:ch.length});let rm=r0.buf.slice();for(let k=ch.length-1;k>=1;k--){const nk=n0(ch[k]);TK[k]=nk.map((v,i)=>{const t=Math.min(v,rm[i]);rm[i]-=t;return t})}}
 let D=Array(n).fill(0),sup=Array(n).fill(0);
  for(let k=0;k<ch.length;k++){const x=ch[k];
@@ -921,10 +1057,29 @@ function formatAltDesc(x,r0){
  if(x&&x.desc)return x.desc;
  return `${x.k} sơ đồ · ${x.tab} bàn · dư ${x.ov} con · tối đa ${x.ms} size/sơ đồ`+(r0?` · dùng lại ${x.k-x.nw}/${x.k} tỷ lệ đợt trước`:'')+(x.tag?` · ${x.tag}`:'');
 }
+function buildUnlockedNotePool(oldRows,n){
+ const pool=new Map();
+ (oldRows||[]).forEach(m=>{
+  if(!m||m.lock)return;
+  const note=String(m.note??'').slice(0,200);
+  if(!note)return;
+  const key=normIntVec(m.r,n).join(',');
+  if(!pool.has(key))pool.set(key,[]);
+  pool.get(key).push(note);
+ });
+ return pool;
+}
+function takeNoteFromPool(pool,r,n){
+ if(!pool)return '';
+ const key=normIntVec(r,n).join(',');
+ const q=pool.get(key);
+ return(q&&q.length)?q.shift():'';
+}
 function applyAltIndex(b,locked,n,i,r0Len){
  const x=b.alt.list[i];
+ const notePool=buildUnlockedNotePool(b.m,n);
  b.alt.i=i;
- b.m=locked.concat(x.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
+ b.m=locked.concat(x.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru,note:takeNoteFromPool(notePool,y.r,n)})));
  b.note=`Phương án ${i+1}/${b.alt.list.length}: ${formatAltDesc(x,r0Len)}.`+(i==0&&b.alt.note?` ${b.alt.note}`:'');
 }
 function normIntVec(arr,n){
@@ -969,8 +1124,8 @@ async function callAutoApi(payload){
 }
 async function autoBlock(mat,b,dir){
  if(!b)return;
- const P=mat.p,n=S.sizes.length,locked=b.m.filter(m=>m.lock),c=calc(mat,b,locked),R0=prevPatterns(mat,b);
- const sig=JSON.stringify([c.need,locked.map(m=>[m.r,m.lf]),R0.map(p=>p.r)]);
+ const P=mat.p,gs=msizes(mat),n=gs.length,locked=b.m.filter(m=>m.lock),notePool=buildUnlockedNotePool(b.m,n),c=calc(mat,b,locked),R0=prevPatterns(mat,b);
+ const sig=JSON.stringify([c.need,locked.map(m=>[m.r,m.lf]),R0.map(p=>p.r),gs]);
  if(!(b.alt&&b.alt.sig===sig)){
   if(!c.rem.some(x=>x>0)){
    b.m=locked;b.alt=null;
@@ -980,7 +1135,7 @@ async function autoBlock(mat,b,dir){
   const remVec=normIntVec(c.rem,n);
   const res=await callAutoApi({
    mode:'block_first',
-   sizes:S.sizes.map(s=>String(s??'').slice(0,40)),
+   sizes:gs.map(s=>String(s??'').slice(0,40)),
    rem:remVec,
    p:{maxR:P.maxR===''?NaN:Number(P.maxR),maxL:P.maxL===''?NaN:Number(P.maxL),tol:P.tol===''?NaN:Number(P.tol)},
    dir:dir==='prev'?'prev':'next',
@@ -989,7 +1144,7 @@ async function autoBlock(mat,b,dir){
    idx:c.idx
   });
   b.alt={sig,...res.alt};
-  b.m=locked.concat(res.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
+  b.m=locked.concat(res.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru,note:takeNoteFromPool(notePool,y.r,n)})));
   b.note=res.note;
   return;
  }
@@ -997,7 +1152,7 @@ async function autoBlock(mat,b,dir){
   const remVec=normIntVec(c.rem,n);
   const res=await callAutoApi({
    mode:'block_many',
-   sizes:S.sizes.map(s=>String(s??'').slice(0,40)),
+   sizes:gs.map(s=>String(s??'').slice(0,40)),
    rem:remVec,
    p:{maxR:P.maxR===''?NaN:Number(P.maxR),maxL:P.maxL===''?NaN:Number(P.maxL),tol:P.tol===''?NaN:Number(P.tol)},
    dir:dir==='prev'?'prev':'next',
@@ -1008,7 +1163,7 @@ async function autoBlock(mat,b,dir){
   });
   b.alt={sig,...res.alt};
   if(res.unchanged){b.note=res.note;return}
-  b.m=locked.concat(res.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru})));
+  b.m=locked.concat(res.m.map(y=>({r:y.r.slice(0,n),L:y.L,lock:false,len:y.len||'',ru:!!y.ru,note:takeNoteFromPool(notePool,y.r,n)})));
   b.note=res.note;
   return;
  }
@@ -1017,18 +1172,21 @@ async function autoBlock(mat,b,dir){
 }
 async function rowAuto(mat,b,k){
  if(!b||!b.m[k])return;
- const n=S.sizes.length,c=calc(mat,b,b.m.slice(0,k)),m=b.m[k];
+ const gs=msizes(mat),n=gs.length,c=calc(mat,b,b.m.slice(0,k)),m=b.m[k];
  if(!c.rem.some(x=>x>0)){b.note='Không còn gì để cắt trước dòng này.';return}
  const P=mat.p;
  const res=await callAutoApi({
   mode:'row',
-  sizes:S.sizes.map(s=>String(s??'').slice(0,40)),
+  sizes:gs.map(s=>String(s??'').slice(0,40)),
   rem:normIntVec(c.rem,n),
   p:{maxR:P.maxR===''?NaN:Number(P.maxR),maxL:P.maxL===''?NaN:Number(P.maxL),tol:P.tol===''?NaN:Number(P.tol)},
   rowIndex:k
  });
  if(!res.found||!res.row){b.note=res.note||'Không còn gì để cắt trước dòng này.';return}
- m.r=res.row.r.slice(0,n);m.lf=res.row.L;m.lock=true;m.ru=false;b.alt=null;
+ const wasLocked=!!m.lock,oldKey=normIntVec(m.r,n).join(','),newKey=normIntVec(res.row.r,n).join(',');
+ m.r=res.row.r.slice(0,n);m.lf=res.row.L;m.lock=true;m.ru=false;
+ if(!wasLocked&&oldKey!==newKey)m.note='';
+ b.alt=null;
  b.note=res.note;
 }
 function setAutoBusyUi(msg,blockId,rowKey,isAll){
@@ -1115,7 +1273,7 @@ async function runAutoAllAction(mat){
 
 
 /* ---------- Tổng hợp theo màu vải (cộng cả PO và các lần cắt) ---------- */
-function sumData(mat){const n=S.sizes.length,g=new Map();
+function sumData(mat){const n=msizes(mat).length,g=new Map();
  mat.blocks.filter(b=>!isBlockAllHid(mat,b)).forEach(b=>{const c=calc(mat,b),k=ckey(mat,c.l);
   if(!g.has(k))g.set(k,{key:k,name:mcOf(mat,c.l),lines:[],cuts:0,rows:0,pat:new Set(),patKeys:new Set(),lay:0,tab:0,fab:0,noLen:0,need0:Array(n).fill(0),cut:Array(n).fill(0),rem:0});
   const o=g.get(k);c.lines.filter(l=>!isLineHid(mat,l.id)).forEach(l=>o.lines.push(l));o.cuts++;
@@ -1228,7 +1386,7 @@ function summary(mat){
   return mainTr+detTr};
  const sz=(o,tot)=>`<tr class="${tot?'tot':''}"><td class="tx">${tot?'Tổng':escHtml(o.name)}</td>${o.cut.map((x,i)=>{const d=x-o.need0[i];return`<td class="${d<0?'bad':''}">${o.need0[i]||x?fmt(x,0)+(d?` <span class="${d<0?'bad':'mut'}">(${d>0?'+':''}${d})</span>`:''):''}</td>`}).join('')}</tr>`;
  return`${alertHtml}${toolsHtml}<div class="sc"><table><thead><tr><th>Màu vải</th><th>Dùng cho</th><th>Lần cắt</th><th>Dòng sơ đồ</th><th>Sơ đồ phải giác</th><th>Tổng lớp</th><th>Số bàn</th><th>Đơn hàng (Q)</th><th>Đã cắt</th><th>Chênh</th><th>Vải bàn cắt (${u})</th><th>ĐM hạch toán</th><th>ĐM ngoài</th><th>ĐM SX</th><th>ĐM khách hàng (${u}/con)</th><th>${uName} vải khách về (${u})</th><th>Kết luận</th><th>Tình trạng</th></tr></thead><tbody>${rows.map(r=>row(r,false)).join('')}${row(totalRow,true)}</tbody></table></div>
- <div class="sc"><table style="margin-top:10px"><thead><tr><th>Đã cắt theo size (so với đơn hàng)</th>${S.sizes.map(s=>`<th>${escHtml(s)}</th>`).join('')}</tr></thead><tbody>${L.map(o=>sz(o,false)).join('')}${L.length>1?sz(T,true):''}</tbody></table></div>
+ <div class="sc"><table style="margin-top:10px"><thead><tr><th>Đã cắt theo size (so với đơn hàng)</th>${msizes(mat).map(s=>`<th>${escHtml(s)}</th>`).join('')}</tr></thead><tbody>${L.map(o=>sz(o,false)).join('')}${L.length>1?sz(T,true):''}</tbody></table></div>
  ${hidCnt?`<div class="note" style="color:var(--ac);font-weight:500">Đã ẩn ${hidCnt} dòng KHSX (chỉ tổng hợp các lần cắt đang hiển thị).</div>`:''}
  <div class="note">Tổng hợp theo màu vải, cộng tất cả PO và các lần cắt của màu đó. ĐM hạch toán = vải bàn cắt ÷ đơn hàng Q (đã gồm cắt thêm %, không gồm dự phòng đã trừ bù). ĐMsx = ĐM hạch toán + ĐM ngoài; Fsx = ĐMsx × Q. Kết luận chính dựa trên vải thực về (V) nếu có nhập, hoặc theo ĐM khách × Q nếu chỉ có ĐM khách: THIẾU VẢI khi vượt nguồn vải; ĐỦ khi dư 0%–${fmt(ovrPct,2)}%; DƯ NHIỀU khi dư &gt; ${fmt(ovrPct,2)}% (ô trống là chưa nhập; dấu - là không áp dụng hoặc chưa đủ dữ liệu). Dấu * nghĩa là còn sơ đồ chưa nhập dài nên vải chưa đủ.</div>`}
 
@@ -1244,7 +1402,7 @@ function xp(ws,r,c,v,o={}){const cell=ws.getCell(r,c);cell.value=(v===''||v==nul
 const xname=(wb,base)=>{const b=String(base).replace(/[\[\]:*?\/\\]/g,' ').trim().slice(0,28)||'Sheet';let n=b,i=2;while(wb.getWorksheet(n))n=b.slice(0,26)+' '+(i++);return n};
 const xtoday=()=>new Date().toLocaleDateString('vi-VN');
 const xmeta=()=>`Mã hàng: ${S.meta.code||'........'}     Khách hàng/Buyer: ${S.meta.buyer||'........'}     Ngày: ${xtoday()}     Người lập: ${S.meta.by||'........'}`;
-const xtxt=r=>r.map((v,i)=>v?`${S.sizes[i]}/${v}`:'').filter(Boolean).join('; ');
+const xtxt=(r,sizes=S.sizes)=>r.map((v,i)=>v?`${sizes[i]}/${v}`:'').filter(Boolean).join('; ');
 const xhead=(ws,r,vals,o={})=>vals.forEach((v,i)=>xp(ws,r,i+1,v,{b:1,fill:XC.acs,al:'center',wrap:1,...o}));
 const xban=(L,max)=>{const a=[];let x=L;while(x>0){a.push(Math.min(x,max));x-=max}return a.join(' + ')};
 
@@ -1295,7 +1453,7 @@ function sheetSummary(wb,mats){const ws=wb.addWorksheet(xname(wb,'Tổng hợp')
    xp(ws,r,1,'ĐỐI CHIẾU VẢI VỀ VS ĐỊNH MỨC: '+subWarns.map(s=>`${s.o.name}: ${s.subWarn}`).join('; '),{i:1,col:'FF8A5A00',fill:XC.hl,wrap:1});
    ws.getRow(r).height=24;
   }
-  r++;xhead(ws,r,['Đã cắt theo size (so với đơn hàng)','',...S.sizes]);ws.getRow(r).height=30;r++;
+  r++;xhead(ws,r,['Đã cắt theo size (so với đơn hàng)','',...msizes(mat)]);ws.getRow(r).height=30;r++;
   const sz=(o,tot)=>{const f=tot?XC.gr:null;xp(ws,r,1,tot?'Tổng':o.name,{b:1,fill:f});xp(ws,r,2,'',{fill:f});
    o.cut.forEach((x,i)=>xp(ws,r,3+i,x,{nf:NI,fill:f}));r++;
    xp(ws,r,1,'   chênh so với đơn hàng',{i:1,col:XC.mut});xp(ws,r,2,'');
@@ -1339,8 +1497,8 @@ function sheetSummary(wb,mats){const ws=wb.addWorksheet(xname(wb,'Tổng hợp')
  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};
  ws.headerFooter.oddFooter='&L'+(S.meta.code||'')+'&RTrang &P / &N'}
 
-function sheetReport(wb,mat){const n=S.sizes.length,ws=wb.addWorksheet(xname(wb,'HT '+mat.name)),W=7+n,u=matUnit(mat),uName=matUnitName(u);
- ws.columns=[{width:40},{width:9},{width:13},...S.sizes.map(()=>({width:8})),{width:10},{width:8},{width:8},{width:13}];
+function sheetReport(wb,mat){const gs=msizes(mat),n=gs.length,ws=wb.addWorksheet(xname(wb,'HT '+mat.name)),W=8+n,u=matUnit(mat),uName=matUnitName(u);
+ ws.columns=[{width:40},{width:9},{width:13},...gs.map(()=>({width:8})),{width:10},{width:8},{width:8},{width:13},{width:24}];
  let r=1;xp(ws,r,1,'HẠCH TOÁN BÀN CẮT · '+mat.name,{b:1,sz:14,nb:1});r++;xp(ws,r,1,xmeta()+`     Đơn vị vải: ${uName} (${u})`,{col:XC.mut,nb:1});r+=2;
  const L=(label,vals,tot,o={})=>{xp(ws,r,1,label,{b:o.b,i:o.i,col:o.col,fill:o.fill});xp(ws,r,2,'',{fill:o.fill});xp(ws,r,3,'',{fill:o.fill});
   vals.forEach((v,i)=>xp(ws,r,4+i,v===''?'':v,{nf:o.nf||NI,b:o.b,i:o.i,col:o.col,fill:o.fill}));
@@ -1351,32 +1509,32 @@ function sheetReport(wb,mat){const n=S.sizes.length,ws=wb.addWorksheet(xname(wb,
   const partHid=isBlockPartHid(mat,b);
   const lab=showLines.map(x=>x.po).join(' + ')+' · màu vải '+[...new Set(showLines.map(x=>mcOf(mat,x)))].join(' + ')+(c.cnt>1?`  ·  lần cắt ${c.idx+1}/${c.cnt}`:'')+(c.lines.length>1?`  ·  gộp ${c.lines.length} đợt`:'')+(partHid?'  ·  gộp với dòng đang ẩn':'');
   ws.mergeCells(r,1,r,W);xp(ws,r,1,lab,{b:1,fill:XC.ac,col:XC.wh,nb:1});r++;
-  xhead(ws,r,['Sơ đồ (tỉ lệ)','Lớp',`Dài sơ đồ (${u})`,...S.sizes,'Tổng con','Tỷ lệ','Bàn',`Vải cần (${u})`]);ws.getRow(r).height=30;r++;
+  xhead(ws,r,['Sơ đồ (tỉ lệ)','Lớp',`Dài sơ đồ (${u})`,...gs,'Tổng con','Tỷ lệ','Bàn',`Vải cần (${u})`,'Ghi chú']);ws.getRow(r).height=30;r++;
   const sm=a=>a.reduce((x,y)=>x+y,0);
   L('Đơn hàng'+(mat.p.extra?` (+${mat.p.extra}% cắt thêm)`:''),c.need0,sm(c.need0),{fill:XC.gr});
   if(c.use)L('Dự phòng (+)',c.buf,sm(c.buf),{fill:XC.hl});
   if(!c.first&&c.adj.some(x=>x))L('Trừ bù dự phòng (−) theo số đã cắt các lần trước',c.adj.map(x=>-x),-sm(c.adj),{fill:XC.hl,nf:'+#,##0;-#,##0;0'});
   L('SỐ LƯỢNG CẦN CẮT',c.need,c.qty,{b:1,fill:XC.acs});
   b.m.forEach((m,k)=>{const R=c.rows[k];
-   xp(ws,r,1,`${k+1}. ${xtxt(R.r)||'(chưa có tỷ lệ)'}${m.ru?'  (dùng lại)':''}`,{b:1});xp(ws,r,2,R.L,{nf:NI,b:1});xp(ws,r,3,+m.len?+(+m.len):'',{nf:N2});
-   R.r.forEach((v,i)=>xp(ws,r,4+i,v||'',{nf:NI}));xp(ws,r,4+n,R.pcs,{nf:NI});xp(ws,r,5+n,R.sr,{nf:NI});xp(ws,r,6+n,R.tab,{nf:NI});xp(ws,r,7+n,R.fab?+R.fab.toFixed(2):'',{nf:N2});r++;
+   xp(ws,r,1,`${k+1}. ${xtxt(R.r,gs)||'(chưa có tỷ lệ)'}${m.ru?'  (dùng lại)':''}`,{b:1});xp(ws,r,2,R.L,{nf:NI,b:1});xp(ws,r,3,+m.len?+(+m.len):'',{nf:N2});
+   R.r.forEach((v,i)=>xp(ws,r,4+i,v||'',{nf:NI}));xp(ws,r,4+n,R.pcs,{nf:NI});xp(ws,r,5+n,R.sr,{nf:NI});xp(ws,r,6+n,R.tab,{nf:NI});xp(ws,r,7+n,R.fab?+R.fab.toFixed(2):'',{nf:N2});xp(ws,r,8+n,m.note||'',{wrap:1});r++;
    xp(ws,r,1,`   còn lại sau sơ đồ ${k+1}`,{i:1,col:XC.mut,sz:9});xp(ws,r,2,'');xp(ws,r,3,'');
    R.after.forEach((x,i)=>xp(ws,r,4+i,c.need[i]?(x>0?x:'·'):'',{nf:NI,i:1,col:XC.mut,sz:9}));xp(ws,r,4+n,sm(R.after),{nf:NI,i:1,col:XC.mut,sz:9});for(let q=5+n;q<=W;q++)xp(ws,r,q,'');r++});
   if(!b.m.length){ws.mergeCells(r,1,r,W);xp(ws,r,1,c.qty==0&&c.idx>0?'Không cần cắt: đã đủ nhờ số dư đã cắt ở lần cắt trước.':'Chưa hạch toán.',{i:1,col:XC.mut});r++}
   xp(ws,r,1,'Đã cắt',{b:1,fill:XC.gr});xp(ws,r,2,c.tl,{nf:NI,b:1,fill:XC.gr});xp(ws,r,3,'',{fill:XC.gr});c.cut.forEach((x,i)=>xp(ws,r,4+i,x,{nf:NI,b:1,fill:XC.gr}));
-  xp(ws,r,4+n,sm(c.cut),{nf:NI,b:1,fill:XC.gr});xp(ws,r,5+n,'',{fill:XC.gr});xp(ws,r,6+n,c.tt,{nf:NI,b:1,fill:XC.gr});xp(ws,r,7+n,c.tv?+c.tv.toFixed(2):'',{nf:N2,b:1,fill:XC.gr});r++;
+  xp(ws,r,4+n,sm(c.cut),{nf:NI,b:1,fill:XC.gr});xp(ws,r,5+n,'',{fill:XC.gr});xp(ws,r,6+n,c.tt,{nf:NI,b:1,fill:XC.gr});xp(ws,r,7+n,c.tv?+c.tv.toFixed(2):'',{nf:N2,b:1,fill:XC.gr});xp(ws,r,8+n,'',{fill:XC.gr});r++;
   xp(ws,r,1,'+/- so với cần cắt',{i:1});xp(ws,r,2,'');xp(ws,r,3,'');c.cut.forEach((x,i)=>{const d=x-c.need[i];xp(ws,r,4+i,c.need[i]?(d==0?'OK':d):'',{nf:'+#,##0;-#,##0;0',col:d<0?XC.bad:(d==0?XC.ok:undefined)})});for(let q=4+n;q<=W;q++)xp(ws,r,q,'');r++;
   const visAlloc=c.alloc?c.alloc.filter(x=>!isLineHid(mat,x.l.id)):null;
-  if(visAlloc&&visAlloc.length){r++;xhead(ws,r,['Phân bổ về từng PO (từ trên xuống; dự phòng vào đợt đầu, dư dồn đợt cuối)','','',...S.sizes,'Tổng','','',`Vải (${u})`]);ws.getRow(r).height=42;r++;
-   visAlloc.forEach(x=>{xp(ws,r,1,x.l.po+' · '+mcOf(mat,x.l),{b:1});xp(ws,r,2,'');xp(ws,r,3,'');x.a.forEach((v,i)=>xp(ws,r,4+i,v,{nf:NI}));xp(ws,r,4+n,x.pcs,{nf:NI,b:1});xp(ws,r,5+n,'');xp(ws,r,6+n,'');xp(ws,r,7+n,x.fab?+x.fab.toFixed(2):'',{nf:N2});r++})}
+  if(visAlloc&&visAlloc.length){r++;xhead(ws,r,['Phân bổ về từng PO (từ trên xuống; dự phòng vào đợt đầu, dư dồn đợt cuối)','','',...gs,'Tổng','','',`Vải (${u})`,'']);ws.getRow(r).height=42;r++;
+   visAlloc.forEach(x=>{xp(ws,r,1,x.l.po+' · '+mcOf(mat,x.l),{b:1});xp(ws,r,2,'');xp(ws,r,3,'');x.a.forEach((v,i)=>xp(ws,r,4+i,v,{nf:NI}));xp(ws,r,4+n,x.pcs,{nf:NI,b:1});xp(ws,r,5+n,'');xp(ws,r,6+n,'');xp(ws,r,7+n,x.fab?+x.fab.toFixed(2):'',{nf:N2});xp(ws,r,8+n,'');r++})}
   const dm=c.tv&&c.qty?` Định mức (trên số cần cắt): ${(c.tv/c.qty).toFixed(4)} ${u}/con.`:'';
   if(b.note||dm){ws.mergeCells(r,1,r,W);xp(ws,r,1,(b.note||'')+dm,{i:1,col:XC.mut,nb:1,wrap:1,sz:9});ws.getRow(r).height=26;r++}
   r+=2});
  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};
  ws.headerFooter.oddFooter='&L'+(S.meta.code||'')+' · '+mat.name+'&RTrang &P / &N'}
 
-function sheetCut(wb,mat){const n=S.sizes.length,P=mat.p,ws=wb.addWorksheet(xname(wb,'Phiếu cắt '+mat.name)),W=11+n,sm=a=>a.reduce((x,y)=>x+y,0),u=matUnit(mat),uName=matUnitName(u);
- ws.columns=[{width:6},{width:30},...S.sizes.map(()=>({width:8})),{width:9},{width:11},{width:20},{width:10},{width:11},{width:12},{width:14},{width:18},{width:10}];
+function sheetCut(wb,mat){const gs=msizes(mat),n=gs.length,P=mat.p,ws=wb.addWorksheet(xname(wb,'Phiếu cắt '+mat.name)),W=11+n,sm=a=>a.reduce((x,y)=>x+y,0),u=matUnit(mat),uName=matUnitName(u);
+ ws.columns=[{width:6},{width:30},...gs.map(()=>({width:8})),{width:9},{width:11},{width:20},{width:10},{width:11},{width:12},{width:14},{width:22},{width:10}];
  let r=1;
  const visBlocks=mat.blocks.filter(b=>!isBlockAllHid(mat,b));
  visBlocks.forEach((b,bi)=>{const c=calc(mat,b),visLines=c.lines.filter(x=>!isLineHid(mat,x.id)),showLines=visLines.length?visLines:c.lines,partHid=isBlockPartHid(mat,b),mv=[...new Set(showLines.map(x=>mcOf(mat,x)))].join(' + ');
@@ -1384,16 +1542,19 @@ function sheetCut(wb,mat){const n=S.sizes.length,P=mat.p,ws=wb.addWorksheet(xnam
   ws.mergeCells(r,1,r,W);xp(ws,r,1,xmeta(),{col:XC.mut,nb:1,al:'center'});r++;
   ws.mergeCells(r,1,r,W);xp(ws,r,1,`Nguyên liệu: ${mat.name}     Đơn vị vải: ${uName} (${u})     Màu vải: ${mv}`+(c.cnt>1?`     Lần cắt: ${c.idx+1}/${c.cnt}`:''),{b:1,sz:12,nb:1});ws.getRow(r).height=22;r++;
   ws.mergeCells(r,1,r,W);xp(ws,r,1,'PO: '+showLines.map(x=>x.po+' ('+x.color+')').join(' + ')+`     Tối đa ${P.maxL} lớp/bàn`+(partHid?'     (gộp với dòng đang ẩn)':''),{nb:1});r++;r++;
-  xhead(ws,r,['STT','Tỷ lệ',...S.sizes,'Số lớp',`Dài sơ đồ (${u})`,'Chia bàn (lớp mỗi bàn)','Con cắt được','Lớp đã cắt','Ngày cắt','Người cắt','Ghi chú','Ký']);ws.getRow(r).height=34;r++;
+  xhead(ws,r,['STT','Tỷ lệ',...gs,'Số lớp',`Dài sơ đồ (${u})`,'Chia bàn (lớp mỗi bàn)','Con cắt được','Lớp đã cắt','Ngày cắt','Người cắt','Ghi chú','Ký']);ws.getRow(r).height=34;r++;
   if(!b.m.length){ws.mergeCells(r,1,r,W);xp(ws,r,1,c.qty==0&&c.idx>0?'Không cần cắt: đã đủ nhờ số dư đã cắt ở lần cắt trước.':'Chưa hạch toán lần cắt này.',{i:1,col:XC.mut});r++}
-  b.m.forEach((m,k)=>{const R=c.rows[k];xp(ws,r,1,k+1,{b:1});xp(ws,r,2,xtxt(R.r)+(m.ru?'  (dùng lại)':''),{b:1,wrap:1});
+  b.m.forEach((m,k)=>{const R=c.rows[k];xp(ws,r,1,k+1,{b:1});xp(ws,r,2,xtxt(R.r,gs)+(m.ru?'  (dùng lại)':''),{b:1,wrap:1});
    R.r.forEach((v,i)=>xp(ws,r,3+i,v||'',{nf:NI,b:1,sz:12}));
    xp(ws,r,3+n,R.L,{nf:NI,b:1,sz:12,fill:XC.hl});xp(ws,r,4+n,+m.len?+(+m.len):'',{nf:N2});xp(ws,r,5+n,R.tab>1?`${R.tab} bàn: ${xban(R.L,P.maxL)}`:(R.L?`1 bàn: ${R.L}`:''),{wrap:1});
-   xp(ws,r,6+n,R.pcs,{nf:NI});for(let q=7+n;q<=W;q++)xp(ws,r,q,'');ws.getRow(r).height=26;r++});
+   xp(ws,r,6+n,R.pcs,{nf:NI});
+   for(let q=7+n;q<=W;q++){if(q===10+n)xp(ws,r,q,m.note||'',{wrap:1});else xp(ws,r,q,'')}
+   const noteStr=String(m.note||''),noteLines=noteStr?Math.max(1,noteStr.split(/\r?\n/).reduce((s,ln)=>s+Math.max(1,Math.ceil(ln.length/20)),0)):1;
+   ws.getRow(r).height=Math.max(26,noteLines*14+8);r++});
   if(b.m.length){xp(ws,r,1,'',{fill:XC.gr});xp(ws,r,2,'Tổng',{b:1,fill:XC.gr});for(let i=0;i<n;i++)xp(ws,r,3+i,'',{fill:XC.gr});
    xp(ws,r,3+n,c.tl,{nf:NI,b:1,fill:XC.gr});xp(ws,r,4+n,'',{fill:XC.gr});xp(ws,r,5+n,c.tt+' bàn',{b:1,fill:XC.gr});xp(ws,r,6+n,sm(c.cut),{nf:NI,b:1,fill:XC.gr});for(let q=7+n;q<=W;q++)xp(ws,r,q,'',{fill:XC.gr});r++}
   const sl=(label,vals,o={})=>{xp(ws,r,1,'',{fill:o.fill});xp(ws,r,2,label,{b:o.b,i:o.i,col:o.col,fill:o.fill});vals.forEach((v,i)=>xp(ws,r,3+i,v===''?'':v,{nf:o.nf||NI,b:o.b,i:o.i,col:o.col,fill:o.fill}));r++};
-  r++;xhead(ws,r,['','Theo size',...S.sizes]);r++;
+  r++;xhead(ws,r,['','Theo size',...gs]);r++;
   sl('Đơn hàng',c.need0);
   if(c.use)sl('Dự phòng (+)',c.buf,{fill:XC.hl});
   if(!c.first&&c.adj.some(x=>x))sl('Trừ bù dự phòng (−)',c.adj.map(x=>-x),{fill:XC.hl,nf:'+#,##0;-#,##0;0'});
@@ -1401,7 +1562,7 @@ function sheetCut(wb,mat){const n=S.sizes.length,P=mat.p,ws=wb.addWorksheet(xnam
   sl('Cắt được (theo sơ đồ)',c.cut,{b:1});
   sl('+/- so với cần cắt',c.cut.map((x,i)=>c.need[i]?x-c.need[i]:''),{i:1,nf:'+#,##0;-#,##0;0'});
   const visAlloc=c.alloc?c.alloc.filter(x=>!isLineHid(mat,x.l.id)):null;
-  if(visAlloc&&visAlloc.length){r++;xhead(ws,r,['','Chia về từng PO',...S.sizes]);r++;visAlloc.forEach(x=>sl(x.l.po+' ('+x.l.color+')',x.a))}
+  if(visAlloc&&visAlloc.length){r++;xhead(ws,r,['','Chia về từng PO',...gs]);r++;visAlloc.forEach(x=>sl(x.l.po+' ('+x.l.color+')',x.a))}
   r+=2;const mid=Math.floor(W/2);xp(ws,r,2,'Người lập',{b:1,nb:1,al:'center'});xp(ws,r,mid,'Tổ trưởng cắt',{b:1,nb:1,al:'center'});xp(ws,r,W-2,'Nhà cắt',{b:1,nb:1,al:'center'});r+=3;
   if(bi<visBlocks.length-1){ws.getRow(r).addPageBreak();r++}});
  ws.pageSetup={orientation:'landscape',paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0,margins:{left:.4,right:.4,top:.5,bottom:.5,header:.2,footer:.2}};
@@ -1509,9 +1670,11 @@ function getFocusDesc(el){
  else if(d.p!==undefined)sel=`#par input[data-p="${cssEsc(d.p)}"]`;
  else if(d.mname!==undefined)sel=`#par input[data-mname]`;
  else if(d.unit!==undefined)sel=`#par select[data-unit]`;
+ else if(d.grpname!==undefined)sel=`#par input[data-grpname="${cssEsc(d.grpname)}"]`;
  else if(d.b!==undefined&&d.m!==undefined&&d.r!==undefined)sel=`#jobs input[data-b="${cssEsc(d.b)}"][data-m="${cssEsc(d.m)}"][data-r="${cssEsc(d.r)}"]`;
  else if(d.b!==undefined&&d.m!==undefined&&d.lf!==undefined)sel=`#jobs input[data-b="${cssEsc(d.b)}"][data-m="${cssEsc(d.m)}"][data-lf]`;
  else if(d.b!==undefined&&d.m!==undefined&&d.len!==undefined)sel=`#jobs input[data-b="${cssEsc(d.b)}"][data-m="${cssEsc(d.m)}"][data-len]`;
+ else if(d.b!==undefined&&d.m!==undefined&&d.mnote!==undefined)sel=`#jobs input[data-b="${cssEsc(d.b)}"][data-m="${cssEsc(d.m)}"][data-mnote]`;
  else if(d.b!==undefined&&d.bo!==undefined)sel=`#jobs input[data-b="${cssEsc(d.b)}"][data-bo="${cssEsc(d.bo)}"]`;
  else if(d.custdm!==undefined)sel=`#sum input[data-custdm="${cssEsc(d.custdm)}"]`;
  else if(d.custfab!==undefined)sel=`#sum input[data-custfab="${cssEsc(d.custfab)}"]`;
@@ -1571,14 +1734,28 @@ function render(){
  $('#tabs').innerHTML=S.mats.map((m,i)=>`<button class="tab${i==S.cur?' on':''}" data-tab="${i}">${escHtml(m.name)}</button>`).join('')+`<button data-copymat="1" type="button" title="Sao chép nguyên liệu đang chọn để làm phương án đối chiếu">Sao chép</button><button data-addmat="1" type="button">+ Nguyên liệu</button>`;
  const pv=validateMatParams(P,mat);
  const parList=getParList(mat);
- $('#par').innerHTML=`<label>Tên nguyên liệu<input data-mname="1" value="${escHtml(mat.name)}" style="width:150px;text-align:left"></label><div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap"><label>Đơn vị vải<select data-unit="1"><option value="m"${u==='m'?' selected':''}>Mét (m)</option><option value="yd"${u==='yd'?' selected':''}>Yard (yd)</option></select></label><button type="button" data-convunit="1" style="font-size:12px;padding:6px 10px" title="Nhân các số đo dài đã nhập theo tỉ lệ 1 yard = 0,9144 m">Quy đổi số đã nhập</button></div>`+parList.map(([k,l])=>{const meta=PAR_META[k];const minAttr=meta?meta.min:0;const maxAttr=meta&&meta.max!=null?` max="${meta.max}"`:'';const stepAttr=meta?meta.step:'any';const errMsg=pv.errorsByKey[k]||'';return`<label>${l}<input type="number" min="${minAttr}"${maxAttr} step="${stepAttr}" data-p="${k}" class="${errMsg?'in-bad':''}" value="${escHtml(P[k])}"><span class="par-ferr" data-perr="${k}"${errMsg?'':' hidden'}>${escHtml(errMsg)}</span></label>`}).join('')+(first?'':`<button data-delmat="1" style="align-self:end">Xóa nguyên liệu này</button>`)+`<div class="par-errbar" id="parErr"${pv.list.length?'':' hidden'}>${pv.list.length?escHtml(pv.list.join(' · ')):''}</div>`;
+ const matGs=normalizeMatGroups(mat,S.sizes);
+ const grpBarHtml=`<div class="szgrp-wrap" id="szGrpBar"><span class="szgrp-lbl">Nhóm size:</span><div class="szgrp-list">${matGs.map((g,gi)=>{
+  const joinBtn=gi>0?`<button type="button" class="szgrp-btn szgrp-join" data-grpjoin="${g.from-1}" aria-label="Gộp ${escHtml(matGs[gi-1].name)} và ${escHtml(g.name)}" title="Gộp ${escHtml(matGs[gi-1].name)} và ${escHtml(g.name)}">+</button>`:'';
+  if(g.from===g.to){
+   return joinBtn+`<span class="szgrp-chip">${escHtml(g.name)}</span>`;
+  }
+  const inner=[];
+  for(let k=g.from;k<=g.to;k++){
+   if(k>g.from)inner.push(`<button type="button" class="szgrp-btn szgrp-split" data-grpsplit="${k-1}" aria-label="Tách giữa ${escHtml(S.sizes[k-1])} và ${escHtml(S.sizes[k])}" title="Tách giữa ${escHtml(S.sizes[k-1])} và ${escHtml(S.sizes[k])}">×</button>`);
+   inner.push(`<span class="szgrp-chip in">${escHtml(S.sizes[k])}</span>`);
+  }
+  return joinBtn+`<span class="szgrp-box">${inner.join('')}<input type="text" class="szgrp-name" data-grpname="${gi}" value="${escHtml(g.name)}" maxlength="60" placeholder="${escHtml(defaultGroupName(g.from,g.to))}" aria-label="Tên nhóm size" title="Sửa tên nhóm size"></span>`;
+ }).join('')}</div></div>`;
+ $('#par').innerHTML=`<label>Tên nguyên liệu<input data-mname="1" value="${escHtml(mat.name)}" style="width:150px;text-align:left"></label><div style="display:flex;align-items:flex-end;gap:6px;flex-wrap:wrap"><label>Đơn vị vải<select data-unit="1"><option value="m"${u==='m'?' selected':''}>Mét (m)</option><option value="yd"${u==='yd'?' selected':''}>Yard (yd)</option></select></label><button type="button" data-convunit="1" style="font-size:12px;padding:6px 10px" title="Nhân các số đo dài đã nhập theo tỉ lệ 1 yard = 0,9144 m">Quy đổi số đã nhập</button></div>`+parList.map(([k,l])=>{const meta=PAR_META[k];const minAttr=meta?meta.min:0;const maxAttr=meta&&meta.max!=null?` max="${meta.max}"`:'';const stepAttr=meta?meta.step:'any';const errMsg=pv.errorsByKey[k]||'';return`<label>${l}<input type="number" min="${minAttr}"${maxAttr} step="${stepAttr}" data-p="${k}" class="${errMsg?'in-bad':''}" value="${escHtml(P[k])}"><span class="par-ferr" data-perr="${k}"${errMsg?'':' hidden'}>${escHtml(errMsg)}</span></label>`}).join('')+(first?'':`<button data-delmat="1" style="align-self:end">Xóa nguyên liệu này</button>`)+grpBarHtml+`<div class="par-errbar" id="parErr"${pv.list.length?'':' hidden'}>${pv.list.length?escHtml(pv.list.join(' · ')):''}</div>`;
  $('#khsx').innerHTML=`<table><tr><th>Chọn</th><th>PO / đợt xuất</th><th>Màu SP</th>${first?'':`<th>Màu ${escHtml(mat.name)}</th>`}${S.sizes.map((s,i)=>`<th><div class="sz-th"><input data-s="${i}" value="${escHtml(s)}"><div class="sz-mv"><button type="button" data-szmv="${i}:-1" aria-label="Dời size sang trái" title="Dời size sang trái"${i===0?' disabled':''}>◀</button><button type="button" data-szmv="${i}:1" aria-label="Dời size sang phải" title="Dời size sang phải"${i===n-1?' disabled':''}>▶</button></div></div></th>`).join('')}<th>Tổng</th><th>Lần cắt</th><th></th></tr>`+
  S.plan.map(l=>{const b=mat.blocks.find(x=>x.lines.includes(l.id)),ch=b?chainOf(mat,b):[],gi=(ch.length>1||(b&&b.lines.length>1))?`lần cắt ${ch.indexOf(b)+1}/${ch.length}${b.lines.length>1?' · gộp '+b.lines.length+' đợt':''}`:'–';
   const lid=escHtml(l.id),isHid=isLineHid(mat,l.id);
   return`<tr${isHid?' class="khsx-hid"':''}><td><input type="checkbox" data-sel="${lid}" ${SEL[l.id]?'checked':''} aria-label="Chọn dòng"></td><td class="t"><input data-l="${lid}" data-f="po" value="${escHtml(l.po)}"></td><td class="t"><input data-l="${lid}" data-f="color" value="${escHtml(l.color)}"></td>${first?'':`<td class="t"><input data-mc="${lid}" value="${escHtml(mat.mc[l.id]??'')}" placeholder="${escHtml(l.color)}"></td>`}${S.sizes.map((_,i)=>`<td><input type="number" min="0" data-l="${lid}" data-q="${i}" value="${escHtml(l.q[i]||'')}"></td>`).join('')}<td><b>${fmt(l.q.slice(0,n).reduce((x,y)=>x+(+y||0),0),0)}</b></td><td>${gi}</td><td class="nw"><button data-mv="${lid}:-1" aria-label="Chuyển lên" title="Chuyển lên"${S.plan[0]===l?" disabled":""}>▲</button><button data-mv="${lid}:1" aria-label="Chuyển xuống" title="Chuyển xuống"${S.plan[S.plan.length-1]===l?" disabled":""}>▼</button> <button type="button" data-hid="${lid}" class="${isHid?'is-hid':''}" aria-label="${isHid?'Hiện lại dòng này':'Ẩn dòng này'}" title="${isHid?'Hiện lại dòng này':'Ẩn dòng này'}">${isHid?ICO_EYE_OFF:ICO_EYE}</button> <button data-delline="${lid}" aria-label="Xóa dòng">Xóa</button></td></tr>`}).join('')+'</table>';
  $('#gmsg').textContent=MSG;$('#mcode').value=S.meta.code||'';$('#mbuyer').value=S.meta.buyer||'';$('#mby').value=S.meta.by||'';
  $('#hdtl').textContent='Hạch toán · '+mat.name;
- const txt=r=>r.map((v,i)=>v?`${escHtml(S.sizes[i])}/${fmt(v,0)}`:'').filter(Boolean).join('; ');
+ const gs=msizes(mat),gn=gs.length;
+ const txt=r=>r.map((v,i)=>v?`${escHtml(gs[i])}/${fmt(v,0)}`:'').filter(Boolean).join('; ');
  const visBlocks=mat.blocks.filter(b=>!isBlockAllHid(mat,b));
  const hidCnt=hiddenLineCount(mat);
  let lastKey=null,gi=-1;$('#jobs').innerHTML=visBlocks.length?(visBlocks.map(b=>{const c=calc(mat,b),id=escHtml(b.id),l=c.l;const kx=ckey(mat,l),nw=kx!==lastKey;if(nw)gi++;const ttl=nw?`${gi?'</div>':''}<div class="cg g${gi%2}"><div class="gt"><span class="sw"></span>Màu vải ${escHtml(mcOf(mat,l))} · ${c.cnt>1?`${c.cnt} lần cắt, dự phòng ở lần cắt 1, trừ bù ở lần cắt ${c.cnt}`:'1 lần cắt'}</div>`:'';lastKey=kx;
@@ -1587,17 +1764,17 @@ function render(){
   const al=b.alt,nav=al&&al.list.length>1?`<button data-prev="${id}" aria-label="Phương án trước"${AUTO_BUSY?' disabled':''}>‹</button><span class="mut">PA ${al.i+1}/${al.list.length}</span><button data-auto="${id}" aria-label="Phương án sau"${AUTO_BUSY?' disabled':''}>›</button>`:'';
   const chip=(c.cnt>1?`<span class="chip">lần cắt ${c.idx+1}/${c.cnt}</span>`:'')+(c.lines.length>1?`<span class="chip">gộp ${c.lines.length} đợt</span>`:'')+(partHid?`<span class="chip">gộp với dòng đang ẩn</span>`:'');
   const hd=`<div class="hd"><b>${escHtml(lab)}</b>${chip}<span class="mut">Cần cắt ${fmt(c.qty,0)} con</span>${c.first?`<label class="ck"><input type="checkbox" data-bufon="${id}" ${c.use?'checked':''}> Dự phòng</label>`:''}<span class="sp"></span>${nav}<button class="p" data-auto="${id}"${AUTO_BUSY?' disabled':''}>${AUTO_BUSY&&AUTO_BUSY_BLOCK===b.id?'Đang tính…':'Auto'}</button><button data-addm="${id}">Thêm sơ đồ</button><button data-clr="${id}">Xóa sơ đồ</button>${b.lines.length>1?`<button data-split="${id}">Tách</button>`:''}</div>`;
-  const body=b.m.map((m,k)=>{const R=c.rows[k];return`<tr class="mk"><td class="tx"><b>${k+1}.</b> ${txt(R.r)||'<span class="mut">chưa có tỷ lệ</span>'}${m.ru?' <span class="chip" title="Dùng lại tỷ lệ và sơ đồ của đợt trước">dùng lại</span>':''}</td><td class="ly"><input type="number" min="0" data-b="${id}" data-m="${k}" data-lf value="${escHtml(R.L)}" class="${m.lf!=null?'lock':''}"></td><td><input type="number" min="0" step="any" data-b="${id}" data-m="${k}" data-len value="${escHtml(m.len||'')}" placeholder="${u}"></td>${S.sizes.map((_,i)=>`<td><input type="number" min="0" data-b="${id}" data-m="${k}" data-r="${i}" class="${m.lock?'lock':'auto'}" value="${escHtml(R.r[i]||'')}"></td>`).join('')}<td>${fmt(R.pcs,0)}</td><td>${R.sr}</td><td>${R.tab}</td><td>${R.fab?fmt(R.fab):''}</td><td><button data-am="${id}:${k}" title="Auto riêng dòng này"${AUTO_BUSY?' disabled':''}>${AUTO_BUSY&&AUTO_BUSY_ROW===`${b.id}:${k}`?'Đang tính…':'Auto'}</button> <button data-dm="${id}:${k}" aria-label="Xóa sơ đồ">×</button></td></tr><tr class="rm"><td class="tx">Còn lại sau sơ đồ ${k+1}</td><td></td><td></td>${R.after.map((x,i)=>`<td>${c.need[i]?(x>0?fmt(x,0):'·'):''}</td>`).join('')}<td>${fmt(sm(R.after),0)}</td><td colspan="4"></td></tr>`}).join('');
-  const bal=S.sizes.map((_,i)=>{const d=c.cut[i]-c.need[i];return`<td class="${d==0?'ok':(d<0?'bad':'')}">${c.need[i]?(d==0?'OK':(d>0?'+':'')+d):''}</td>`}).join('');
-  const bufRow=c.use?`<tr class="bf"><td class="tx">Dự phòng (+) theo quy tắc, sửa được${c.capd.some(Boolean)?` <span class="bad">⚠ size ${S.sizes.filter((_,i)=>c.capd[i]).map(escHtml).join(", ")}: dự phòng vượt tổng số lượng các lần cắt sau nên đã giảm cho bằng</span>`:""}</td><td></td><td></td>${S.sizes.map((_,i)=>`<td>${c.real[i]?`<input type="number" min="0" data-b="${id}" data-bo="${i}" value="${b.bufOv&&b.bufOv[i]!=null&&b.bufOv[i]!==''?escHtml(b.bufOv[i]):''}" placeholder="${escHtml(c.rule[i])}">`:''}</td>`).join('')}<td>${fmt(sm(c.buf),0)}</td><td colspan="4"></td></tr>`:'';
-  const adjRow=!c.first&&c.adj.some(x=>x)?`<tr class="bf"><td class="tx">Trừ bù dự phòng ${c.last?'(đợt cuối) theo số đã cắt các đợt trước':'(dự phòng lớn hơn đợt cuối nên trừ lùi sang đợt này)'}</td><td></td><td></td>${c.adj.map(x=>`<td class="${x<0?'bad':''}">${x?(x>0?'−'+fmt(x,0):'+'+fmt(-x,0)):''}</td>`).join('')}<td>${fmt(sm(c.adj),0)}</td><td colspan="4"></td></tr>`:'';
-  const allocH=c.alloc?`<div class="sc"><table style="margin-top:10px"><thead><tr><th>Phân bổ về từng PO (từ trên xuống; dự phòng vào đợt đầu, dư dồn đợt cuối)</th>${S.sizes.map(s=>`<th>${escHtml(s)}</th>`).join('')}<th>Tổng</th><th>Vải (${u})</th></tr></thead><tbody>${c.alloc.map(x=>`<tr><td class="tx">${escHtml(x.l.po)} · ${escHtml(mcOf(mat,x.l))}</td>${x.a.map((v,i)=>{const d=v-x.base[i];return`<td class="${v<x.tg[i]?'bad':''}">${x.base[i]||v?fmt(v,0)+(d>0?` <span class="ok">(+${d})</span>`:(d<0?` <span class="mut">(${d})</span>`:'')):''}</td>`}).join('')}<td><b>${fmt(x.pcs,0)}</b></td><td>${x.fab?fmt(x.fab):''}</td></tr>`).join('')}</tbody></table></div>`:'';
-  return`${ttl}<div class="box">${hd}<div class="sc"><table><thead><tr><th>Sơ đồ (tỉ lệ)</th><th>Lớp</th><th>Dài sơ đồ (${u})</th>${S.sizes.map(s=>`<th>${escHtml(s)}</th>`).join('')}<th>Tổng con</th><th>Tỷ lệ</th><th>Bàn</th><th>Vải cần (${u})</th><th></th></tr></thead><tbody>
-  <tr class="sm"><td class="tx">Đơn hàng${P.extra?` (+${P.extra}% cắt thêm)`:''}</td><td></td><td></td>${c.need0.map(x=>`<td>${x||''}</td>`).join('')}<td>${fmt(sm(c.need0),0)}</td><td colspan="4"></td></tr>${bufRow}${adjRow}
-  <tr class="sm"><td class="tx"><b>Số lượng cần cắt</b></td><td></td><td></td>${c.need.map(x=>`<td><b>${x||''}</b></td>`).join('')}<td><b>${fmt(c.qty,0)}</b></td><td colspan="4"></td></tr>
-  ${body||`<tr><td colspan="${n+8}" class="mut">${c.qty==0&&c.idx>0?'Đợt này đã đủ nhờ số dư đã cắt ở đợt trước.':'Chưa có sơ đồ. Bấm Auto hoặc Thêm sơ đồ để nhập tay.'}</td></tr>`}
-  </tbody><tfoot><tr><td class="tx">Đã cắt</td><td>${fmt(c.tl,0)}</td><td></td>${c.cut.map((x,i)=>`<td>${c.need[i]?fmt(x,0):''}</td>`).join('')}<td>${fmt(sm(c.cut),0)}</td><td></td><td>${c.tt}</td><td>${c.tv?fmt(c.tv):''}</td><td></td></tr><tr><td class="tx">+/-</td><td></td><td></td>${bal}<td colspan="5"></td></tr></tfoot></table></div>${allocH}
-  <div class="note">${b.note?escHtml(b.note):''}${c.tv&&c.qty?` Định mức (trên số cần cắt): <b>${fmt(c.tv/c.qty,4)} ${u}/con</b>.`:''}${c.rem.some(x=>x>0)?' <span class="bad">Còn thiếu: '+c.rem.map((x,i)=>x?escHtml(S.sizes[i])+' '+x:'').filter(Boolean).join(', ')+'</span>':''}</div></div>`}).join('')+'</div>'):(hidCnt?`<div class="box mut">Đang ẩn toàn bộ ${hidCnt} dòng KHSX của nguyên liệu này. Bấm "Hiện tất cả" ở bảng KHSX để xem lại.</div>`:'');
+  const body=b.m.map((m,k)=>{const R=c.rows[k];return`<tr class="mk"><td class="tx"><b>${k+1}.</b> ${txt(R.r)||'<span class="mut">chưa có tỷ lệ</span>'}${m.ru?' <span class="chip" title="Dùng lại tỷ lệ và sơ đồ của đợt trước">dùng lại</span>':''}</td><td class="ly"><input type="number" min="0" data-b="${id}" data-m="${k}" data-lf value="${escHtml(R.L)}" class="${m.lf!=null?'lock':''}"></td><td><input type="number" min="0" step="any" data-b="${id}" data-m="${k}" data-len value="${escHtml(m.len||'')}" placeholder="${u}"></td>${gs.map((_,i)=>`<td><input type="number" min="0" data-b="${id}" data-m="${k}" data-r="${i}" class="${m.lock?'lock':'auto'}" value="${escHtml(R.r[i]||'')}"></td>`).join('')}<td>${fmt(R.pcs,0)}</td><td>${R.sr}</td><td>${R.tab}</td><td>${R.fab?fmt(R.fab):''}</td><td class="mk-note"><input type="text" maxlength="200" data-b="${id}" data-m="${k}" data-mnote="1" value="${escHtml(m.note||'')}" placeholder="Ghi chú"></td><td><button data-am="${id}:${k}" title="Auto riêng dòng này"${AUTO_BUSY?' disabled':''}>${AUTO_BUSY&&AUTO_BUSY_ROW===`${b.id}:${k}`?'Đang tính…':'Auto'}</button> <button data-dm="${id}:${k}" aria-label="Xóa sơ đồ">×</button></td></tr><tr class="rm"><td class="tx">Còn lại sau sơ đồ ${k+1}</td><td></td><td></td>${R.after.map((x,i)=>`<td>${c.need[i]?(x>0?fmt(x,0):'·'):''}</td>`).join('')}<td>${fmt(sm(R.after),0)}</td><td colspan="5"></td></tr>`}).join('');
+  const bal=gs.map((_,i)=>{const d=c.cut[i]-c.need[i];return`<td class="${d==0?'ok':(d<0?'bad':'')}">${c.need[i]?(d==0?'OK':(d>0?'+':'')+d):''}</td>`}).join('');
+  const bufRow=c.use?`<tr class="bf"><td class="tx">Dự phòng (+) theo quy tắc, sửa được${c.capd.some(Boolean)?` <span class="bad">⚠ size ${gs.filter((_,i)=>c.capd[i]).map(escHtml).join(", ")}: dự phòng vượt tổng số lượng các lần cắt sau nên đã giảm cho bằng</span>`:""}</td><td></td><td></td>${gs.map((_,i)=>`<td>${c.real[i]?`<input type="number" min="0" data-b="${id}" data-bo="${i}" value="${b.bufOv&&b.bufOv[i]!=null&&b.bufOv[i]!==''?escHtml(b.bufOv[i]):''}" placeholder="${escHtml(c.rule[i])}">`:''}</td>`).join('')}<td>${fmt(sm(c.buf),0)}</td><td colspan="5"></td></tr>`:'';
+  const adjRow=!c.first&&c.adj.some(x=>x)?`<tr class="bf"><td class="tx">Trừ bù dự phòng ${c.last?'(đợt cuối) theo số đã cắt các đợt trước':'(dự phòng lớn hơn đợt cuối nên trừ lùi sang đợt này)'}</td><td></td><td></td>${c.adj.map(x=>`<td class="${x<0?'bad':''}">${x?(x>0?'−'+fmt(x,0):'+'+fmt(-x,0)):''}</td>`).join('')}<td>${fmt(sm(c.adj),0)}</td><td colspan="5"></td></tr>`:'';
+  const allocH=c.alloc?`<div class="sc"><table style="margin-top:10px"><thead><tr><th>Phân bổ về từng PO (từ trên xuống; dự phòng vào đợt đầu, dư dồn đợt cuối)</th>${gs.map(s=>`<th>${escHtml(s)}</th>`).join('')}<th>Tổng</th><th>Vải (${u})</th></tr></thead><tbody>${c.alloc.map(x=>`<tr><td class="tx">${escHtml(x.l.po)} · ${escHtml(mcOf(mat,x.l))}</td>${x.a.map((v,i)=>{const d=v-x.base[i];return`<td class="${v<x.tg[i]?'bad':''}">${x.base[i]||v?fmt(v,0)+(d>0?` <span class="ok">(+${d})</span>`:(d<0?` <span class="mut">(${d})</span>`:'')):''}</td>`}).join('')}<td><b>${fmt(x.pcs,0)}</b></td><td>${x.fab?fmt(x.fab):''}</td></tr>`).join('')}</tbody></table></div>`:'';
+  return`${ttl}<div class="box">${hd}<div class="sc"><table><thead><tr><th>Sơ đồ (tỉ lệ)</th><th>Lớp</th><th>Dài sơ đồ (${u})</th>${gs.map(s=>`<th>${escHtml(s)}</th>`).join('')}<th>Tổng con</th><th>Tỷ lệ</th><th>Bàn</th><th>Vải cần (${u})</th><th>Ghi chú</th><th></th></tr></thead><tbody>
+  <tr class="sm"><td class="tx">Đơn hàng${P.extra?` (+${P.extra}% cắt thêm)`:''}</td><td></td><td></td>${c.need0.map(x=>`<td>${x||''}</td>`).join('')}<td>${fmt(sm(c.need0),0)}</td><td colspan="5"></td></tr>${bufRow}${adjRow}
+  <tr class="sm"><td class="tx"><b>Số lượng cần cắt</b></td><td></td><td></td>${c.need.map(x=>`<td><b>${x||''}</b></td>`).join('')}<td><b>${fmt(c.qty,0)}</b></td><td colspan="5"></td></tr>
+  ${body||`<tr><td colspan="${gn+9}" class="mut">${c.qty==0&&c.idx>0?'Đợt này đã đủ nhờ số dư đã cắt ở đợt trước.':'Chưa có sơ đồ. Bấm Auto hoặc Thêm sơ đồ để nhập tay.'}</td></tr>`}
+  </tbody><tfoot><tr><td class="tx">Đã cắt</td><td>${fmt(c.tl,0)}</td><td></td>${c.cut.map((x,i)=>`<td>${c.need[i]?fmt(x,0):''}</td>`).join('')}<td>${fmt(sm(c.cut),0)}</td><td></td><td>${c.tt}</td><td>${c.tv?fmt(c.tv):''}</td><td></td><td></td></tr><tr><td class="tx">+/-</td><td></td><td></td>${bal}<td colspan="6"></td></tr></tfoot></table></div>${allocH}
+  <div class="note">${b.note?escHtml(b.note):''}${c.tv&&c.qty?` Định mức (trên số cần cắt): <b>${fmt(c.tv/c.qty,4)} ${u}/con</b>.`:''}${c.rem.some(x=>x>0)?' <span class="bad">Còn thiếu: '+c.rem.map((x,i)=>x?escHtml(gs[i])+' '+x:'').filter(Boolean).join(', ')+'</span>':''}</div></div>`}).join('')+'</div>'):(hidCnt?`<div class="box mut">Đang ẩn toàn bộ ${hidCnt} dòng KHSX của nguyên liệu này. Bấm "Hiện tất cả" ở bảng KHSX để xem lại.</div>`:'');
  $('#sumt').textContent='Tổng hợp · '+mat.name;$('#sum').innerHTML=summary(mat);
  const xhn=$('#xhidnote');if(xhn){if(hidCnt>0){xhn.textContent=`Đang ẩn ${hidCnt} dòng KHSX của nguyên liệu này, file xuất sẽ không có các dòng đó.`;xhn.hidden=false}else{xhn.textContent='';xhn.hidden=true}}
  if(curFocus&&curFocus.sel){
@@ -1659,7 +1836,8 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,mat=cm();
  if(d.p){const raw=String(t.value??'').trim();mat.p[d.p]=raw===''?'':(Number.isFinite(Number(raw))?Number(raw):raw)}
  else if(d.unit!==undefined)mat.unit=t.value==='yd'?'yd':'m';
  else if(d.mname)mat.name=t.value;
- else if(d.s!==undefined)S.sizes[+d.s]=t.value;
+ else if(d.grpname!==undefined){const gs=normalizeMatGroups(mat,S.sizes);const g=gs[+d.grpname];if(g){const raw=String(t.value??'').trim();g.name=(raw||defaultGroupName(g.from,g.to,S.sizes)).slice(0,60)}}
+ else if(d.s!==undefined)renameSizeAt(+d.s,t.value);
  else if(d.f){lineOf(d.l)[d.f]=t.value}
  else if(d.q!==undefined)lineOf(d.l).q[+d.q]=t.value;
  else if(d.meta){S.meta[d.meta]=t.value;save();return}
@@ -1673,6 +1851,7 @@ document.addEventListener('change',e=>{const t=e.target,d=t.dataset,mat=cm();
  else if(d.r!==undefined){const b=findB(d.b),m=b.m[+d.m];m.r[+d.r]=+t.value||0;m.lock=true;m.ru=false}
  else if(d.lf!==undefined){const m=findB(d.b).m[+d.m];m.lf=t.value===''?null:+t.value;if(m.lf!=null)m.lock=true}
  else if(d.len!==undefined)findB(d.b).m[+d.m].len=t.value;
+ else if(d.mnote!==undefined)findB(d.b).m[+d.m].note=String(t.value??'').slice(0,200);
  else return;
  save();render()});
 document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;if(d.mok){const f=PEND;closeAsk();if(f)f();return}
@@ -1696,8 +1875,10 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
   },true);
   return;
  }
- else if(d.addmat){S.mats.push({id:uid(),name:'Nguyên liệu '+(S.mats.length+1),unit:'m',p:{...S.mats[0].p,waste:DP.waste,tol:DP.tol,extDm:DP.extDm},mc:{},hid:{},custDm:{},custFab:{},blocks:[]});S.cur=S.mats.length-1}
- else if(d.copymat){const src=S.mats[S.cur],d0=new Date(),p2=n=>String(n).padStart(2,'0'),stamp=`${p2(d0.getDate())}/${p2(d0.getMonth()+1)} ${p2(d0.getHours())}:${p2(d0.getMinutes())}`,clone=JSON.parse(JSON.stringify(src));clone.id=uid();clone.name=`${src.name} (bản sao ${stamp})`;clone.unit=src.unit==='yd'?'yd':'m';clone.p={...DP,...(clone.p||{})};clone.mc=clone.mc||{};clone.hid=(clone.hid&&typeof clone.hid==='object'&&!Array.isArray(clone.hid))?clone.hid:{};clone.custDm=clone.custDm||{};clone.custFab=clone.custFab||{};clone.blocks=(clone.blocks||[]).map(b=>({...b,id:uid()}));S.mats.splice(S.cur+1,0,clone);S.cur=S.cur+1;SEL={};MSG=`Đã sao chép "${src.name}" thành "${clone.name}".`}
+ else if(d.addmat){S.mats.push({id:uid(),name:'Nguyên liệu '+(S.mats.length+1),unit:'m',p:{...S.mats[0].p,waste:DP.waste,tol:DP.tol,extDm:DP.extDm},mc:{},hid:{},custDm:{},custFab:{},groups:S.sizes.map((_,i)=>({from:i,to:i,name:defaultGroupName(i,i,S.sizes)})),blocks:[]});S.cur=S.mats.length-1}
+ else if(d.copymat){const src=S.mats[S.cur],d0=new Date(),p2=n=>String(n).padStart(2,'0'),stamp=`${p2(d0.getDate())}/${p2(d0.getMonth()+1)} ${p2(d0.getHours())}:${p2(d0.getMinutes())}`,clone=JSON.parse(JSON.stringify(src));clone.id=uid();clone.name=`${src.name} (bản sao ${stamp})`;clone.unit=src.unit==='yd'?'yd':'m';clone.p={...DP,...(clone.p||{})};clone.mc=clone.mc||{};clone.hid=(clone.hid&&typeof clone.hid==='object'&&!Array.isArray(clone.hid))?clone.hid:{};clone.custDm=clone.custDm||{};clone.custFab=clone.custFab||{};normalizeMatGroups(clone,S.sizes);clone.blocks=(clone.blocks||[]).map(b=>({...b,id:uid()}));S.mats.splice(S.cur+1,0,clone);S.cur=S.cur+1;SEL={};MSG=`Đã sao chép "${src.name}" thành "${clone.name}".`}
+ else if(d.grpjoin!==undefined){applyMatGroupChange(mat,mt=>joinSizeGroupAt(mt,+d.grpjoin));return}
+ else if(d.grpsplit!==undefined){applyMatGroupChange(mat,mt=>splitSizeGroupAt(mt,+d.grpsplit));return}
  else if(d.applycustdm){
   const{L}=sumData(mat),u=matUnit(mat);
   if(!L.length){MSG='Chưa có màu nào trong KHSX để áp định mức.';render();return}
@@ -1715,7 +1896,7 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
  else if(d.delmat){if(S.cur>0){const id=mat.id;ask('Xóa nguyên liệu "'+mat.name+'"?','Toàn bộ hạch toán của nguyên liệu này sẽ bị xóa và không khôi phục được.','Xóa','Giữ lại',()=>{const i=S.mats.findIndex(m=>m.id===id);if(i>0){S.mats.splice(i,1);S.cur=0;SEL={}}save();render()})}return}
  else if(d.auto){runAutoBlockAction(mat,findB(d.auto),'next');return}
  else if(d.prev){runAutoBlockAction(mat,findB(d.prev),'prev');return}
- else if(d.addm){const b=findB(d.addm);b.m.push({r:S.sizes.map(()=>0),lock:true,len:''});b.alt=null}
+ else if(d.addm){const b=findB(d.addm);b.m.push({r:Array(msizes(mat).length).fill(0),lock:true,len:'',note:''});b.alt=null}
  else if(d.clr){const b=findB(d.clr);b.m=[];b.note='';b.alt=null}
  else if(d.am){const[a,k]=d.am.split(':');runRowAutoAction(mat,findB(a),+k);return}
  else if(d.dm){const[a,k]=d.dm.split(':'),b=findB(a);b.m.splice(+k,1);b.alt=null}
@@ -1728,8 +1909,8 @@ document.addEventListener('click',e=>{const t=e.target,d=t.dataset;if(!d)return;
    ask('Xóa dòng "'+(l.po||'PO')+' · '+(l.color||'')+'"?','Dòng kế hoạch này sẽ bị xóa khỏi tất cả nguyên liệu.'+(has?' Các sơ đồ đã tính có liên quan sẽ mất.':'')+(mult?' Lần cắt gộp chứa dòng này sẽ phải tính lại.':'')+' Không thể khôi phục.','Xóa','Giữ lại',()=>{S.plan=S.plan.filter(x=>x.id!==id);delete SEL[id];S.mats.forEach(m=>{if(m.hid)delete m.hid[id];if(m.mc)delete m.mc[id]});save();render()})}return}
  else if(t.id=='addJob')S.plan.push({id:uid(),po:'PO mới',color:S.plan.length?S.plan[S.plan.length-1].color:'Màu',q:[]});
  else if(t.id=='pasteKhsx'){openPasteModal();return}
- else if(t.id=='addSize')S.sizes.push('Size');
- else if(t.id=='delSize'&&S.sizes.length>1){S.sizes.pop();S.plan.forEach(l=>l.q.length=S.sizes.length);S.mats.forEach(m=>m.blocks.forEach(b=>{b.alt=null;if(Array.isArray(b.bufOv)&&b.bufOv.length>S.sizes.length)b.bufOv.length=S.sizes.length;b.m.forEach(x=>x.r.length=S.sizes.length)}))}
+ else if(t.id=='addSize'){const oldSizes=S.sizes.slice();S.sizes.push('Size');const ni=S.sizes.length-1;S.mats.forEach(mt=>{normalizeMatGroups(mt,oldSizes);mt.groups.push({from:ni,to:ni,name:defaultGroupName(ni,ni,S.sizes)});(mt.blocks||[]).forEach(b=>{b.alt=null})})}
+ else if(t.id=='delSize'&&S.sizes.length>1){const oldSizes=S.sizes.slice();S.sizes.pop();const n=S.sizes.length;S.plan.forEach(l=>l.q.length=n);S.mats.forEach(m=>{const gs=normalizeMatGroups(m,oldSizes);const last=gs[gs.length-1];let removed=false;if(last.from===last.to){gs.pop();removed=true}else{const wasDef=last.name===defaultGroupName(last.from,last.to,oldSizes);last.to--;if(wasDef)last.name=defaultGroupName(last.from,last.to,S.sizes)}const gn=gs.length;m.blocks.forEach(b=>{b.alt=null;if(removed){if(Array.isArray(b.bufOv)&&b.bufOv.length>gn)b.bufOv.length=gn;b.m.forEach(x=>{if(Array.isArray(x.r))x.r.length=gn})}})})}
  else if(t.id=='autoAll'){runAutoAllAction(mat);return}
  else if(t.id=='xRep'||t.id=='xCut'){exportXlsx(t.id=='xCut'?'cut':'rep',$('#xscope').value);return}
  else if(d.split){const b=findB(d.split);setGroups(mat,mat.blocks.flatMap(x=>x===b?x.lines.map(l=>[l]):[x.lines]))}
@@ -1771,7 +1952,7 @@ const ordersOf=cid=>ORDERS_BY_CUST[cid]||[];
 const totalOrdersCount=()=>CUSTOMERS.reduce((s,c)=>s+ordersOf(c.id).length,0);
 const WHATS_NEW_KEY='htbc_whatsnew_seen';
 const WHATS_NEW={
- id:'2026-12-13',
+ id:'2026-12-17',
  title:'Có gì mới',
  items:[
   'Dời vị trí size: dưới tên mỗi size trong KHSX có nút ◀ ▶ để dời size lên trước hoặc về sau (ví dụ thêm size 3XS, 2XS rồi dời lên đầu). Số liệu hạch toán đi theo size.',
@@ -1780,7 +1961,9 @@ const WHATS_NEW={
   'Tải bản Windows: có thêm bản Portable (không cần cài đặt); mọi bản tải về là tệp .zip, giải nén rồi bấm đôi tệp bên trong.',
   'Nút Góp ý: gửi lỗi hoặc đề xuất cho nhà phát triển ngay trong ứng dụng.',
   'Đơn vị vải Mét / Yard: chọn riêng cho từng nguyên liệu ở phần thông số; có nút Quy đổi số đã nhập (1 yard = 0,9144 m); nhãn, phiếu cắt và báo cáo Excel đổi theo đơn vị.',
-  'Hoàn tác / Làm lại: hai nút cạnh nút Lưu (Ctrl+Z, Ctrl+Y) để quay lại hoặc làm lại các thay đổi trên mã hàng, kể cả sau khi bấm Auto.'
+  'Hoàn tác / Làm lại: hai nút cạnh nút Lưu (Ctrl+Z, Ctrl+Y) để quay lại hoặc làm lại các thay đổi trên mã hàng, kể cả sau khi bấm Auto.',
+  'Cột Ghi chú trong bảng hạch toán: ghi chú riêng cho từng dòng tỉ lệ sơ đồ, hiện trong báo cáo và phiếu cắt Excel.',
+  'Gộp nhóm size theo từng nguyên liệu: gộp các size liền kề nhau (ví dụ XS-S, M-XL) để hạch toán và giác sơ đồ chung một tỉ lệ, số lượng KHSX vẫn nhập theo từng size.'
  ]
 };
 let FB_SEND_BUSY=false,FB_LAST_SENT_AT=0;
@@ -1955,7 +2138,7 @@ function normalizeS(raw){
  if(s.meta.buyer==null)s.meta.buyer='';
  if(s.meta.by==null)s.meta.by='';
  s.cur=typeof s.cur==='number'&&s.cur>=0&&s.cur<s.mats.length?s.cur:0;
- s.mats.forEach(m=>{m.unit=m.unit==='yd'?'yd':'m';m.p={...DP,...(m.p||{})};if(m.p.end===0.03)m.p.end=0.02;m.mc=m.mc||{};m.hid=(m.hid&&typeof m.hid==='object'&&!Array.isArray(m.hid))?m.hid:{};m.custDm=(m.custDm&&typeof m.custDm==='object'&&!Array.isArray(m.custDm))?m.custDm:{};m.custFab=(m.custFab&&typeof m.custFab==='object'&&!Array.isArray(m.custFab))?m.custFab:{};m.blocks=Array.isArray(m.blocks)?m.blocks:[]});
+ s.mats.forEach(m=>{m.unit=m.unit==='yd'?'yd':'m';m.p={...DP,...(m.p||{})};if(m.p.end===0.03)m.p.end=0.02;m.mc=m.mc||{};m.hid=(m.hid&&typeof m.hid==='object'&&!Array.isArray(m.hid))?m.hid:{};m.custDm=(m.custDm&&typeof m.custDm==='object'&&!Array.isArray(m.custDm))?m.custDm:{};m.custFab=(m.custFab&&typeof m.custFab==='object'&&!Array.isArray(m.custFab))?m.custFab:{};normalizeMatGroups(m,s.sizes);m.blocks=Array.isArray(m.blocks)?m.blocks:[];m.blocks.forEach(b=>{if(b&&Array.isArray(b.m)){b.m.forEach(row=>{if(row&&typeof row==='object')row.note=String(row.note??'').slice(0,200)})}})});
  return s;
 }
 
@@ -2205,7 +2388,8 @@ function syncInputToState(t){
  if(d.meta){S.meta[d.meta]=t.value;return true}
  if(d.p){const raw=String(t.value??'').trim();mat.p[d.p]=raw===''?'':(Number.isFinite(Number(raw))?Number(raw):raw);syncParValidationUi(mat.p,mat);return true}
  if(d.mname){mat.name=t.value;return true}
- if(d.s!==undefined){S.sizes[+d.s]=t.value;return true}
+ if(d.grpname!==undefined){const gs=normalizeMatGroups(mat,S.sizes);const g=gs[+d.grpname];if(g){g.name=String(t.value??'').slice(0,60);return true}}
+ if(d.s!==undefined){renameSizeAt(+d.s,t.value);return true}
  if(d.f){const l=lineOf(d.l);if(l){l[d.f]=t.value;return true}}
  if(d.q!==undefined){const l=lineOf(d.l);if(l){l.q[+d.q]=t.value;return true}}
  if(d.mc){mat.mc[d.mc]=t.value;return true}
@@ -2216,6 +2400,7 @@ function syncInputToState(t){
  if(d.r!==undefined){const b=findB(d.b),m=b&&b.m[+d.m];if(m){m.r[+d.r]=+t.value||0;m.lock=true;m.ru=false;return true}}
  if(d.lf!==undefined){const b=findB(d.b),m=b&&b.m[+d.m];if(m){m.lf=t.value===''?null:+t.value;if(m.lf!=null)m.lock=true;return true}}
  if(d.len!==undefined){const b=findB(d.b),m=b&&b.m[+d.m];if(m){m.len=t.value;return true}}
+ if(d.mnote!==undefined){const b=findB(d.b),m=b&&b.m[+d.m];if(m){m.note=String(t.value??'').slice(0,200);return true}}
  return false;
 }
 
