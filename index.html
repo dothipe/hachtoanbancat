@@ -152,7 +152,7 @@ select{border-radius:8px;padding:7px 8px}
 .foot a.pill:hover{background:var(--ac);border-color:var(--ac);color:#fff}
 .foot .cp{width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:12px;font-size:12px;color:#86a2a3}
 @media(max-width:640px){.top .in{padding:8px 12px}.brand b{font-size:16px}.top .pill.hide{display:none}}
-@media print{.top,.foot,.seo,#cloudArea,#authSlot,#cpModal,#homeView,#createModal,#pasteModal,#adminModal,#adminActionModal,#winDlModal,#whatsNewModal,#feedbackModal,#testiModal,#allTestiModal{display:none}}
+@media print{.top,.foot,.seo,#cloudArea,#authSlot,#cpModal,#jsonExpModal,#jsonImpModal,#homeView,#createModal,#pasteModal,#adminModal,#adminActionModal,#winDlModal,#whatsNewModal,#feedbackModal,#testiModal,#allTestiModal{display:none}}
 /* ===== Tài khoản & Đám mây ===== */
 .auth-slot{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pill.auth-user{background:var(--acs);border-color:var(--ac);color:var(--ink);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
@@ -343,6 +343,28 @@ a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);co
 .fb-note{font-size:12px;color:var(--mut);line-height:1.5;margin:4px 0 8px}
 @media(max-width:520px){.wn-box,.fb-box{padding:16px 14px 14px;max-height:88vh}.wn-list li{font-size:12.5px;padding:9px 10px 9px 32px}}
 @media(max-width:520px){.windl-box{padding:20px 16px 18px}.windl-head h3{font-size:17px}a.windl-cta{font-size:14px;padding:12px 14px}a.windl-cta.windl-cta-alt{font-size:13px;padding:10px 14px}.windl-port-btns{flex-direction:column}.windl-port-btns a.windl-cta{flex:none}}
+.mdl.jio-layer{z-index:75}
+.jio-box{max-width:620px;max-height:90vh;display:flex;flex-direction:column;border-radius:16px;padding:20px 22px 18px;text-align:left;width:100%}
+.jio-sub{font-size:12px;color:var(--mut);margin:-4px 0 10px;line-height:1.45}
+.jio-tools{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:8px}
+.jio-tools input[type=search]{flex:1 1 200px;text-align:left;background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:7px 10px}
+.jio-cnt{font-size:12px;color:var(--mut);margin-bottom:8px}
+.jio-list{flex:1 1 auto;min-height:120px;max-height:46vh;overflow-y:auto;border:1px solid var(--ln);border-radius:10px;background:var(--bg);padding:6px;display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.jio-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--sf);cursor:pointer;transition:border-color .15s,background .15s}
+.jio-item:hover{border-color:var(--ac)}
+.jio-item.on{border-color:var(--ac);background:color-mix(in srgb,var(--acs) 55%,var(--sf))}
+.jio-item.dup.on{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--sf))}
+.jio-item input[type=checkbox]{flex:0 0 auto;margin:0;width:16px;height:16px}
+.jio-item .info{flex:1;min-width:0;text-align:left}
+.jio-item .info b{display:block;font-size:13px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jio-item .info span{display:block;font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jio-tag{flex:0 0 auto;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.jio-tag.new{background:color-mix(in srgb,var(--ok) 14%,var(--sf));color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 45%,transparent)}
+.jio-tag.dup{background:color-mix(in srgb,var(--bad) 12%,var(--sf));color:var(--bad);border:1px solid color-mix(in srgb,var(--bad) 45%,transparent)}
+.jio-warn{padding:9px 11px;margin-bottom:10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 10%,var(--sf));color:var(--bad);font-size:12px;line-height:1.5}
+.jio-warn ul{margin:4px 0 0;padding-left:18px}
+.jio-undo-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;padding:9px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 10%,var(--sf));color:var(--ink);font-size:12.5px}
+@media(max-width:520px){.jio-box{padding:16px 14px 14px;max-height:88vh}.jio-item{flex-wrap:wrap;gap:6px 8px}}
 </style></head><body><header class="top"><div class="in"><img class="logo" alt="Logo H:N Official" src="images/logo-hn.jpg"><div class="brand"><b>Hạch toán bàn cắt</b><span>Sơ đồ · lớp · bàn · định mức vải</span></div><span class="sp"></span><span class="auth-slot" id="authSlot"></span><button class="pill dl-top" type="button" data-windlopen="1" title="Tải bản cài đặt trên máy tính Windows">Tải bản Windows</button><button class="pill wn-top" type="button" id="btnWhatsNew" data-wnopen="1" title="Xem các cập nhật mới">Có gì mới</button><button class="pill wn-top" type="button" id="btnFeedback" data-fbopen="1" title="Gửi góp ý, báo lỗi cho nhà phát triển">Góp ý</button><button class="pill gbtn" data-gopen="1" type="button">Hướng dẫn</button></div></header>
 <main>
 <div id="cloudArea"></div>
@@ -468,7 +490,9 @@ a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);co
 <li><span class="st-tag st-ok">ĐỦ</span> (xanh): khi lượng vải dư từ <b>0% đến ngưỡng dư nhiều</b> (mặc định 0%–3%).</li>
 <li><span class="st-tag st-warn">DƯ NHIỀU</span> (vàng): khi lượng vải dư vượt trên ngưỡng cho phép (mặc định &gt; 3%).</li>
 <li><b>-</b>: khi chưa nhập cả ĐM khách và Mét vải về, hoặc còn sơ đồ chưa nhập <b>Dài sơ đồ (m)</b>.</li></ul></section><section id="gprofile"><h3>Quản lý hồ sơ, khách hàng và sao chép nguyên liệu</h3><ul><li><b>Bảng điều khiển hồ sơ</b>: bấm nút <b>Hồ sơ &amp; JSON</b> trên Trang chủ (hoặc bấm vào tên tài khoản ở góc trên phải / nút <b>Hồ sơ</b> trong màn hình hạch toán) để mở cửa sổ quản lý dạng cây <b>Khách hàng &rsaquo; Mã hàng</b>.</li>
-<li>Trong bảng điều khiển này bạn có thể: tìm kiếm nhanh theo khách hàng hoặc mã hàng, sắp xếp theo mới cập nhật hoặc theo tên, thêm/đổi tên/xóa khách hàng và mã hàng, <b>Nhân bản</b> mã hàng, <b>Xuất JSON</b> / <b>Nhập JSON</b> để sao lưu (ở chế độ khách Demo vẫn tuân theo giới hạn tối đa 1 mã hàng; sau 14 ngày chưa xuất JSON, Trang chủ sẽ nhắc sao lưu), và <b>Đăng xuất</b> khi đang đăng nhập.</li>
+<li>Trong bảng điều khiển này bạn có thể: tìm kiếm nhanh theo khách hàng hoặc mã hàng, sắp xếp theo mới cập nhật hoặc theo tên, thêm/đổi tên/xóa khách hàng và mã hàng, <b>Nhân bản</b> mã hàng, <b>Xuất JSON</b> / <b>Nhập JSON</b> để sao lưu nhiều đơn cùng lúc (không cần mở đơn trước; sau 14 ngày chưa xuất JSON, Trang chủ sẽ nhắc sao lưu; ở chế độ khách Demo vẫn tuân theo giới hạn tối đa 1 mã hàng mới), và <b>Đăng xuất</b> khi đang đăng nhập.</li>
+<li><b>Xuất JSON nhiều đơn</b>: bấm <b>Xuất JSON</b> sẽ hiện danh sách tất cả mã hàng (kèm tên khách), mặc định chưa tích sẵn để bạn chọn đúng các đơn cần sao lưu (có ô tìm kiếm, nút <b>Chọn tất cả</b> / <b>Bỏ chọn</b>, đếm số đơn đã chọn) rồi tải về <b>một tệp JSON duy nhất</b> (lấy đủ dữ liệu cả khi đơn chỉ lưu trên đám mây).</li>
+<li><b>Nhập JSON, chống ghi đè nhầm và Khôi phục</b>: chọn tệp JSON (cả định dạng nhiều đơn mới lẫn tệp xuất 1 mã hàng cũ), phần mềm liệt kê từng đơn kèm nhãn <b>Mới</b> (tự tích sẵn, nhập luôn không hỏi) hoặc <b>Đã có - sẽ bị ghi đè</b> (so khớp theo mã hàng và khách hàng; mặc định <b>chưa tích</b> để tránh mất dữ liệu). Nếu bạn tích chọn đơn trùng, cảnh báo đỏ sẽ liệt kê rõ các đơn bị đè và yêu cầu bấm <b>Đè dữ liệu hiện tại</b>. Ngay sau khi nhập xong sẽ có thông báo kết quả kèm nút <b>Khôi phục</b> (còn tác dụng trong phiên làm việc trước khi tải lại trang) để xóa các đơn mới vừa thêm và trả lại nguyên vẹn dữ liệu cũ của các đơn bị ghi đè (đồng bộ cả lên đám mây nếu đã đăng nhập Google).</li>
 <li><b>Sao chép nguyên liệu</b>: ngay cạnh tab nguyên liệu đang xem có nút <b>Sao chép</b>. Bấm vào sẽ tạo một bản sao độc lập (có gắn ngày giờ) chứa toàn bộ thông số, sơ đồ, số lớp, dự phòng và màu của nguyên liệu đó để bạn thử phương án khác mà vẫn giữ nguyên bản gốc để đối chiếu như một bản backup. Bản sao có thể đổi tên hoặc xóa bình thường; riêng tab <b>Vải chính</b> gốc không xóa được.</li></ul></section><section id="gq"><h3>Mẹo và câu hỏi thường gặp</h3><dl class="faq"><dt id="guideFaqTitle">Dữ liệu của tôi được lưu ở đâu?</dt><dd id="guideFaqBody">Ở <b>Chế độ khách (Demo)</b> (chưa đăng nhập), bạn dùng thử tối đa <b>1 mã hàng demo</b> và dữ liệu chỉ lưu trên trình duyệt của máy đang dùng. Khi <b>Đăng nhập Google</b>, dữ liệu tự lưu trên tài khoản Google (Firebase) để dùng trên mọi thiết bị; hiện phần mềm <b>đang mở dùng miễn phí</b>.</dd>
 <dt>Tôi có thể thử thay đổi mà không mất bản cũ không?</dt><dd>Có. Bạn có thể dùng nút <b>Nhân bản</b> mã hàng (ở Trang chủ hoặc Bảng điều khiển hồ sơ) để tạo mã hàng bản sao, hoặc bấm nút <b>Sao chép</b> cạnh tab nguyên liệu để tạo bản sao độc lập cho nguyên liệu đang xem và giữ nguyên bản gốc để đối chiếu.</dd>
 <dt>Auto không ra kết quả đẹp hoặc báo không đạt?</dt><dd>Thử tăng <b>Dư tối đa (con/size)</b> lên 2 đến 5, tăng <b>Tỷ lệ lớn nhất</b>, hoặc bấm Auto nhiều lần để xem phương án khác.</dd>
@@ -484,11 +508,14 @@ a.windl-cta.windl-cta-alt:hover{background:var(--acs);border-color:var(--ac2);co
 <dt>Tôi muốn báo lỗi hoặc đề xuất tính năng?</dt><dd>Bấm nút <b>Góp ý</b> ở thanh trên cùng, chọn loại, nhập nội dung rồi bấm <b>Gửi góp ý</b>; nên ghi rõ bạn đã làm gì và thấy gì để nhà phát triển dễ kiểm tra.</dd>
 <dt>Vải của tôi tính bằng yard thì làm sao?</dt><dd>Ở phần thông số nguyên liệu (Bước 1), đổi ô <b>Đơn vị vải</b> sang <b>Yard (yd)</b>. Toàn bộ nhãn dài sơ đồ, đầu bàn, định mức, bảng tổng hợp và file Excel của nguyên liệu đó sẽ đổi sang <b>yd</b> / <b>yd/con</b>. Nếu trước đó bạn đã nhập số theo mét, bấm nút <b>Quy đổi số đã nhập</b> ngay bên cạnh để tự nhân sang yard theo tỉ lệ <b>1 yard = 0,9144 m</b>.</dd>
 <dt>Lỡ bấm xóa hoặc Auto nhầm thì sao?</dt><dd>Bấm nút <b>Hoàn tác</b> (biểu tượng mũi tên quay lại ngay trước nút <b>Lưu</b>) hoặc nhấn <b>Ctrl+Z</b> khi con trỏ không nằm trong ô nhập để khôi phục ngay trạng thái trước đó, kể cả sau khi xóa dòng, xóa sơ đồ, xóa nguyên liệu hay bấm Auto. Nếu muốn khôi phục lại bước vừa hoàn tác, bấm nút <b>Làm lại</b> (hoặc <b>Ctrl+Y</b> / <b>Ctrl+Shift+Z</b>).</dd>
-<dt>Vải phối, vải lót hoặc phụ liệu gộp nhiều size chung một tỉ lệ thì làm sao?</dt><dd>Ở tab nguyên liệu đó, dùng dòng <b>Nhóm size</b> ngay trong phần thông số để bấm nút <b>+</b> gộp các size <b>liền kề nhau</b> (ví dụ <b>XS-S</b>, <b>M-XL</b>). Bảng KHSX vẫn nhập số lượng <b>theo từng size</b> như cũ; phần hạch toán, Auto, Tổng hợp và Excel của nguyên liệu đó tự cộng tổng số lượng các size trong nhóm. Nếu hai size cần gộp đang đứng cách nhau, hãy dùng nút ◀ ▶ ở tiêu đề KHSX để dời chúng về liền kề trước rồi gộp.</dd></dl>
+<dt>Vải phối, vải lót hoặc phụ liệu gộp nhiều size chung một tỉ lệ thì làm sao?</dt><dd>Ở tab nguyên liệu đó, dùng dòng <b>Nhóm size</b> ngay trong phần thông số để bấm nút <b>+</b> gộp các size <b>liền kề nhau</b> (ví dụ <b>XS-S</b>, <b>M-XL</b>). Bảng KHSX vẫn nhập số lượng <b>theo từng size</b> như cũ; phần hạch toán, Auto, Tổng hợp và Excel của nguyên liệu đó tự cộng tổng số lượng các size trong nhóm. Nếu hai size cần gộp đang đứng cách nhau, hãy dùng nút ◀ ▶ ở tiêu đề KHSX để dời chúng về liền kề trước rồi gộp.</dd>
+<dt>Xuất / Nhập JSON có bị ghi đè mất đơn cũ hoặc khôi phục lại được không?</dt><dd>Không lo mất nhầm: khi nhập tệp JSON, các đơn <b>Đã có</b> mặc định <b>chưa tích</b> nên sẽ được bỏ qua giữ nguyên; chỉ khi bạn chủ động tích vào và bấm <b>Đè dữ liệu hiện tại</b> mới ghi đè. Ngay sau khi nhập xong, phần mềm hiện nút <b>Khôi phục</b> trong thông báo kết quả để trả lại dữ liệu cũ trước khi nhập (miễn là bạn chưa tải lại trang). Các tệp JSON cũ xuất từ 1 mã hàng vẫn nhập lại bình thường.</dd></dl>
 <h4>Hoàn tác và Làm lại</h4>
 <p>Hai nút <b>Hoàn tác</b> và <b>Làm lại</b> nằm ngay trước nút <b>Lưu</b> (hoặc dùng phím tắt <b>Ctrl+Z</b> và <b>Ctrl+Y</b> / <b>Ctrl+Shift+Z</b>, trên Mac là phím <b>Cmd</b>, khi con trỏ không đang gõ trong ô nhập) giúp bạn quay lại hoặc làm lại theo từng thao tác trên mã hàng như sửa số, dán từ Excel, xóa dòng/sơ đồ/size/nguyên liệu, đổi đơn vị vải, quy đổi số đo, ẩn/hiện dòng hay dời size. Mỗi lần bấm <b>Auto</b> (hoặc <b>Auto tất cả</b>) được gom thành <b>một bước</b> để hoàn tác gọn về ngay trạng thái trước khi bấm Auto. Lịch sử giữ tối đa <b>60 bước</b> trong bộ nhớ khi đang mở mã hàng; khi mở mã hàng khác, quay về Trang chủ, đăng xuất hoặc tải lại trang thì lịch sử bắt đầu lại.</p>
 <p>Cần phần mềm riêng cho xưởng của bạn, ở bất cứ lĩnh vực nào? Liên hệ Hiệp Hữu Nguyễn: Zalo 0968 210 586, email aosomi@gmail.com, Facebook fb.me/dothipe.</p></section></article></div></div></div>
 <div class="mdl" id="cpModal" hidden><div class="cpbox" role="dialog" aria-modal="true" aria-labelledby="cptl"><div class="gh"><div><b id="cptl">Bảng điều khiển hồ sơ</b><div class="mut" id="cpUserInfo" style="font-size:12px"></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button id="btnExpJson" type="button">Xuất JSON</button><button id="btnImpJson" type="button">Nhập JSON</button><button id="btnLogout" type="button">Đăng xuất</button><button class="p" id="btnLoginCP" type="button" hidden>Đăng nhập Google</button><button class="p" data-cpclose="1" type="button">Đóng</button></div></div><div class="cp-tools"><input id="cpSearch" type="search" placeholder="Tìm tên khách hàng hoặc mã hàng..." autocomplete="off"><select id="cpSort" aria-label="Sắp xếp"><option value="recent">Sắp xếp: Mới cập nhật</option><option value="name">Sắp xếp: Theo tên (A–Z)</option></select><button class="p" id="btnAddCust" type="button">+ Tạo khách hàng</button></div><div class="cp-body" id="cpBody"></div></div></div>
+<div class="mdl jio-layer" id="jsonExpModal" hidden><div class="mbox jio-box" role="dialog" aria-modal="true" aria-labelledby="jexpTitle"><div class="windl-head"><h3 id="jexpTitle">Xuất JSON</h3><button type="button" class="windl-close" id="jexpClose" data-jexpclose="1" aria-label="Đóng" title="Đóng">&times;</button></div><div class="jio-sub">Chọn một hoặc nhiều đơn hàng để tải về một tệp JSON dự phòng.</div><div class="jio-tools"><input id="jexpSearch" type="search" placeholder="Tìm theo mã hàng hoặc khách hàng..." autocomplete="off"><button type="button" id="jexpAll">Chọn tất cả</button><button type="button" id="jexpNone">Bỏ chọn</button></div><div class="jio-cnt" id="jexpCount">Đã chọn 0/0 đơn</div><div class="jio-list" id="jexpList"></div><div class="bad" id="jexpMsg" style="font-size:12px;min-height:16px;margin-bottom:8px"></div><div class="mbt"><button type="button" id="jexpCancel">Hủy</button><button type="button" class="p" id="jexpGo" disabled>Xuất</button></div></div></div>
+<div class="mdl jio-layer" id="jsonImpModal" hidden><div class="mbox jio-box" role="dialog" aria-modal="true" aria-labelledby="jimpTitle"><div class="windl-head"><h3 id="jimpTitle">Nhập JSON</h3><button type="button" class="windl-close" id="jimpClose" data-jimpclose="1" aria-label="Đóng" title="Đóng">&times;</button></div><div class="jio-sub" id="jimpSub"></div><div class="jio-tools"><button type="button" id="jimpAll">Chọn tất cả</button><button type="button" id="jimpNone">Bỏ chọn</button><span class="sp"></span><span class="mut" id="jimpCount" style="font-size:12px"></span></div><div class="jio-list" id="jimpList"></div><div class="jio-warn" id="jimpWarn" hidden></div><div class="bad" id="jimpErr" style="font-size:12px;min-height:16px;margin-bottom:8px"></div><div class="mbt"><button type="button" id="jimpCancel">Hủy</button><button type="button" class="p" id="jimpGo">Nhập</button></div></div></div>
 <div class="mdl topmost" id="createModal" hidden><div class="mbox cobox" role="dialog" aria-modal="true" aria-labelledby="cotl"><h3 id="cotl">Tạo mã hàng mới</h3><p class="mut" style="margin-bottom:12px">Nhập mã hàng và chọn khách hàng để mở màn hình hạch toán trống.</p><div class="co-field"><label for="coCode">Mã hàng <span class="bad">*</span></label><input id="coCode" type="text" maxlength="120" placeholder="Ví dụ: MH-2026-01" autocomplete="off"></div><div class="co-field" id="coCustSelectWrap"><label for="coCustSelect">Khách hàng <span class="bad">*</span></label><div class="co-row"><select id="coCustSelect"></select><button type="button" id="coBtnNewCust">+ Thêm khách hàng mới</button></div></div><div class="co-field" id="coNewCustWrap" hidden><label for="coNewCustName">Tên khách hàng mới <span class="bad">*</span></label><div class="co-row"><input id="coNewCustName" type="text" maxlength="120" placeholder="Nhập tên khách hàng..." autocomplete="off"><button type="button" id="coBtnSaveCust">Chọn luôn</button><button type="button" id="coBtnBackCust">Chọn có sẵn</button></div><div class="mut" id="coNewCustHint" style="font-size:12px;margin-top:4px"></div></div><div class="bad" id="coErr" style="font-size:12px;min-height:18px;margin-bottom:10px"></div><div class="mbt"><button type="button" id="coCancel">Hủy</button><button type="button" class="p" id="coSubmit">Tạo mã hàng</button></div></div></div>
 <div class="mdl topmost" id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><h3 id="mt"></h3><p id="mp"></p><div class="mbt"><button id="mno" data-mno="1"></button><button class="p dg" id="mok" data-mok="1"></button></div></div></div>
 <div class="mdl topmost" id="inmodal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="imt"><h3 id="imt"></h3><p id="imp" style="margin-bottom:10px"></p><input id="inval" type="text" maxlength="120" style="width:100%;text-align:left;border:1px solid var(--ln);border-radius:8px;padding:8px 10px;margin-bottom:14px"><div class="mbt"><button id="inno" type="button">Hủy</button><button class="p" id="inok" type="button">Lưu</button></div></div></div>
@@ -873,6 +900,8 @@ document.addEventListener('keydown',e=>{
    const am=$('#adminModal');if(am&&!am.hidden){closeAdminPanel();return}
    const pm=$('#pasteModal');if(pm&&!pm.hidden){closePasteModal();return}
    const cm=$('#createModal');if(cm&&!cm.hidden){closeCreateOrderModal();return}
+   const jim=$('#jsonImpModal');if(jim&&!jim.hidden){closeJsonImportModal();return}
+   const jem=$('#jsonExpModal');if(jem&&!jem.hidden){closeJsonExportModal();return}
    const cp=$('#cpModal');if(cp&&!cp.hidden){closeControlPanel();return}
    const g=$('#guide');if(g&&!g.hidden){g.hidden=true;try{document.body.style.overflow=''}catch(x){}}
   }
@@ -1952,7 +1981,7 @@ const ordersOf=cid=>ORDERS_BY_CUST[cid]||[];
 const totalOrdersCount=()=>CUSTOMERS.reduce((s,c)=>s+ordersOf(c.id).length,0);
 const WHATS_NEW_KEY='htbc_whatsnew_seen';
 const WHATS_NEW={
- id:'2026-12-17',
+ id:'2026-12-18',
  title:'Có gì mới',
  items:[
   'Dời vị trí size: dưới tên mỗi size trong KHSX có nút ◀ ▶ để dời size lên trước hoặc về sau (ví dụ thêm size 3XS, 2XS rồi dời lên đầu). Số liệu hạch toán đi theo size.',
@@ -1963,7 +1992,8 @@ const WHATS_NEW={
   'Đơn vị vải Mét / Yard: chọn riêng cho từng nguyên liệu ở phần thông số; có nút Quy đổi số đã nhập (1 yard = 0,9144 m); nhãn, phiếu cắt và báo cáo Excel đổi theo đơn vị.',
   'Hoàn tác / Làm lại: hai nút cạnh nút Lưu (Ctrl+Z, Ctrl+Y) để quay lại hoặc làm lại các thay đổi trên mã hàng, kể cả sau khi bấm Auto.',
   'Cột Ghi chú trong bảng hạch toán: ghi chú riêng cho từng dòng tỉ lệ sơ đồ, hiện trong báo cáo và phiếu cắt Excel.',
-  'Gộp nhóm size theo từng nguyên liệu: gộp các size liền kề nhau (ví dụ XS-S, M-XL) để hạch toán và giác sơ đồ chung một tỉ lệ, số lượng KHSX vẫn nhập theo từng size.'
+  'Gộp nhóm size theo từng nguyên liệu: gộp các size liền kề nhau (ví dụ XS-S, M-XL) để hạch toán và giác sơ đồ chung một tỉ lệ, số lượng KHSX vẫn nhập theo từng size.',
+  'Xuất / Nhập JSON nhiều đơn từ Hồ sơ & JSON: không cần mở mã hàng trước; chọn từng đơn cần xuất; khi nhập tự phân biệt đơn Mới và đơn trùng (chưa tích sẵn đơn trùng, cảnh báo rõ khi đè), kèm nút Khôi phục ngay sau khi nhập.'
  ]
 };
 let FB_SEND_BUSY=false,FB_LAST_SENT_AT=0;
@@ -2595,7 +2625,7 @@ function renderHomeView(){
  const sortedCusts=[...CUSTOMERS].sort((a,b)=>String(a.name||'').localeCompare(String(b.name||''),'vi',{sensitivity:'base'}));
  const custOpts=`<option value="">Tất cả khách hàng</option>`+sortedCusts.map(c=>`<option value="${escHtml(c.id)}"${HOME_CUST_FILTER===c.id?' selected':''}>${escHtml(c.name)} (${ordersOf(c.id).length})</option>`).join('');
  const testiHtml=renderTestimonialsSection();
- hv.innerHTML=`<div class="box">${guestBar}${planBar}${pubStatsBar}${backupBar}<div class="home-head"><div><h1>Trang chủ</h1><p class="mut" style="margin:0">${subtitle}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" data-cpopen="1">Hồ sơ &amp; JSON</button><button type="button" class="p home-create-btn" id="btnHomeCreate">+ Tạo mã hàng mới</button></div></div><div class="home-tools"><input id="homeSearch" type="search" placeholder="Tìm theo mã hàng hoặc tên khách hàng..." value="${escHtml(HOME_QUERY)}" autocomplete="off"><select id="homeCustFilter" aria-label="Lọc theo khách hàng">${custOpts}</select></div>${HOME_NOTE?`<div class="ok" style="font-size:12px;margin-bottom:10px">${escHtml(HOME_NOTE)}</div>`:''}<div id="homeList"></div></div>${testiHtml}`;
+ hv.innerHTML=`<div class="box">${guestBar}${planBar}${pubStatsBar}${backupBar}<div class="home-head"><div><h1>Trang chủ</h1><p class="mut" style="margin:0">${subtitle}</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button type="button" data-cpopen="1">Hồ sơ &amp; JSON</button><button type="button" class="p home-create-btn" id="btnHomeCreate">+ Tạo mã hàng mới</button></div></div><div class="home-tools"><input id="homeSearch" type="search" placeholder="Tìm theo mã hàng hoặc tên khách hàng..." value="${escHtml(HOME_QUERY)}" autocomplete="off"><select id="homeCustFilter" aria-label="Lọc theo khách hàng">${custOpts}</select></div>${HOME_NOTE?`<div class="ok" style="font-size:12px;margin-bottom:10px">${escHtml(HOME_NOTE)}</div>`:''}${renderJsonUndoBannerHtml(true)}<div id="homeList"></div></div>${testiHtml}`;
  renderHomeList();
 }
 
@@ -2731,7 +2761,7 @@ function renderCPBody(){
   return`<div class="tree-group"><div class="tree-cust" data-togglecust="${cidEsc}" aria-expanded="${open?'true':'false'}"><span class="tog" aria-hidden="true">${open?'▾':'▸'}</span><div class="info"><b>${hlEsc(c.name,q)} <span class="chip">${totalCustOrds} mã hàng</span>${hasActive?' <span class="chip">Đang chọn</span>':''}</b><span>${escHtml(fmtTs(c.createdAt))||'Khách hàng'}</span></div><div class="acts"><button class="p" type="button" data-addord="${cidEsc}" title="Thêm mã hàng mới cho khách hàng này">+ Mã hàng</button><button class="btn-ico" type="button" data-rencust="${cidEsc}" title="Đổi tên" aria-label="Đổi tên">${ICO_EDIT}</button><button class="btn-ico btn-del" type="button" data-delcust="${cidEsc}" title="Xóa" aria-label="Xóa">${ICO_DEL}</button></div></div>${open?`<div class="tree-children">${ordRows}</div>`:''}</div>`;
  }).join(''):`<div class="mut" style="padding:16px;text-align:center">${q?'Không tìm thấy khách hàng hoặc mã hàng phù hợp.':'Chưa có khách hàng nào. Bấm "+ Tạo khách hàng" để bắt đầu.'}</div>`;
  const statTxt=FB_USER?`${CUSTOMERS.length} khách hàng · ${totalOrders} mã hàng`:`Chế độ Demo · ${CUSTOMERS.length} khách hàng · ${totalOrders}/${GUEST_ORDER_LIMIT} mã hàng`;
- body.innerHTML=`<div class="hd" style="margin:0"><span class="mut">${statTxt}${q?` · khớp ${groups.length} khách hàng`:''}</span><span class="sp"></span>${CP_NOTE?`<span class="ok" style="font-size:12px">${escHtml(CP_NOTE)}</span>`:''}</div>${FB_USER&&CLOUD_LOADING?'<div class="mut">Đang tải dữ liệu từ tài khoản...</div>':''}<div class="tree-list">${treeHtml}</div>`;
+ body.innerHTML=`<div class="hd" style="margin:0"><span class="mut">${statTxt}${q?` · khớp ${groups.length} khách hàng`:''}</span><span class="sp"></span>${CP_NOTE?`<span class="ok" style="font-size:12px">${escHtml(CP_NOTE)}</span>`:''}</div>${renderJsonUndoBannerHtml(false)}${FB_USER&&CLOUD_LOADING?'<div class="mut">Đang tải dữ liệu từ tài khoản...</div>':''}<div class="tree-list">${treeHtml}</div>`;
 }
 
 function renderCloudUI(){
@@ -3221,6 +3251,18 @@ async function migrateGuestOrdersToCloud(){
  );
 }
 
+let JSON_IMPORT_UNDO=null,JSON_UNDO_BUSY=false;
+let JEXP={items:[],sel:new Set(),q:'',busy:false};
+let JIMP=null;
+
+function renderJsonUndoBannerHtml(forHome){
+ if(!JSON_IMPORT_UNDO)return '';
+ const dis=JSON_UNDO_BUSY?' disabled':'';
+ const label=JSON_UNDO_BUSY?'Đang khôi phục...':'Khôi phục';
+ const style=forHome?'margin-bottom:10px':'';
+ return `<div class="jio-undo-bar" style="${style}"><span>${escHtml(JSON_IMPORT_UNDO.summaryText)}</span><button type="button" data-jsonundo="1"${dis}>${label}</button></div>`;
+}
+
 function triggerJsonDownload(name,dataObj){
  const blob=new Blob([JSON.stringify(dataObj,null,2)],{type:'application/json'});
  const u=URL.createObjectURL(blob),a=document.createElement('a');
@@ -3229,18 +3271,145 @@ function triggerJsonDownload(name,dataObj){
  markJsonExported();
 }
 
-function exportJson(){
- if(!ACTIVE_ORDER_ID||VIEW_MODE!=='editor'){
-  CP_NOTE='Hãy mở một mã hàng trước khi xuất JSON.';
-  if(!$('#cpModal').hidden)renderCPBody();
+function jexpFilteredItems(){
+ const q=String(JEXP.q||'').trim().toLowerCase();
+ if(!q)return JEXP.items;
+ return JEXP.items.filter(x=>[x.code,x.custName,x.buyer,x.by].some(v=>String(v||'').toLowerCase().includes(q)));
+}
+
+function renderJsonExportList(){
+ const listEl=$('#jexpList'),cntEl=$('#jexpCount'),goBtn=$('#jexpGo');
+ if(!listEl||!cntEl||!goBtn)return;
+ const total=JEXP.items.length,selCnt=JEXP.sel.size;
+ cntEl.textContent=`Đã chọn ${selCnt}/${total} đơn`;
+ goBtn.disabled=JEXP.busy||selCnt===0;
+ goBtn.textContent=JEXP.busy?'Đang xuất...':'Xuất';
+ const allBtn=$('#jexpAll'),noneBtn=$('#jexpNone');
+ if(allBtn)allBtn.disabled=JEXP.busy||total===0;
+ if(noneBtn)noneBtn.disabled=JEXP.busy||selCnt===0;
+ if(!total){
+  listEl.innerHTML='<div class="mut" style="padding:16px;text-align:center">Chưa có đơn hàng nào để xuất.</div>';
   return;
  }
- const d=new Date(),ds=''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
- const code=String((S.meta&&S.meta.code)||'ma-hang').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'ma-hang';
- const name=`Hach-toan-${code}-${ds}.json`;
- triggerJsonDownload(name,S);
- MSG='Đã xuất file '+name;$('#gmsg').textContent=MSG;
- CP_NOTE='Đã xuất file '+name;if(!$('#cpModal').hidden)renderCPBody();
+ const shown=jexpFilteredItems();
+ if(!shown.length){
+  listEl.innerHTML='<div class="mut" style="padding:16px;text-align:center">Không tìm thấy đơn hàng hoặc khách hàng phù hợp.</div>';
+  return;
+ }
+ const q=String(JEXP.q||'').trim();
+ listEl.innerHTML=shown.map(item=>{
+  const on=JEXP.sel.has(item.key);
+  const titleHtml=item.code?hlEsc(item.code,q):'<span class="mut">(Chưa đặt mã hàng)</span>';
+  const subParts=['Khách: '+item.custName,item.updTxt].filter(Boolean).join(' · ');
+  return `<label class="jio-item${on?' on':''}"><input type="checkbox" data-jexpkey="${escHtml(item.key)}"${on?' checked':''}${JEXP.busy?' disabled':''}><div class="info"><b>${titleHtml}${item.isCur?' <span class="chip">Đang mở</span>':''}</b><span>${hlEsc(subParts,q)}</span></div></label>`;
+ }).join('');
+}
+
+function openJsonExportModal(){
+ const m=$('#jsonExpModal');if(!m)return;
+ const flat=allOrdersFlat();
+ JEXP={
+  items:flat.map(({cust,order})=>({
+   key:cust.id+':'+order.id,
+   custId:cust.id,
+   orderId:order.id,
+   custName:String(cust.name||'').trim()||'Khách hàng',
+   code:String(order.code||'').trim(),
+   buyer:String(order.buyer||'').trim(),
+   by:String(order.by||'').trim(),
+   updTxt:fmtTs(order.updatedAt||order.lastOpenedAt),
+   isCur:VIEW_MODE==='editor'&&ACTIVE_CUST_ID===cust.id&&ACTIVE_ORDER_ID===order.id
+  })),
+  sel:new Set(),
+  q:'',
+  busy:false
+ };
+ const s=$('#jexpSearch');if(s)s.value='';
+ const msg=$('#jexpMsg');if(msg)msg.textContent='';
+ renderJsonExportList();
+ m.hidden=false;
+ setTimeout(()=>{try{(JEXP.items.length?$('#jexpSearch'):$('#jexpCancel')).focus()}catch(e){}},0);
+}
+
+function closeJsonExportModal(){
+ const m=$('#jsonExpModal');if(m)m.hidden=true;
+ JEXP.busy=false;
+}
+
+async function runJsonExport(){
+ if(JEXP.busy||!JEXP.sel.size)return;
+ const chosen=JEXP.items.filter(x=>JEXP.sel.has(x.key));
+ if(!chosen.length)return;
+ JEXP.busy=true;
+ const msg=$('#jexpMsg');if(msg)msg.textContent='';
+ renderJsonExportList();
+ try{
+  const usedCustIds=new Set();
+  const orders=[];
+  for(const item of chosen){
+   const cust=CUSTOMERS.find(c=>c.id===item.custId);
+   const ord=ordersOf(item.custId).find(o=>o.id===item.orderId);
+   if(!cust||!ord)continue;
+   let stObj=null;
+   if(VIEW_MODE==='editor'&&ACTIVE_CUST_ID===item.custId&&ACTIVE_ORDER_ID===item.orderId){
+    stObj=JSON.parse(JSON.stringify(S));
+   }else{
+    let rawState=ord.state;
+    if((!rawState||(typeof rawState==='string'&&!rawState.trim()))&&FB_USER&&window.HTBC_FB){
+     const fresh=await window.HTBC_FB.getOrder(item.custId,item.orderId);
+     if(fresh&&fresh.state){
+      rawState=fresh.state;
+      ord.state=fresh.state;
+     }
+    }
+    if(rawState){
+     try{stObj=typeof rawState==='string'?JSON.parse(rawState):JSON.parse(JSON.stringify(rawState))}catch(e){stObj=null}
+    }
+   }
+   const norm=normalizeS(stObj);
+   if(!norm)throw new Error(`Không đọc được dữ liệu đơn "${item.code||item.orderId}".`);
+   const mCode=String((VIEW_MODE==='editor'&&ACTIVE_CUST_ID===item.custId&&ACTIVE_ORDER_ID===item.orderId?norm.meta&&norm.meta.code:null)??ord.code??(norm.meta&&norm.meta.code)??'').trim().slice(0,120);
+   const mBuyer=String((VIEW_MODE==='editor'&&ACTIVE_CUST_ID===item.custId&&ACTIVE_ORDER_ID===item.orderId?norm.meta&&norm.meta.buyer:null)??ord.buyer??(norm.meta&&norm.meta.buyer)??cust.name??'').trim().slice(0,120);
+   const mBy=String((VIEW_MODE==='editor'&&ACTIVE_CUST_ID===item.custId&&ACTIVE_ORDER_ID===item.orderId?norm.meta&&norm.meta.by:null)??ord.by??(norm.meta&&norm.meta.by)??'').trim().slice(0,120);
+   norm.meta={code:mCode,buyer:mBuyer,by:mBy};
+   usedCustIds.add(cust.id);
+   orders.push({
+    customerId:cust.id,
+    customerName:String(cust.name||'').trim()||'Khách hàng',
+    id:ord.id,
+    code:mCode,
+    buyer:mBuyer,
+    by:mBy,
+    state:norm
+   });
+  }
+  if(!orders.length)throw new Error('Không tìm thấy dữ liệu đơn hàng đã chọn.');
+  const usedCusts=CUSTOMERS.filter(c=>usedCustIds.has(c.id)).map(c=>({id:c.id,name:c.name,createdAt:c.createdAt||null}));
+  const d=new Date(),ds=''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');
+  let name;
+  if(orders.length===1){
+   const cleanCode=String(orders[0].code||'ma-hang').replace(/[^\p{L}\p{N} ._-]/gu,'').trim()||'ma-hang';
+   name=`Hach-toan-${cleanCode}-${ds}.json`;
+  }else{
+   name=`Hach-toan-sao-luu-${ds}.json`;
+  }
+  const bundle={
+   version:1,
+   exportedAt:new Date().toISOString(),
+   customers:usedCusts,
+   orders
+  };
+  triggerJsonDownload(name,bundle);
+  CP_NOTE=`Đã xuất ${orders.length} đơn ra tệp ${name}`;
+  if(VIEW_MODE==='editor'){MSG=CP_NOTE;const gm=$('#gmsg');if(gm)gm.textContent=MSG}
+  closeJsonExportModal();
+  if(!$('#cpModal').hidden)renderCPBody();
+  if(VIEW_MODE==='home'){HOME_NOTE=CP_NOTE;renderHomeView()}
+ }catch(err){
+  if(msg)msg.textContent='Không xuất được JSON: '+((err&&err.message)||'lỗi không rõ.');
+  JEXP.busy=false;
+  renderJsonExportList();
+ }
 }
 
 function exportBackupFromHome(){
@@ -3274,53 +3443,429 @@ function exportBackupFromHome(){
  renderCloudUI();
 }
 
+function parseImportedJsonPayload(txt,fileName){
+ let parsedRaw=null;
+ try{parsedRaw=JSON.parse(txt)}catch(e){throw new Error('Tệp không phải JSON hợp lệ (lỗi cú pháp).')}
+ if(!parsedRaw||typeof parsedRaw!=='object')throw new Error('Cấu trúc tệp JSON không đúng định dạng hạch toán.');
+ const baseName=String(fileName||'').replace(/\.json$/i,'').trim();
+ const custNameById=new Map();
+ if(Array.isArray(parsedRaw.customers)){
+  parsedRaw.customers.forEach(c=>{
+   if(c&&c.id!=null&&c.name)custNameById.set(String(c.id),String(c.name).trim());
+  });
+ }
+ const rawList=Array.isArray(parsedRaw.orders)?parsedRaw.orders:(Array.isArray(parsedRaw)?parsedRaw:null);
+ const entries=[];
+ if(rawList){
+  if(!rawList.length)throw new Error('Tệp JSON không chứa đơn hàng nào.');
+  rawList.forEach((item,idx)=>{
+   if(!item||typeof item!=='object')throw new Error(`Đơn thứ ${idx+1} trong tệp không hợp lệ.`);
+   let stCandidate=(item.state!==undefined)?item.state:item;
+   if(typeof stCandidate==='string'){
+    try{stCandidate=JSON.parse(stCandidate)}catch(e){stCandidate=null}
+   }
+   const norm=normalizeS(stCandidate?JSON.parse(JSON.stringify(stCandidate)):null);
+   if(!norm)throw new Error(`Đơn thứ ${idx+1} trong tệp không đúng định dạng dữ liệu hạch toán.`);
+   const code=String(item.code??(norm.meta&&norm.meta.code)??'').trim().slice(0,120);
+   const custName=String(item.customerName||(item.customerId!=null?custNameById.get(String(item.customerId)):null)||item.buyer||(norm.meta&&norm.meta.buyer)||'').trim().slice(0,120);
+   const buyer=String(item.buyer??(norm.meta&&norm.meta.buyer)??custName??'').trim().slice(0,120);
+   const by=String(item.by??(norm.meta&&norm.meta.by)??'').trim().slice(0,120);
+   norm.meta={code,buyer,by};
+   entries.push({
+    idx,
+    sourceId:item.id?String(item.id):'',
+    sourceCustId:item.customerId?String(item.customerId):'',
+    code,
+    custName,
+    buyer,
+    by,
+    norm
+   });
+  });
+  return{format:'bundle',items:entries};
+ }
+ let singleCandidate=(parsedRaw.state&&typeof parsedRaw.state==='object')?parsedRaw.state:parsedRaw;
+ if(typeof parsedRaw.state==='string'){
+  try{singleCandidate=JSON.parse(parsedRaw.state)}catch(e){singleCandidate=null}
+ }
+ const norm=normalizeS(singleCandidate?JSON.parse(JSON.stringify(singleCandidate)):null);
+ if(!norm)throw new Error('Cấu trúc tệp JSON không đúng định dạng hạch toán.');
+ const code=String(parsedRaw.code||(norm.meta&&norm.meta.code)||baseName||'Mã hàng JSON').trim().slice(0,120);
+ const custName=String(parsedRaw.customerName||parsedRaw.buyer||(norm.meta&&norm.meta.buyer)||'').trim().slice(0,120);
+ const buyer=String(parsedRaw.buyer||(norm.meta&&norm.meta.buyer)||custName||'').trim().slice(0,120);
+ const by=String(parsedRaw.by||(norm.meta&&norm.meta.by)||'').trim().slice(0,120);
+ norm.meta={code,buyer,by};
+ entries.push({
+  idx:0,
+  sourceId:parsedRaw.id?String(parsedRaw.id):'',
+  sourceCustId:parsedRaw.customerId?String(parsedRaw.customerId):'',
+  code,
+  custName,
+  buyer,
+  by,
+  norm
+ });
+ return{format:'single',items:entries};
+}
+
+function matchExistingOrderForImport(entry){
+ const codeKey=String(entry.code||'').trim().toLowerCase();
+ const custKey=String(entry.custName||'').trim().toLowerCase();
+ if(custKey){
+  let cust=CUSTOMERS.find(c=>String(c.name||'').trim().toLowerCase()===custKey)||null;
+  if(!cust&&entry.sourceCustId){
+   const byId=CUSTOMERS.find(c=>c.id===entry.sourceCustId);
+   if(byId&&String(byId.name||'').trim().toLowerCase()===custKey)cust=byId;
+  }
+  if(!cust)return null;
+  const ords=ordersOf(cust.id);
+  let ord=null;
+  if(codeKey)ord=ords.find(o=>String(o.code||'').trim().toLowerCase()===codeKey)||null;
+  if(!ord&&entry.sourceId)ord=ords.find(o=>o.id===entry.sourceId)||null;
+  return ord?{cust,ord}:null;
+ }
+ if(entry.sourceId){
+  for(const c of CUSTOMERS){
+   const hit=ordersOf(c.id).find(o=>o.id===entry.sourceId);
+   if(hit)return{cust:c,ord:hit};
+  }
+ }
+ if(codeKey){
+  const matches=[];
+  CUSTOMERS.forEach(c=>{
+   ordersOf(c.id).forEach(o=>{
+    if(String(o.code||'').trim().toLowerCase()===codeKey)matches.push({cust:c,ord:o});
+   });
+  });
+  if(matches.length){
+   if(ACTIVE_CUST_ID){
+    const activeHit=matches.find(m=>m.cust.id===ACTIVE_CUST_ID);
+    if(activeHit)return activeHit;
+   }
+   matches.sort((a,b)=>orderRecencyMs(b.ord)-orderRecencyMs(a.ord));
+   return matches[0];
+  }
+ }
+ return null;
+}
+
+function renderJsonImportList(){
+ if(!JIMP)return;
+ const listEl=$('#jimpList'),cntEl=$('#jimpCount'),warnEl=$('#jimpWarn'),goBtn=$('#jimpGo'),errEl=$('#jimpErr');
+ if(!listEl||!cntEl||!warnEl||!goBtn)return;
+ const total=JIMP.items.length;
+ const selItems=JIMP.items.filter(x=>x.checked);
+ const newSel=selItems.filter(x=>!x.match);
+ const dupSel=selItems.filter(x=>!!x.match);
+ cntEl.textContent=`Đã chọn ${selItems.length}/${total} đơn`;
+ const allBtn=$('#jimpAll'),noneBtn=$('#jimpNone');
+ if(allBtn)allBtn.disabled=JIMP.busy||total===0;
+ if(noneBtn)noneBtn.disabled=JIMP.busy||selItems.length===0;
+ listEl.innerHTML=JIMP.items.map(item=>{
+  const isDup=!!item.match;
+  const codeTxt=item.code||'(Chưa đặt mã hàng)';
+  const custTxt=item.match?item.match.cust.name:(item.custName||(CUSTOMERS[0]?CUSTOMERS[0].name:'Khách hàng'));
+  const tagHtml=isDup?'<span class="jio-tag dup">Đã có - sẽ bị ghi đè</span>':'<span class="jio-tag new">Mới</span>';
+  const cls=`jio-item${isDup?' dup':''}${item.checked?' on':''}`;
+  const sub=`Khách: ${custTxt}`+(isDup?` · Đè lên "${item.match.ord.code||'(Chưa đặt mã hàng)'}"`:'');
+  return `<label class="${cls}"><input type="checkbox" data-jimpidx="${item.idx}"${item.checked?' checked':''}${JIMP.busy?' disabled':''}><div class="info"><b>${escHtml(codeTxt)}</b><span>${escHtml(sub)}</span></div>${tagHtml}</label>`;
+ }).join('');
+ if(dupSel.length>0){
+  const listHtml=dupSel.map(x=>{
+   const cName=x.match?x.match.cust.name:(x.custName||'Khách hàng');
+   const oCode=x.code||(x.match&&x.match.ord.code)||'(Chưa đặt mã hàng)';
+   return `<li><b>${escHtml(oCode)}</b> (Khách: ${escHtml(cName)})</li>`;
+  }).join('');
+  warnEl.innerHTML=`<b>Cảnh báo ghi đè:</b> Dữ liệu hiện tại của ${dupSel.length} đơn sau sẽ bị ghi đè nếu bạn tiếp tục:<ul>${listHtml}</ul>`;
+  warnEl.hidden=false;
+  goBtn.textContent=JIMP.busy?'Đang nhập...':'Đè dữ liệu hiện tại';
+  goBtn.className='p dg';
+ }else{
+  warnEl.hidden=true;
+  warnEl.innerHTML='';
+  goBtn.textContent=JIMP.busy?'Đang nhập...':(newSel.length?`Nhập ${newSel.length} đơn mới`:'Nhập');
+  goBtn.className='p';
+ }
+ goBtn.disabled=JIMP.busy||selItems.length===0;
+ if(errEl&&JIMP.errMsg)errEl.textContent=JIMP.errMsg;
+ else if(errEl)errEl.textContent='';
+}
+
+function openJsonImportModal(fileName,parsed){
+ const m=$('#jsonImpModal');if(!m)return;
+ const items=parsed.items.map(e=>{
+  const match=matchExistingOrderForImport(e);
+  return{...e,match,checked:!match};
+ });
+ const newCnt=items.filter(x=>!x.match).length,dupCnt=items.length-newCnt;
+ JIMP={fileName,format:parsed.format,items,busy:false,errMsg:''};
+ const sub=$('#jimpSub');
+ if(sub)sub.textContent=`Tệp: ${fileName} (${parsed.format==='single'?'định dạng 1 đơn':'định dạng nhiều đơn'}) · ${newCnt} đơn mới, ${dupCnt} đơn đã có.`;
+ renderJsonImportList();
+ m.hidden=false;
+ setTimeout(()=>{try{$('#jimpGo').focus()}catch(e){}},0);
+}
+
+function closeJsonImportModal(){
+ const m=$('#jsonImpModal');if(m)m.hidden=true;
+ JIMP=null;
+}
+
+async function runJsonImport(){
+ if(!JIMP||JIMP.busy)return;
+ const selItems=JIMP.items.filter(x=>x.checked);
+ if(!selItems.length)return;
+ const newItems=selItems.filter(x=>!x.match);
+ const dupItems=selItems.filter(x=>!!x.match);
+ if(FB_USER&&!checkCloudEditAllowed())return;
+ if(FB_USER&&newItems.length>0&&!checkCloudCreateAllowed())return;
+ if(!FB_USER&&newItems.length>0&&totalOrdersCount()+newItems.length>GUEST_ORDER_LIMIT){
+  JIMP.errMsg=`Chế độ khách (Demo) chỉ hỗ trợ tối đa ${GUEST_ORDER_LIMIT} mã hàng. Hãy đăng nhập Google để nhập thêm đơn mới, hoặc bỏ tích đơn mới và chỉ chọn ghi đè đơn hiện có.`;
+  renderJsonImportList();
+  return;
+ }
+ JIMP.busy=true;JIMP.errMsg='';
+ renderJsonImportList();
+ const undoSnap={isCloud:!!FB_USER,overwritten:[],createdOrders:[],createdCustomerIds:[],summaryText:''};
+ let newCount=0,ovrCount=0;
+ try{
+  // 1. Snapshot all overwritten orders BEFORE mutating anything
+  for(const item of dupItems){
+   const cust=item.match.cust,ord=item.match.ord;
+   let oldStateStr='';
+   if(VIEW_MODE==='editor'&&ACTIVE_CUST_ID===cust.id&&ACTIVE_ORDER_ID===ord.id){
+    oldStateStr=JSON.stringify(S);
+   }else if(typeof ord.state==='string'&&ord.state.trim()){
+    oldStateStr=ord.state;
+   }else if(ord.state&&typeof ord.state==='object'){
+    oldStateStr=JSON.stringify(ord.state);
+   }else if(FB_USER&&window.HTBC_FB){
+    const fresh=await window.HTBC_FB.getOrder(cust.id,ord.id);
+    if(fresh&&fresh.state)oldStateStr=typeof fresh.state==='string'?fresh.state:JSON.stringify(fresh.state);
+   }
+   if(!oldStateStr)throw new Error(`Không đọc được dữ liệu cũ của đơn "${ord.code||ord.id}" để dự phòng khôi phục.`);
+   undoSnap.overwritten.push({
+    customerId:cust.id,
+    orderId:ord.id,
+    oldCode:String(ord.code||''),
+    oldBuyer:String(ord.buyer||''),
+    oldBy:String(ord.by||''),
+    oldStateStr,
+    oldUpdatedAt:ord.updatedAt||null,
+    oldLastOpenedAt:ord.lastOpenedAt||null
+   });
+  }
+  // 2. Apply overwrites
+  const nowMs=Date.now();
+  for(const item of dupItems){
+   const cust=item.match.cust,ord=item.match.ord;
+   const norm=normalizeS(JSON.parse(JSON.stringify(item.norm)));
+   const meta={
+    code:String(item.code||(norm.meta&&norm.meta.code)||ord.code||'').trim().slice(0,120),
+    buyer:String(item.buyer||(norm.meta&&norm.meta.buyer)||ord.buyer||cust.name||'').trim().slice(0,120),
+    by:String(item.by||(norm.meta&&norm.meta.by)||'').trim().slice(0,120)
+   };
+   norm.meta={...meta};
+   const stateStr=JSON.stringify(norm);
+   const isCur=VIEW_MODE==='editor'&&ACTIVE_CUST_ID===cust.id&&ACTIVE_ORDER_ID===ord.id;
+   if(isCur){
+    S=norm;SEL={};MSG='Đã nhập dữ liệu từ JSON';
+    render();
+    histReset(JSON.stringify(S));
+    if(FB_USER)await saveCurrentOrderToCloud();
+    else syncGuestOrderFromState();
+   }else{
+    if(FB_USER&&window.HTBC_FB){
+     await window.HTBC_FB.saveOrder(cust.id,ord.id,meta,stateStr);
+    }
+    const list=ordersOf(cust.id);
+    const idx=list.findIndex(x=>x.id===ord.id);
+    const stamp=FB_USER?new Date():nowMs;
+    if(idx>=0)list[idx]={...list[idx],code:meta.code,buyer:meta.buyer,by:meta.by,state:stateStr,updatedAt:stamp,lastOpenedAt:stamp};
+    if(!FB_USER)saveGuestStore();
+   }
+   EXPANDED_CUSTS.add(cust.id);
+   ovrCount++;
+  }
+  // 3. Apply new orders
+  for(const item of newItems){
+   const custName=String(item.custName||'').trim().slice(0,120);
+   let targetCust=custName?(CUSTOMERS.find(c=>String(c.name||'').trim().toLowerCase()===custName.toLowerCase())||null):null;
+   if(!targetCust&&!custName){
+    if(ACTIVE_CUST_ID)targetCust=CUSTOMERS.find(c=>c.id===ACTIVE_CUST_ID)||null;
+    if(!targetCust)targetCust=CUSTOMERS[0]||null;
+   }
+   if(!targetCust){
+    const newCustName=(custName||'Khách hàng').slice(0,120);
+    if(FB_USER&&window.HTBC_FB){
+     targetCust=await window.HTBC_FB.createCustomer(newCustName);
+    }else{
+     targetCust={id:'gc_'+uid(),name:newCustName,createdAt:Date.now()};
+    }
+    CUSTOMERS.unshift(targetCust);
+    ORDERS_BY_CUST[targetCust.id]=[];
+    undoSnap.createdCustomerIds.push(targetCust.id);
+   }
+   const norm=normalizeS(JSON.parse(JSON.stringify(item.norm)));
+   const meta={
+    code:String(item.code||(norm.meta&&norm.meta.code)||'Mã hàng JSON').trim().slice(0,120),
+    buyer:String(item.buyer||(norm.meta&&norm.meta.buyer)||targetCust.name||'').trim().slice(0,120),
+    by:String(item.by||(norm.meta&&norm.meta.by)||'').trim().slice(0,120)
+   };
+   norm.meta={...meta};
+   const stateStr=JSON.stringify(norm);
+   let createdOrd=null;
+   if(FB_USER&&window.HTBC_FB){
+    createdOrd=await window.HTBC_FB.createOrder(targetCust.id,meta,stateStr);
+    if(USER_PROFILE){
+     if(typeof createdOrd._ordersCreated==='number')USER_PROFILE.ordersCreated=createdOrd._ordersCreated;
+     if(typeof createdOrd._trialOrders==='number')USER_PROFILE.trialOrders=createdOrd._trialOrders;
+    }
+   }else{
+    const t=Date.now();
+    createdOrd={id:'go_'+uid(),customerId:targetCust.id,code:meta.code,buyer:meta.buyer,by:meta.by,state:stateStr,updatedAt:t,lastOpenedAt:t};
+   }
+   if(!ORDERS_BY_CUST[targetCust.id])ORDERS_BY_CUST[targetCust.id]=[];
+   ORDERS_BY_CUST[targetCust.id].unshift(createdOrd);
+   if(!FB_USER)saveGuestStore();
+   EXPANDED_CUSTS.add(targetCust.id);
+   undoSnap.createdOrders.push({customerId:targetCust.id,orderId:createdOrd.id});
+   newCount++;
+  }
+  undoSnap.summaryText=`Đã nhập ${newCount} đơn mới, ghi đè ${ovrCount} đơn`;
+  JSON_IMPORT_UNDO=undoSnap;
+  JSON_UNDO_BUSY=false;
+  CP_NOTE=undoSnap.summaryText;
+  HOME_NOTE=undoSnap.summaryText;
+  closeJsonImportModal();
+  renderCloudUI();
+ }catch(err){
+  JIMP.busy=false;
+  const handled=FB_USER?await handleOrderCreateError(err):false;
+  JIMP.errMsg=handled?'Không thể tạo thêm đơn mới do giới hạn gói tài khoản.':('Không nhập được JSON: '+((err&&err.message)||'lỗi không rõ.'));
+  renderJsonImportList();
+  renderCloudUI();
+ }
+}
+
+async function restoreLastJsonImport(){
+ if(!JSON_IMPORT_UNDO||JSON_UNDO_BUSY)return;
+ const snap=JSON_IMPORT_UNDO;
+ JSON_UNDO_BUSY=true;
+ if(!$('#cpModal').hidden)renderCPBody();
+ if(VIEW_MODE==='home')renderHomeView();
+ try{
+  for(const ov of snap.overwritten){
+   const meta={code:ov.oldCode,buyer:ov.oldBuyer,by:ov.oldBy};
+   const isCur=VIEW_MODE==='editor'&&ACTIVE_CUST_ID===ov.customerId&&ACTIVE_ORDER_ID===ov.orderId;
+   if(isCur){
+    const restoredS=normalizeS(JSON.parse(ov.oldStateStr));
+    if(restoredS){
+     S=restoredS;SEL={};MSG='Đã khôi phục dữ liệu cũ';
+     render();
+     histReset(JSON.stringify(S));
+     if(snap.isCloud&&FB_USER)await saveCurrentOrderToCloud();
+     else syncGuestOrderFromState();
+    }
+   }else{
+    if(snap.isCloud&&FB_USER&&window.HTBC_FB){
+     await window.HTBC_FB.saveOrder(ov.customerId,ov.orderId,meta,ov.oldStateStr);
+    }
+   }
+   const list=ordersOf(ov.customerId);
+   const idx=list.findIndex(x=>x.id===ov.orderId);
+   if(idx>=0){
+    list[idx]={
+     ...list[idx],
+     code:ov.oldCode,
+     buyer:ov.oldBuyer,
+     by:ov.oldBy,
+     state:ov.oldStateStr,
+     ...(ov.oldUpdatedAt?{updatedAt:ov.oldUpdatedAt}:{}),
+     ...(ov.oldLastOpenedAt?{lastOpenedAt:ov.oldLastOpenedAt}:{})
+    };
+   }
+  }
+  for(const cr of snap.createdOrders){
+   if(snap.isCloud&&FB_USER&&window.HTBC_FB){
+    await window.HTBC_FB.deleteOrder(cr.customerId,cr.orderId);
+   }
+   ORDERS_BY_CUST[cr.customerId]=ordersOf(cr.customerId).filter(x=>x.id!==cr.orderId);
+   if(VIEW_MODE==='editor'&&ACTIVE_CUST_ID===cr.customerId&&ACTIVE_ORDER_ID===cr.orderId){
+    ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;VIEW_MODE='home';histReset(null);
+   }
+  }
+  for(const cid of snap.createdCustomerIds){
+   if(ordersOf(cid).length===0){
+    if(snap.isCloud&&FB_USER&&window.HTBC_FB){
+     await window.HTBC_FB.deleteCustomer(cid);
+    }
+    CUSTOMERS=CUSTOMERS.filter(c=>c.id!==cid);
+    delete ORDERS_BY_CUST[cid];
+   }
+  }
+  if(!FB_USER)saveGuestStore();
+  JSON_IMPORT_UNDO=null;
+  JSON_UNDO_BUSY=false;
+  CP_NOTE='Đã khôi phục dữ liệu trước khi nhập JSON.';
+  HOME_NOTE=CP_NOTE;
+  renderCloudUI();
+ }catch(err){
+  JSON_UNDO_BUSY=false;
+  const errMsg='Lỗi khôi phục dữ liệu: '+((err&&err.message)||'vui lòng thử lại.');
+  CP_NOTE=errMsg;HOME_NOTE=errMsg;
+  if(!$('#cpModal').hidden)renderCPBody();
+  if(VIEW_MODE==='home')renderHomeView();
+  showNotice('Không khôi phục được',errMsg);
+ }
+}
+
+$('#jsonExpModal').addEventListener('click',e=>{
+ const t=e.target;
+ if(t.id==='jsonExpModal'||t.id==='jexpCancel'||(t.dataset&&t.dataset.jexpclose)){closeJsonExportModal();return}
+ if(t.id==='jexpAll'){jexpFilteredItems().forEach(x=>JEXP.sel.add(x.key));renderJsonExportList();return}
+ if(t.id==='jexpNone'){jexpFilteredItems().forEach(x=>JEXP.sel.delete(x.key));renderJsonExportList();return}
+ if(t.id==='jexpGo'){runJsonExport();return}
+});
+$('#jsonExpModal').addEventListener('input',e=>{
+ if(e.target&&e.target.id==='jexpSearch'){JEXP.q=e.target.value;renderJsonExportList()}
+});
+$('#jsonExpModal').addEventListener('change',e=>{
+ const t=e.target;
+ if(t&&t.dataset&&t.dataset.jexpkey){
+  if(t.checked)JEXP.sel.add(t.dataset.jexpkey);else JEXP.sel.delete(t.dataset.jexpkey);
+  renderJsonExportList();
+ }
+});
+$('#jsonImpModal').addEventListener('click',e=>{
+ const t=e.target;
+ if(t.id==='jsonImpModal'||t.id==='jimpCancel'||(t.dataset&&t.dataset.jimpclose)){closeJsonImportModal();return}
+ if(t.id==='jimpAll'&&JIMP&&!JIMP.busy){JIMP.items.forEach(x=>{x.checked=true});renderJsonImportList();return}
+ if(t.id==='jimpNone'&&JIMP&&!JIMP.busy){JIMP.items.forEach(x=>{x.checked=false});renderJsonImportList();return}
+ if(t.id==='jimpGo'){runJsonImport();return}
+});
+$('#jsonImpModal').addEventListener('change',e=>{
+ const t=e.target;
+ if(t&&t.dataset&&t.dataset.jimpidx!==undefined&&JIMP){
+  const item=JIMP.items.find(x=>String(x.idx)===String(t.dataset.jimpidx));
+  if(item){item.checked=!!t.checked;renderJsonImportList()}
+ }
+});
+
 $('#jsonFile').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';
  if(!f)return;
  if(FB_USER&&!checkCloudEditAllowed())return;
  try{
   const txt=await f.text();
-  const parsedRaw=JSON.parse(txt);
-  const candidate=parsedRaw&&parsedRaw.state&&typeof parsedRaw.state==='object'?parsedRaw.state:parsedRaw;
-  const norm=normalizeS(candidate);
-  if(!norm)throw new Error('Cấu trúc file JSON không đúng định dạng hạch toán.');
-  if(ACTIVE_ORDER_ID&&VIEW_MODE==='editor'){
-   S=norm;SEL={};MSG='Đã nhập dữ liệu từ file JSON: '+f.name;
-   render();
-   save();
-   if(FB_USER&&ACTIVE_CUST_ID&&ACTIVE_ORDER_ID)await saveCurrentOrderToCloud();
-   CP_NOTE='Đã nhập JSON: '+f.name;if(!$('#cpModal').hidden)renderCPBody();
-   return;
-  }
-  if(!FB_USER){
-   if(!checkGuestOrderLimit())return;
-   const buyerName=String((norm.meta&&norm.meta.buyer)||'').trim();
-   let targetCust=buyerName?CUSTOMERS.find(c=>String(c.name||'').trim().toLowerCase()===buyerName.toLowerCase()):null;
-   if(!targetCust)targetCust=CUSTOMERS[0]||null;
-   if(!targetCust){
-    targetCust={id:'gc_'+uid(),name:(buyerName||'Khách hàng').slice(0,120),createdAt:Date.now()};
-    CUSTOMERS.unshift(targetCust);
-    ORDERS_BY_CUST[targetCust.id]=[];
-   }
-   const code=String((norm.meta&&norm.meta.code)||f.name.replace(/\.json$/i,'')||'Mã hàng JSON').trim().slice(0,120);
-   norm.meta={code,buyer:String((norm.meta&&norm.meta.buyer)||''),by:String((norm.meta&&norm.meta.by)||'')};
-   const now=Date.now();
-   const newOrd={id:'go_'+uid(),customerId:targetCust.id,code,buyer:norm.meta.buyer,by:norm.meta.by,state:JSON.stringify(norm),updatedAt:now,lastOpenedAt:now};
-   ORDERS_BY_CUST[targetCust.id].unshift(newOrd);
-   EXPANDED_CUSTS.add(targetCust.id);
-   saveGuestStore();
-   CP_NOTE='Đã nhập JSON thành mã hàng "'+code+'"';
-   HOME_NOTE=CP_NOTE;
-   renderCloudUI();
-   return;
-  }
-  CP_NOTE='Hãy mở một mã hàng trước khi nhập JSON.';
-  if(!$('#cpModal').hidden)renderCPBody();
+  const parsed=parseImportedJsonPayload(txt,f.name);
+  openJsonImportModal(f.name,parsed);
  }catch(err){
-  MSG='Không nhập được JSON: '+(err&&err.message?err.message:'file không hợp lệ');
-  $('#gmsg').textContent=MSG;
-  CP_NOTE=MSG;
+  const errMsg='Không nhập được JSON: '+(err&&err.message?err.message:'tệp không hợp lệ');
+  MSG=errMsg;const gm=$('#gmsg');if(gm)gm.textContent=MSG;
+  CP_NOTE=errMsg;
   if(!$('#cpModal').hidden)renderCPBody();
+  showNotice('Không nhập được JSON',errMsg);
  }
 });
 
@@ -4118,16 +4663,11 @@ document.addEventListener('click',async e=>{
  if(t.closest&&t.closest('#btnUndo')){performHistoryStep('undo');return}
  if(t.closest&&t.closest('#btnRedo')){performHistoryStep('redo');return}
  if(id==='btnCloudSave'){await saveCurrentOrderToCloud();return}
- if(id==='btnExpJson'){exportJson();return}
+ if(id==='btnExpJson'){openJsonExportModal();return}
  if(d.qexp){e.stopPropagation();const[cid,oid,kind]=d.qexp.split(":");await openQuickExport(cid,oid,kind);return}
+ if(d.jsonundo){await restoreLastJsonImport();return}
  if(id==='btnImpJson'){
   if(FB_USER&&!checkCloudEditAllowed())return;
-  if(FB_USER&&(!ACTIVE_ORDER_ID||VIEW_MODE!=='editor')){
-   CP_NOTE='Hãy mở một mã hàng trước khi nhập JSON.';
-   if(!$('#cpModal').hidden)renderCPBody();
-   return;
-  }
-  if(!FB_USER&&(!ACTIVE_ORDER_ID||VIEW_MODE!=='editor')&&!checkGuestOrderLimit())return;
   $('#jsonFile').click();return;
  }
  if(id==='btnAddCust'){
@@ -4309,7 +4849,7 @@ function initFirebaseBinding(){
    APP_CONFIG={trialStartsAtMs:DEFAULT_TRIAL_STARTS_AT_MS,isDefault:true};
    updateGuideTrialUI();
    closeAdminPanel();
-   CUSTOMERS=[];ORDERS_BY_CUST={};EXPANDED_CUSTS=new Set();ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;
+   CUSTOMERS=[];ORDERS_BY_CUST={};EXPANDED_CUSTS=new Set();ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;JSON_IMPORT_UNDO=null;JSON_UNDO_BUSY=false;
    VIEW_MODE='home';HOME_QUERY='';HOME_CUST_FILTER='';HOME_NOTE='';CP_NOTE='';SAVE_STATE='idle';SAVE_MSG='';
    S=mkS();SEL={};MSG='';
    histReset(null);
@@ -4323,7 +4863,7 @@ function initFirebaseBinding(){
   WAS_LOGGED_IN=true;AUTH_SETTLED=true;
   USER_PROFILE=null;ADMIN_USERS=[];ADMIN_TESTIMONIALS=[];
   HOME_CUST_FILTER='';
-  CUSTOMERS=[];ORDERS_BY_CUST={};EXPANDED_CUSTS=new Set();ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;
+  CUSTOMERS=[];ORDERS_BY_CUST={};EXPANDED_CUSTS=new Set();ACTIVE_CUST_ID=null;ACTIVE_ORDER_ID=null;JSON_IMPORT_UNDO=null;JSON_UNDO_BUSY=false;
   await refreshCloudData();
   await migrateGuestOrdersToCloud();
   maybeAutoShowWhatsNew();
